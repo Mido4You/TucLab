@@ -1,0 +1,72 @@
+{
+  "title": "Lab 6 - Zadanie 9: Szeregowy komparator (od MSB do LSB)",
+  "description": "Automat Moore'a porównujący liczby bit po bicie od MSB do LSB: E = ~(Q_G + Q_L), D_G = Q_G + E*A*~B, D_L = Q_L + E*~A*B (pierwsza różnica zatrzaskuje wynik).",
+  "inputs": {
+    "A": "Z1",
+    "B": "Z2",
+    "CLK": "Z3",
+    "RST_bar": "Z4"
+  },
+  "outputs": {
+    "GT": "FF1.Q",
+    "EQ": "NOR1.Y",
+    "LT": "FF2.Q"
+  },
+  "panels": [
+    { "panel_type": "35", "id": "35", "title_badge": "35 Z/Z" },
+    { "panel_type": "38", "id": "38#1", "title_badge": "38 #1", "footer_title": "PRZERZUTNIKI Q_G, Q_L" },
+    {
+      "panel_type": "36W",
+      "id": "36W#1",
+      "title_badge": "36W #1",
+      "footer_title": "DEKODER E I LOGIKA ZATRZASKU",
+      "slots": [
+        { "slot": 1, "gate": "NOR2", "id": "NOR1", "label": "EQ=~(QG+QL)" },
+        { "slot": 2, "gate": "AND3", "id": "AND1", "label": "E*A*~B" },
+        { "slot": 3, "gate": "OR2", "id": "OR1", "label": "D_G" },
+        { "slot": 4, "gate": "AND3", "id": "AND2", "label": "E*~A*B" }
+      ]
+    },
+    {
+      "panel_type": "36W",
+      "id": "36W#2",
+      "title_badge": "36W #2",
+      "footer_title": "TOR MNIEJSZOSCI D_L",
+      "slots": [
+        { "slot": 1, "gate": "OR2", "id": "OR2", "label": "D_L" }
+      ]
+    }
+  ],
+  "nets": [
+    { "name": "S_bar_V5", "from": "38#1.V5.OUT", "to": ["FF1.S_bar", "FF2.S_bar"], "color": "#b91c1c", "stage": "zasilanie" },
+    { "name": "RST_bar", "from": "Z4.Z", "to": ["FF1.R_bar", "FF2.R_bar"], "color": "#7f8c8d", "stage": "zasilanie" },
+    { "name": "A", "from": "Z1.Z", "to": ["AND1.B"], "color": "#d94e3b", "stage": "wejscia" },
+    { "name": "A_bar", "from": "Z1.Z_bar", "to": ["AND2.B"], "color": "#e67e22", "stage": "wejscia" },
+    { "name": "B", "from": "Z2.Z", "to": ["AND2.C"], "color": "#16a085", "stage": "wejscia" },
+    { "name": "B_bar", "from": "Z2.Z_bar", "to": ["AND1.C"], "color": "#2980b9", "stage": "wejscia" },
+    { "name": "CLK", "from": "Z3.Z", "to": ["FF1.C", "FF2.C"], "color": "#2e86de", "stage": "wejscia" },
+    { "name": "Q_G", "from": "FF1.Q", "to": ["NOR1.A", "OR1.A"], "color": "#27ae60", "stage": "logika" },
+    { "name": "Q_L", "from": "FF2.Q", "to": ["NOR1.B", "OR2.A"], "color": "#8e44ad", "stage": "logika" },
+    { "name": "E_eq", "from": "NOR1.Y", "to": ["AND1.A", "AND2.A"], "color": "#d4ac0d", "stage": "logika" },
+    { "name": "E_GT", "from": "AND1.Y", "to": ["OR1.B"], "color": "#e07a24", "stage": "logika" },
+    { "name": "E_LT", "from": "AND2.Y", "to": ["OR2.B"], "color": "#c0392b", "stage": "logika" },
+    { "name": "D_G", "from": "OR1.Y", "to": ["FF1.D"], "color": "#f1f5f9", "stage": "wyjscia" },
+    { "name": "D_L", "from": "OR2.Y", "to": ["FF2.D"], "color": "#f1f5f9", "stage": "wyjscia" }
+  ],
+  "initial_switches": { "A": 0, "B": 0, "CLK": 0, "RST_bar": 0 },
+  "initial_state": { "FF1.Q": 0, "FF2.Q": 0 },
+  "test_sequence": [
+    { "A": 0, "B": 0, "CLK": 0, "RST_bar": 0, "expect": { "GT": 0, "EQ": 1, "LT": 0 }, "label": "Reset: stan początkowy EQ=1" },
+    { "A": 1, "B": 1, "CLK": 0, "RST_bar": 1, "expect": { "EQ": 1 }, "label": "1001 vs 1010 bit3 (MSB): A=1, B=1" },
+    { "A": 1, "B": 1, "CLK": 1, "RST_bar": 1, "expect": { "GT": 0, "EQ": 1, "LT": 0 }, "label": "CLK1^: nadal EQ=1" },
+    { "A": 0, "B": 0, "CLK": 0, "RST_bar": 1, "expect": { "EQ": 1 }, "label": "bit2: A=0, B=0" },
+    { "A": 0, "B": 0, "CLK": 1, "RST_bar": 1, "expect": { "GT": 0, "EQ": 1, "LT": 0 }, "label": "CLK2^: nadal EQ=1" },
+    { "A": 0, "B": 1, "CLK": 0, "RST_bar": 1, "expect": { "EQ": 1 }, "label": "bit1: A=0, B=1" },
+    { "A": 0, "B": 1, "CLK": 1, "RST_bar": 1, "expect": { "GT": 0, "EQ": 0, "LT": 1 }, "label": "CLK3^: zatrzaskuje LT=1!" },
+    { "A": 1, "B": 0, "CLK": 0, "RST_bar": 1, "expect": { "LT": 1 }, "label": "bit0 (LSB): A=1>B=0" },
+    { "A": 1, "B": 0, "CLK": 1, "RST_bar": 1, "expect": { "GT": 0, "EQ": 0, "LT": 1 }, "label": "CLK4^: zatrzask utrzymuje LT=1 (9 < 10)" },
+    { "A": 0, "B": 0, "CLK": 0, "RST_bar": 0, "expect": { "GT": 0, "EQ": 1, "LT": 0 }, "label": "Reset przed kolejną parą" },
+    { "A": 1, "B": 0, "CLK": 0, "RST_bar": 1, "expect": { "EQ": 1 }, "label": "1100 vs 0111 bit3 (MSB): A=1, B=0" },
+    { "A": 1, "B": 0, "CLK": 1, "RST_bar": 1, "expect": { "GT": 1, "EQ": 0, "LT": 0 }, "label": "CLK1^: natychmiast zatrzaskuje GT=1" }
+  ]
+}

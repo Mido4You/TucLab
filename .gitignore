@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*.tmp.png
+.DS_Store
+lab12/programy_dydaktyczne/
+lab12/programy_dydaktyczne.zip
+test*.png
+test.svg

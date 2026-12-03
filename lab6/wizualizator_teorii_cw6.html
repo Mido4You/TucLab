@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TUC Ćwiczenie 6 — Wybrane Układy Arytmetyczne (Teoria i Symulator)</title>
+  <style>
+    :root {
+      --bg-color: #0b1120;
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --red: #ef4444;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --purple: #a855f7;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background-color: var(--bg-color); color: var(--text-main); padding: 24px; line-height: 1.6; }
+
+    header { max-width: 1280px; margin: 0 auto 22px; border-bottom: 2px solid var(--card-border); padding-bottom: 16px; }
+    h1 { font-size: 1.9rem; color: var(--accent); margin-bottom: 6px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .badge { font-size: 0.78rem; background: #0284c7; color: white; padding: 3px 10px; border-radius: 999px; font-weight: 700; }
+    .badge-warn { background: #b45309; }
+    .badge-green { background: #15803d; }
+    .badge-purple { background: #7e22ce; }
+    p.lead { color: var(--text-muted); font-size: 1.02rem; }
+
+    .tabs { display: flex; gap: 10px; margin-bottom: 22px; max-width: 1280px; margin-left: auto; margin-right: auto; flex-wrap: wrap; }
+    .tab-btn {
+      background: var(--card-bg); color: var(--text-muted); border: 1px solid var(--card-border);
+      padding: 11px 18px; border-radius: 10px; cursor: pointer; font-size: 0.96rem; font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover { background: #283548; color: var(--text-main); border-color: #475569; }
+    .tab-btn.active { background: var(--accent); color: #0b1120; border-color: var(--accent); box-shadow: 0 0 14px rgba(56, 189, 248, 0.35); }
+
+    .container { max-width: 1280px; margin: 0 auto; display: none; }
+    .container.active { display: block; animation: fadeIn 0.2s ease-in-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 22px; }
+    @media (max-width: 1000px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--card-bg); border: 1px solid var(--card-border);
+      border-radius: 14px; padding: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      margin-bottom: 20px;
+    }
+    .grid-2 .card, .grid-3 .card { margin-bottom: 0; }
+    .card h2 { font-size: 1.26rem; margin-bottom: 14px; color: var(--accent); border-bottom: 1px solid var(--card-border); padding-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .card h3 { font-size: 1.06rem; margin: 14px 0 8px; color: #e2e8f0; }
+
+    /* Hardware Board Styling */
+    .board-shell {
+      background: #f1f5f9; color: #0f172a; border-radius: 10px; padding: 14px;
+      border: 3px solid #cbd5e1; max-width: 440px; margin: 0 auto 14px; position: relative;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+    }
+    .board-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .board-num { padding: 2px 10px; border-radius: 4px; color: white; font-weight: 800; font-size: 1.05rem; }
+    .board-num.navy { background: #1e293b; }
+    .board-num.blue { background: #0284c7; }
+    .board-num.teal { background: #0f766e; }
+    .board-num.green { background: #16a34a; }
+    .board-footer {
+      text-align: center; font-weight: 800; font-size: 0.88rem; letter-spacing: 0.5px;
+      padding: 6px; border-radius: 4px; color: white; margin-top: 12px;
+    }
+    .board-footer.navy { background: #1e293b; }
+    .board-footer.blue { background: #0284c7; }
+    .board-footer.teal { background: #0f766e; }
+    .board-footer.green { background: #16a34a; }
+
+    .ic-box {
+      background: #fde047; border: 2.5px solid #1e293b; border-radius: 4px;
+      padding: 10px; font-family: monospace; font-weight: 800; color: #0f172a;
+    }
+
+    .led {
+      display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #475569;
+      border: 1.5px solid #1e293b; vertical-align: middle; transition: 0.15s;
+    }
+    .led.on-1 { background: #ef4444; box-shadow: 0 0 9px #ef4444; }
+    .led.on-0 { background: #22c55e; box-shadow: 0 0 9px #22c55e; }
+
+    .pin-btn {
+      font-family: monospace; font-weight: 800; font-size: 0.85rem;
+      padding: 4px 8px; border-radius: 5px; border: 1.5px solid #334155;
+      cursor: pointer; transition: 0.12s; min-width: 58px; text-align: center;
+    }
+    .pin-btn.v0 { background: #e2e8f0; color: #0f172a; }
+    .pin-btn.v1 { background: #ef4444; color: white; border-color: #991b1b; }
+    .pin-btn:hover { transform: scale(1.04); }
+
+    .bit-strip { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .bit-btn {
+      font-family: monospace; font-weight: 800; font-size: 1.05rem;
+      width: 44px; height: 44px; border-radius: 8px; border: 2px solid #475569;
+      cursor: pointer; background: #0f172a; color: #94a3b8; transition: 0.12s;
+    }
+    .bit-btn.on { background: #0284c7; color: white; border-color: var(--accent); box-shadow: 0 0 10px rgba(56,189,248,0.35); }
+    .bit-btn.sign.on { background: #dc2626; border-color: #f87171; box-shadow: 0 0 10px rgba(239,68,68,0.4); }
+
+    .btn {
+      border: none; border-radius: 7px; padding: 8px 14px; font-weight: 700; cursor: pointer;
+      transition: 0.15s; font-size: 0.88rem;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-val-0 { background: #334155; color: #e2e8f0; min-width: 68px; }
+    .btn-val-1 { background: #22c55e; color: #052e16; min-width: 68px; }
+    .btn-clk { background: var(--accent); color: #0b1120; }
+    .btn-clk:hover { background: var(--accent-hover); }
+    .btn-danger { background: #dc2626; color: white; }
+    .btn-purple { background: var(--purple); color: white; }
+
+    .ctrl-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+    .ctrl-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: #0f172a; padding: 10px 13px; border-radius: 8px; border: 1px solid #1e293b;
+    }
+    .ctrl-row label { font-size: 0.92rem; color: #e2e8f0; font-weight: 600; }
+    .ctrl-row small { display: block; color: var(--text-muted); font-size: 0.78rem; }
+
+    .alert { padding: 12px 14px; border-radius: 8px; margin-top: 12px; font-size: 0.9rem; }
+    .alert-info { background: rgba(56, 189, 248, 0.12); border-left: 4px solid var(--accent); color: #bae6fd; }
+    .alert-warn { background: rgba(245, 158, 11, 0.12); border-left: 4px solid var(--amber); color: #fde68a; }
+    .alert-danger { background: rgba(239, 68, 68, 0.14); border-left: 4px solid var(--red); color: #fecaca; }
+    .alert-ok { background: rgba(34, 197, 94, 0.12); border-left: 4px solid var(--green); color: #bbf7d0; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.88rem; }
+    th, td { border: 1px solid var(--card-border); padding: 7px 10px; text-align: center; }
+    th { background: #0f172a; color: var(--accent); font-weight: 700; }
+    tr.active-row { background: rgba(56, 189, 248, 0.22); font-weight: 700; }
+    tr:hover td { background: rgba(255,255,255,0.03); }
+
+    code { background: #0f172a; padding: 2px 6px; border-radius: 4px; font-family: monospace; color: #7dd3fc; font-size: 0.9em; }
+    .formula-box {
+      background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 12px 15px;
+      font-family: monospace; font-size: 0.95rem; color: #fde047; margin: 10px 0; line-height: 1.7;
+    }
+
+    .pill-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .pill {
+      padding: 6px 13px; border-radius: 999px; border: 1px solid var(--card-border);
+      background: #0f172a; color: var(--text-muted); cursor: pointer; font-size: 0.86rem; font-weight: 600;
+    }
+    .pill.active { background: var(--accent); color: #0b1120; border-color: var(--accent); }
+
+    .mono { font-family: monospace; }
+    .adder-layout {
+      display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center;
+    }
+    .pin-col { display: flex; flex-direction: column; gap: 7px; }
+    .pin-line { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-family: monospace; font-size: 0.82rem; font-weight: 700; }
+    .out-pill {
+      display: inline-flex; align-items: center; gap: 6px; background: #0f172a; color: #f8fafc;
+      padding: 4px 9px; border-radius: 6px; font-family: monospace; font-size: 0.85rem; font-weight: 700;
+    }
+    .serial-tape {
+      display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0;
+    }
+    .tape-cell {
+      width: 38px; padding: 6px 4px; text-align: center; border-radius: 7px;
+      background: #0f172a; border: 1.5px solid #334155; font-family: monospace; font-weight: 700;
+    }
+    .tape-cell.cur { border-color: var(--accent); background: rgba(56,189,248,0.18); box-shadow: 0 0 10px rgba(56,189,248,0.3); }
+    .tape-cell.done { border-color: var(--green); color: #86efac; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>
+      TUC — Ćwiczenie 6: Wybrane Układy Arytmetyczne
+      <span class="badge">Przygotowanie i Teoria</span>
+      <span class="badge badge-green">Zadania 1–10</span>
+    </h1>
+    <p class="lead">Interaktywny przewodnik po panelach laboratoryjnych (Moduły 47A, 7485, 35, 37, 38, Bramki NAND/NOR), kodach liczb binarnych (NKB, SM, U1, U2), elementarnych układach 1-bitowych oraz automatach szeregowych.</p>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('tab-hw', this)">1. Panele Sprzętowe (47A, 7485, 35/37/38)</button>
+    <button class="tab-btn" onclick="switchTab('tab-codes', this)">2. Kody Liczb (NKB, SM, U1, U2)</button>
+    <button class="tab-btn" onclick="switchTab('tab-1bit', this)">3. Układy 1-bitowe (FA, FS, Komparatory)</button>
+    <button class="tab-btn" onclick="switchTab('tab-serial', this)">4. Układy Szeregowe i Rozszerzanie 4→5 bit</button>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- TAB 1: HARDWARE PANELS -->
+  <!-- ====================================================================== -->
+  <div id="tab-hw" class="container active">
+    <div class="grid-2">
+
+      <!-- MODUŁ 47A: SUMATOR 4-BITOWY -->
+      <div class="card">
+        <h2>Moduł 47A: Sumator 4-bitowy <span class="badge">Zdjęcie: 20261126_123051</span></h2>
+        <div class="board-shell">
+          <div class="board-top">
+            <span class="board-num navy">47A</span>
+            <span style="font-size:0.78rem;font-weight:700;color:#475569;">A0/B0/S0 = LSB (waga 1) | A3/B3/S3 = MSB (waga 8)</span>
+          </div>
+
+          <div style="text-align:center;margin-bottom:8px;">
+            <span style="font-size:0.78rem;font-weight:800;color:#475569;">PRZENIESIENIE WY (C4 = waga 16):</span>
+            <span class="out-pill">C4 = <span id="hw-c4-txt">0</span> <span class="led" id="hw-led-c4"></span></span>
+          </div>
+
+          <div class="adder-layout">
+            <div class="pin-col">
+              <div style="font-size:0.72rem;font-weight:800;color:#475569;text-align:center;">WEJŚCIA A</div>
+              <div class="pin-line"><span>A0 (2⁰)</span><button id="btn-a0" class="pin-btn v0" onclick="toggleAdderPin('a',0)">0</button></div>
+              <div class="pin-line"><span>A1 (2¹)</span><button id="btn-a1" class="pin-btn v0" onclick="toggleAdderPin('a',1)">0</button></div>
+              <div class="pin-line"><span>A2 (2²)</span><button id="btn-a2" class="pin-btn v0" onclick="toggleAdderPin('a',2)">0</button></div>
+              <div class="pin-line"><span>A3 (2³)</span><button id="btn-a3" class="pin-btn v0" onclick="toggleAdderPin('a',3)">0</button></div>
+              <hr style="border-color:#cbd5e1;">
+              <div style="font-size:0.72rem;font-weight:800;color:#475569;text-align:center;">WEJŚCIA B</div>
+              <div class="pin-line"><span>B0 (2⁰)</span><button id="btn-b0" class="pin-btn v0" onclick="toggleAdderPin('b',0)">0</button></div>
+              <div class="pin-line"><span>B1 (2¹)</span><button id="btn-b1" class="pin-btn v0" onclick="toggleAdderPin('b',1)">0</button></div>
+              <div class="pin-line"><span>B2 (2²)</span><button id="btn-b2" class="pin-btn v0" onclick="toggleAdderPin('b',2)">0</button></div>
+              <div class="pin-line"><span>B3 (2³)</span><button id="btn-b3" class="pin-btn v0" onclick="toggleAdderPin('b',3)">0</button></div>
+            </div>
+
+            <div class="ic-box" style="writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;min-height:255px;display:flex;align-items:center;justify-content:center;padding:12px 14px;font-size:0.86rem;">
+              SUMATOR BINARNY RÓWNOLEGŁY 4-bitowy
+            </div>
+
+            <div class="pin-col">
+              <div style="font-size:0.72rem;font-weight:800;color:#475569;text-align:center;">WYJŚCIA S</div>
+              <div class="pin-line"><span class="out-pill"><span class="led" id="hw-led-s0"></span> S0 = <span id="hw-s0-txt">0</span></span></div>
+              <div class="pin-line"><span class="out-pill"><span class="led" id="hw-led-s1"></span> S1 = <span id="hw-s1-txt">0</span></span></div>
+              <div class="pin-line"><span class="out-pill"><span class="led" id="hw-led-s2"></span> S2 = <span id="hw-s2-txt">0</span></span></div>
+              <div class="pin-line"><span class="out-pill"><span class="led" id="hw-led-s3"></span> S3 = <span id="hw-s3-txt">0</span></span></div>
+            </div>
+          </div>
+
+          <div style="text-align:center;margin-top:8px;">
+            <span style="font-size:0.78rem;font-weight:800;color:#475569;">PRZENIESIENIE WE (C0):</span>
+            <button id="btn-c0" class="pin-btn v0" onclick="toggleAdderPin('c0',0)">C0 = 0</button>
+          </div>
+
+          <div class="board-footer navy">SUMATOR 4-BITOWY</div>
+        </div>
+
+        <div id="adder-interpret" class="alert alert-info"></div>
+        <div class="alert alert-warn">
+          <strong>Wskazówka na lab:</strong> Po lewej stronie panelu 47A jest szyna zasilania: górne gniazda to stałe <code>1 (+5V)</code>, dolne to stałe <code>0 (0V)</code>. Niepodpięte wejścia TTL zwykle pływają do <code>1</code> — zawsze podpinaj nieużywane wejścia (np. <code>C0</code>) do <code>0</code> lub <code>1</code>!
+        </div>
+      </div>
+
+      <!-- KOMPARATOR 4-BITOWY (TYP 7485) -->
+      <div class="card">
+        <h2>Komparator 4-bitowy (typ 7485) <span class="badge badge-warn">Brak zdjęcia — schemat typowy</span></h2>
+        <div class="board-shell">
+          <div class="board-top">
+            <span class="board-num navy">7485</span>
+            <span style="font-size:0.78rem;font-weight:700;color:#475569;">Porównuje A3..A0 z B3..B0 (od MSB do LSB)</span>
+          </div>
+
+          <div class="adder-layout">
+            <div class="pin-col">
+              <div style="font-size:0.72rem;font-weight:800;color:#475569;">LICZBA A i B</div>
+              <div class="pin-line"><span>A3/B3</span><span><button id="cmp-a3" class="pin-btn v0" style="min-width:34px;" onclick="toggleCmp('a',3)">0</button> <button id="cmp-b3" class="pin-btn v0" style="min-width:34px;" onclick="toggleCmp('b',3)">0</button></span></div>
+              <div class="pin-line"><span>A2/B2</span><span><button id="cmp-a2" class="pin-btn v0" style="min-width:34px;" onclick="toggleCmp('a',2)">0</button> <button id="cmp-b2" class="pin-btn v0" style="min-width:34px;" onclick="toggleCmp('b',2)">0</button></span></div>
+              <div class="pin-line"><span>A1/B1</span><span><button id="cmp-a1" class="pin-btn v0" style="min-width:34px;" onclick="toggleCmp('a',1)">0</button> <button id="cmp-b1" class="pin-btn v0" style="min-width:34px;" onclick="toggleCmp('b',1)">0</button></span></div>
+              <div class="pin-line"><span>A0/B0</span><span><button id="cmp-a0" class="pin-btn v0" style="min-width:34px;" onclick="toggleCmp('a',0)">0</button> <button id="cmp-b0" class="pin-btn v0" style="min-width:34px;" onclick="toggleCmp('b',0)">0</button></span></div>
+              <hr style="border-color:#cbd5e1;">
+              <div style="font-size:0.72rem;font-weight:800;color:#475569;">WEJŚCIA KASKADOWE</div>
+              <div class="pin-line"><span>(A&gt;B)we</span><button id="cmp-igt" class="pin-btn v0" onclick="toggleCmpCasc('gt')">0</button></div>
+              <div class="pin-line"><span>(A=B)we</span><button id="cmp-ieq" class="pin-btn v1" onclick="toggleCmpCasc('eq')">1</button></div>
+              <div class="pin-line"><span>(A&lt;B)we</span><button id="cmp-ilt" class="pin-btn v0" onclick="toggleCmpCasc('lt')">0</button></div>
+            </div>
+
+            <div class="ic-box" style="min-height:245px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:0.85rem;padding:10px;">
+              KOMPARATOR<br>4-BITOWY<br>(7485)<br><br>Priorytet:<br>1. A3 vs B3<br>2. A2 vs B2<br>3. A1 vs B1<br>4. A0 vs B0<br>5. Kaskada WE
+            </div>
+
+            <div class="pin-col">
+              <div style="font-size:0.72rem;font-weight:800;color:#475569;">WYJŚCIA</div>
+              <div class="pin-line"><span class="out-pill"><span class="led" id="cmp-led-gt"></span> A&gt;B = <span id="cmp-ogt">0</span></span></div>
+              <div class="pin-line"><span class="out-pill"><span class="led" id="cmp-led-eq"></span> A=B = <span id="cmp-oeq">1</span></span></div>
+              <div class="pin-line"><span class="out-pill"><span class="led" id="cmp-led-lt"></span> A&lt;B = <span id="cmp-olt">0</span></span></div>
+            </div>
+          </div>
+
+          <div class="board-footer navy">KOMPARATOR 4-BITOWY</div>
+        </div>
+
+        <div id="cmp-interpret" class="alert alert-info"></div>
+        <div class="alert alert-ok">
+          <strong>Kluczowa rzecz o wejściach kaskadowych:</strong> Przy normalnym porównaniu 4-bitowym ustawiasz <code>(A=B)we = 1</code>, a <code>(A&gt;B)we = 0</code> i <code>(A&lt;B)we = 0</code>! Gdy <code>A3..A0 == B3..B0</code>, komparator przepisuje na wyjścia dokładnie stan z wejść kaskadowych.
+        </div>
+      </div>
+    </div>
+
+    <!-- POZOSTAŁE PANELE -->
+    <div class="grid-3">
+      <div class="card">
+        <h2>Moduł 35: Zadajniki i Zegar</h2>
+        <p style="color:var(--text-muted);font-size:0.9rem;">Panel z 8 przyciskami <code>Z</code> (nr 1–8), zegarem <code>1 Hz</code> oraz zasilaczem <code>5V DC / 6A</code>.</p>
+        <ul style="margin:10px 0 0 18px;font-size:0.9rem;">
+          <li>Każdy przycisk daje jednocześnie <strong><code>Z</code></strong> oraz zanegowane <strong><code>Z̅</code></strong> (po 2 gniazda z diodami!).</li>
+          <li>W układach sekwencyjnych (zad. 7–9) wygodniej podać <strong>jeden z przycisków <code>Z</code> jako ręczny zegar</strong> niż generator <code>1 Hz</code> — widzisz każdy krok spokojnie!</li>
+          <li>Pamiętaj o połączeniu masy (<code>0V</code>) i <code>+5V</code> między panelami, jeśli nie są spięte szyną wewnętrzną.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Bramki NAND / NOR</h2>
+        <p style="color:var(--text-muted);font-size:0.9rem;">Tablica <em>BRAMKI LOGICZNE I</em> (wersja NAND oraz identyczna układowo wersja NOR):</p>
+        <ul style="margin:10px 0 0 18px;font-size:0.9rem;">
+          <li><strong>3 bramki 2-wejściowe</strong> (góra) + <strong>2 bramki 4-wejściowe</strong> (dół).</li>
+          <li>Każde wejście i wyjście ma <strong>2 połączone gniazda</strong> (łatwe rozgałęzianie).</li>
+          <li><strong>Nieużywane wejścia:</strong> w bramce <strong>NAND</strong> podepnij do <code>1 (+5V)</code> lub zewrzyj z używanym wejściem; w bramce <strong>NOR</strong> podepnij do <code>0 (0V)</code> lub zewrzyj z używanym wejściem!</li>
+          <li>Dioda przy wyjściu pokazuje stan logiczny bezpośrednio na bramce.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Moduły 37 (JK-MS) i 38 (D)</h2>
+        <p style="color:var(--text-muted);font-size:0.9rem;">Oba moduły mają po <strong>2 przerzutniki</strong> i <strong>1 bramkę NOT</strong>.</p>
+        <ul style="margin:10px 0 0 18px;font-size:0.9rem;">
+          <li><strong>Moduł 38 (Przerzutnik D):</strong> wejście zegara <code>&gt;C</code> bez kółka $\implies$ wyzwala <strong>zboczem narastającym (0→1)</strong>.</li>
+          <li><strong>Moduł 37 (Przerzutnik JK-MS):</strong> wejście zegara <code>&gt;C</code> z kółkiem $\implies$ wyzwala <strong>zboczem opadającym (1→0)</strong>.</li>
+          <li><strong>UWAGA na <code>S̅</code> i <code>R̅</code>:</strong> mają kółka negacji (aktywne <code>0</code>)! Do pracy synchronicznej muszą mieć stan <code>1 (+5V)</code>. Chwilowe <code>0</code> na <code>R̅</code> zeruje przerzutnik przed startem (<code>Q=0</code>).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- TAB 2: NUMBER CODES -->
+  <!-- ====================================================================== -->
+  <div id="tab-codes" class="container">
+    <div class="card">
+      <h2>Interaktywny Eksplorator Kodów: NKB, Modułowy (SM), Odwrotny (U1), Dopełnieniowy (U2)</h2>
+      <p style="color:var(--text-muted);margin-bottom:14px;">Klikaj bity, aby zobaczyć tę samą kombinację zer i jedynek we wszystkich 4 sposobach zapisu z Zadania 1, 2 i 10!</p>
+
+      <div class="pill-row">
+        <button class="pill active" onclick="setBitWidth(4, this)">4 bity (Zad. 1 i Zad. 2)</button>
+        <button class="pill" onclick="setBitWidth(5, this)">5 bitów (Zad. 10)</button>
+      </div>
+
+      <div class="grid-2">
+        <div style="background:#0f172a;padding:16px;border-radius:10px;border:1px solid #334155;">
+          <h3 style="margin-top:0;">Bity wejściowe (kliknij, aby zmienić)</h3>
+          <div id="code-bits" class="bit-strip" style="margin:12px 0;"></div>
+          <div style="font-size:0.84rem;color:var(--text-muted);">Czerwony bit po lewej to <strong>MSB</strong> (w zapisach ze znakiem pełni rolę bitu znaku: <code>0 = +</code>, <code>1 = -</code>).</div>
+        </div>
+
+        <div style="background:#0f172a;padding:16px;border-radius:10px;border:1px solid #334155;">
+          <h3 style="margin-top:0;">Interpretacja dziesiętna tego samego słowa</h3>
+          <table id="code-table">
+            <thead>
+              <tr><th>Zapis</th><th>Wartość</th><th>Zakres (<span id="tbl-width">4</span> bit)</th><th>Uwagi</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>Jak działają zapisy ze znakiem?</h2>
+        <table>
+          <thead><tr><th>Cecha</th><th>Modułowy (SM / ZM)</th><th>Odwrotny (U1)</th><th>Dopełnieniowy (U2)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Liczby dodatnie</strong></td><td colspan="3">Identyczne jak NKB (MSB = <code>0</code>)</td></tr>
+            <tr><td><strong>Liczba ujemna (-X)</strong></td><td>Zmiana tylko MSB z <code>0</code> na <code>1</code></td><td>Negacja wszystkich bitów liczby +X</td><td>Negacja wszystkich bitów +X i dodanie <code>1</code></td></tr>
+            <tr><td><strong>Reprezentacja zera</strong></td><td>Dwa zera: <code>0000</code> (+0), <code>1000</code> (-0)</td><td>Dwa zera: <code>0000</code> (+0), <code>1111</code> (-0)</td><td>Jedno zero: <code>0000</code></td></tr>
+            <tr><td><strong>Zakres 4-bitowy</strong></td><td>[-7, +7]</td><td>[-7, +7]</td><td>[-8, +7]</td></tr>
+            <tr><td><strong>Zakres 5-bitowy</strong></td><td>[-15, +15]</td><td>[-15, +15]</td><td>[-16, +15]</td></tr>
+            <tr><td><strong>Dodawanie na sumatorze NKB</strong></td><td>NIE działa bezpośrednio (różne znaki = odejmowanie modułów!)</td><td>Wymaga <em>end-around carry</em> (dodania <code>Cout</code> do <code>Cin</code>!)</td><td>Działa bezpośrednio (pomijamy <code>Cout</code>, sprawdzamy przepełnienie <code>V</code>!)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>Pułapka w Zadaniu 1 i 2 (Przykłady testowe!)</h2>
+        <p style="font-size:0.92rem;">Aby jednoznacznie odróżnić zapis w Zadaniu 1 i 2, dobierz pary testowe tam, gdzie kody dają <strong>różne</strong> wyniki:</p>
+        <div class="formula-box">
+          1) Dwie liczby dodatnie: np. 0011 (+3) + 0010 (+2) = 0101 (+5)<br>
+          &nbsp;&nbsp;&nbsp;→ Tu wszystkie 4 kody zgadzają się! Dlatego to za mało!<br><br>
+          2) Dodatnia + ujemna (np. 0101 oraz 1110):<br>
+          &nbsp;&nbsp;&nbsp;• NKB: 5 + 14 = 19 (S=0011, C4=1)<br>
+          &nbsp;&nbsp;&nbsp;• SM:  +5 + (-6) = -1 (1001) — sumator daje 0011, C4=1 (BŁĄD dla SM!)<br>
+          &nbsp;&nbsp;&nbsp;• U1:  +5 + (-1) = +4 (0100) — sumator daje 0011, C4=1 (brakuje +1 z C4!)<br>
+          &nbsp;&nbsp;&nbsp;• U2:  +5 + (-2) = +3 (0011) — bity S3..S0 się zgadzają, ale C4=1 to NIE jest waga +16!
+        </div>
+        <div class="alert alert-info">
+          <strong>Komparator 4-bitowy (Zad. 2):</strong> Porównaj <code>1001</code> i <code>0001</code>. W NKB <code>9 &gt; 1</code>, ale w SM (<code>-1 &lt; +1</code>), U1 (<code>-6 &lt; +1</code>) i U2 (<code>-7 &lt; +1</code>) lewa liczba jest MNIEJSZA! Komparator pokaże <code>A &gt; B</code>, co od razu dowodzi pracy <strong>bez znaku (NKB)</strong>.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- TAB 3: 1-BIT ARITHMETIC CIRCUITS -->
+  <!-- ====================================================================== -->
+  <div id="tab-1bit" class="container">
+    <div class="pill-row">
+      <button class="pill active" onclick="select1Bit('fa', this)">Pełny 1-bit Sumator (Zad. 3)</button>
+      <button class="pill" onclick="select1Bit('fs', this)">Pełny 1-bit Subtraktor (Zad. 4)</button>
+      <button class="pill" onclick="select1Bit('clsb', this)">Komparator 1-bit LSB→MSB (Zad. 5)</button>
+      <button class="pill" onclick="select1Bit('cmsb', this)">Komparator 1-bit MSB→LSB (Zad. 6)</button>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2 id="onebit-title">Pełny 1-bitowy Sumator (FA)</h2>
+        <div id="onebit-controls" class="ctrl-list"></div>
+        <div id="onebit-output" class="alert alert-ok" style="font-size:1rem;"></div>
+        <div id="onebit-formulas" class="formula-box"></div>
+        <div id="onebit-note" class="alert alert-info"></div>
+      </div>
+
+      <div class="card">
+        <h2>Tabela Prawdy (podświetlony aktualny stan)</h2>
+        <div style="overflow-x:auto;">
+          <table id="onebit-table"></table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- TAB 4: SERIAL CIRCUITS & 4->5 BIT -->
+  <!-- ====================================================================== -->
+  <div id="tab-serial" class="container">
+    <div class="grid-2">
+      <!-- SERIAL ADDER DEMO -->
+      <div class="card">
+        <h2>Symulator Układu Szeregowego (Zad. 7, 8, 9)</h2>
+        <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:10px;">Zobacz, jak 1-bitowa komórka + przerzutnik pamiętający stan z poprzedniego taktu realizuje operację wielobitową krok po kroku!</p>
+
+        <div class="pill-row">
+          <button class="pill active" onclick="setSerialMode('add', this)">Sumator szeregowy (Zad. 7: LSB→MSB)</button>
+          <button class="pill" onclick="setSerialMode('cmplsb', this)">Komparator LSB→MSB (Zad. 8)</button>
+          <button class="pill" onclick="setSerialMode('cmpmsb', this)">Komparator MSB→LSB (Zad. 9)</button>
+        </div>
+
+        <div class="ctrl-row" style="margin-bottom:8px;">
+          <div><label>Liczba A (4-bit): <code id="ser-a-dec">5</code></label></div>
+          <div id="ser-a-bits" class="bit-strip"></div>
+        </div>
+        <div class="ctrl-row" style="margin-bottom:12px;">
+          <div><label>Liczba B (4-bit): <code id="ser-b-dec">3</code></label></div>
+          <div id="ser-b-bits" class="bit-strip"></div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+          <button class="btn btn-danger" onclick="resetSerial()">Reset (R̅=0 → stan pocz.)</button>
+          <button class="btn btn-clk" onclick="stepSerial()">Następny takt zegara ↑/↓</button>
+        </div>
+
+        <div id="serial-state-box" class="alert alert-info"></div>
+
+        <h3>Oś kolejnych taktów (kolejność podawania bitów):</h3>
+        <div id="serial-timeline" class="serial-tape"></div>
+        <div id="serial-result" class="formula-box"></div>
+      </div>
+
+      <!-- 4->5 BIT SIGNED ADDER THEORY -->
+      <div class="card">
+        <h2>Zadanie 10: Sumator 5-bitowy ze znakiem z 4-bitowego NKB</h2>
+        <p style="font-size:0.92rem;color:var(--text-muted);margin-bottom:10px;">Dlaczego 5-bitowy sumator ze znakiem buduje się w oparciu o 4-bitowy sumator bez znaku?</p>
+
+        <h3>1. Zapis Modułowy (SM)</h3>
+        <div class="alert alert-info" style="margin-top:4px;">
+          Liczba 5-bitowa w SM to <strong>1 bit znaku ($A_4, B_4$) + 4 bity modułu ($A_3..A_0, B_3..B_0$)</strong>!
+          <ul style="margin:6px 0 0 18px;">
+            <li>Gdy <strong>znaki są takie same</strong> ($A_4 = B_4$): dodajemy moduły 4-bitowym sumatorem ($|A| + |B|$), znak wyniku = $A_4$, przepełnienie = $C_4$.</li>
+            <li>Gdy <strong>znaki są różne</strong> ($A_4 \neq B_4$): musimy od większego modułu odjąć mniejszy! Jeśli robimy to jednym sumatorem: wykonujemy $|A| + \overline{|B|} + 1$:
+              <br>• jeśli $C_4 = 1 \implies |A| \ge |B|$, wynik w <code>S3..S0</code> jest poprawny, znak = $A_4$;
+              <br>• jeśli $C_4 = 0 \implies |A| &lt; |B|$, wynik trzeba dopełnić w U2 (zanegować i dodać 1, albo odwrócić rolę liczb przed sumatorem przy użyciu komparatora!), znak = $B_4$.</li>
+          </ul>
+        </div>
+
+        <h3>2. Zapis Dopełnieniowy (U2)</h3>
+        <div class="alert alert-ok" style="margin-top:4px;">
+          W U2 dodajemy wszystkie 5 bitów <strong>tak samo jak bez znaku</strong>!
+          <ul style="margin:6px 0 0 18px;">
+            <li>Młodsze 4 bity ($A_3..A_0$ i $B_3..B_0$) dodaje <strong>4-bitowy sumator</strong>, dając $S_3..S_0$ oraz $C_4$.</li>
+            <li>5. bit (bity znaku $A_4, B_4$) oraz $C_4$ dodaje <strong>jeden pełny 1-bitowy sumator</strong>, dając $S_4$ oraz $C_5$.</li>
+            <li>Przepełnienie (Overflow) wykrywamy bramką XOR: $V = C_4 \oplus C_5$.</li>
+          </ul>
+        </div>
+
+        <h3>3. Zapis Odwrotny (U1)</h3>
+        <div class="alert alert-warn" style="margin-top:4px;">
+          Tak jak w U2: 4-bitowy sumator dla bitów $0..3$ + pełny 1-bitowy sumator dla bitu znaku $4$, ale przeniesienie z 5. bitu ($C_5$) musi wrócić jako <strong>przeniesienie cykliczne (end-around carry)</strong> na wejście <code>C0</code> 4-bitowego sumatora! (Uwaga na opóźnienie i przypadek dwóch zer / przepełnienia $V = C_4 \oplus C_5$).
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // --- TAB NAVIGATION ---
+  function switchTab(id, btn) {
+    document.querySelectorAll('.container').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // --- HELPER: NUMBER INTERPRETATIONS ---
+  function bitsToUnsigned(bits) {
+    return bits.reduce((acc, b, i) => acc + (b << i), 0);
+  }
+  function bitsToSM(bits) {
+    const n = bits.length;
+    const sign = bits[n - 1];
+    let mag = 0;
+    for (let i = 0; i < n - 1; i++) mag += (bits[i] << i);
+    return sign === 1 ? (mag === 0 ? '-0' : -mag) : (mag === 0 ? '+0' : '+' + mag);
+  }
+  function bitsToU1(bits) {
+    const n = bits.length;
+    const sign = bits[n - 1];
+    if (sign === 0) {
+      const val = bitsToUnsigned(bits);
+      return val === 0 ? '+0' : '+' + val;
+    }
+    let mag = 0;
+    for (let i = 0; i < n - 1; i++) mag += ((1 - bits[i]) << i);
+    return mag === 0 ? '-0' : -mag;
+  }
+  function bitsToU2(bits) {
+    const n = bits.length;
+    const sign = bits[n - 1];
+    let val = 0;
+    for (let i = 0; i < n - 1; i++) val += (bits[i] << i);
+    if (sign === 1) val -= (1 << (n - 1));
+    return val > 0 ? '+' + val : '' + val;
+  }
+
+  // --- TAB 1: ADDER 47A ---
+  const adder = { a: [0,0,0,0], b: [0,0,0,0], c0: 0 };
+  function toggleAdderPin(group, idx) {
+    if (group === 'c0') adder.c0 = 1 - adder.c0;
+    else adder[group][idx] = 1 - adder[group][idx];
+    updateAdderUI();
+  }
+  function updateAdderUI() {
+    for (let i = 0; i < 4; i++) {
+      const ba = document.getElementById('btn-a' + i);
+      ba.textContent = adder.a[i];
+      ba.className = 'pin-btn ' + (adder.a[i] ? 'v1' : 'v0');
+      const bb = document.getElementById('btn-b' + i);
+      bb.textContent = adder.b[i];
+      bb.className = 'pin-btn ' + (adder.b[i] ? 'v1' : 'v0');
+    }
+    const bc0 = document.getElementById('btn-c0');
+    bc0.textContent = 'C0 = ' + adder.c0;
+    bc0.className = 'pin-btn ' + (adder.c0 ? 'v1' : 'v0');
+
+    const aVal = bitsToUnsigned(adder.a);
+    const bVal = bitsToUnsigned(adder.b);
+    const sum = aVal + bVal + adder.c0;
+    const c4 = (sum >> 4) & 1;
+
+    for (let i = 0; i < 4; i++) {
+      const bit = (sum >> i) & 1;
+      document.getElementById('hw-s' + i + '-txt').textContent = bit;
+      document.getElementById('hw-led-s' + i).className = 'led ' + (bit ? 'on-1' : '');
+    }
+    document.getElementById('hw-c4-txt').textContent = c4;
+    document.getElementById('hw-led-c4').className = 'led ' + (c4 ? 'on-1' : '');
+
+    const sBits = [0,1,2,3].map(i => (sum >> i) & 1);
+    const sStr = [...sBits].reverse().join('');
+    document.getElementById('adder-interpret').innerHTML =
+      `<strong>NKB (bez znaku):</strong> A=${aVal}, B=${bVal}, C0=${adder.c0} → wynik <code>C4 S3..S0 = ${c4} ${sStr}</code> = <strong>${sum}</strong>.<br>` +
+      `<strong>Gdyby traktować wejścia jako U2:</strong> A=${bitsToU2(adder.a)}, B=${bitsToU2(adder.b)} → bity S3..S0 dają <strong>${bitsToU2(sBits)}</strong> (uwaga na przepełnienie poza [-8, +7]!).`;
+  }
+
+  // --- TAB 1: COMPARATOR 7485 ---
+  const cmp = { a: [0,0,0,0], b: [0,0,0,0], gt: 0, eq: 1, lt: 0 };
+  function toggleCmp(group, idx) {
+    cmp[group][idx] = 1 - cmp[group][idx];
+    updateCmpUI();
+  }
+  function toggleCmpCasc(which) {
+    cmp[which] = 1 - cmp[which];
+    updateCmpUI();
+  }
+  function updateCmpUI() {
+    for (let i = 0; i < 4; i++) {
+      const ba = document.getElementById('cmp-a' + i);
+      ba.textContent = cmp.a[i]; ba.className = 'pin-btn ' + (cmp.a[i] ? 'v1' : 'v0');
+      const bb = document.getElementById('cmp-b' + i);
+      bb.textContent = cmp.b[i]; bb.className = 'pin-btn ' + (cmp.b[i] ? 'v1' : 'v0');
+    }
+    ['gt','eq','lt'].forEach(k => {
+      const b = document.getElementById('cmp-i' + k);
+      b.textContent = cmp[k]; b.className = 'pin-btn ' + (cmp[k] ? 'v1' : 'v0');
+    });
+
+    const aVal = bitsToUnsigned(cmp.a);
+    const bVal = bitsToUnsigned(cmp.b);
+    let ogt = 0, oeq = 0, olt = 0;
+    if (aVal > bVal) ogt = 1;
+    else if (aVal < bVal) olt = 1;
+    else {
+      // A == B: 7485 cascade truth table
+      if (cmp.eq === 1) { oeq = 1; ogt = 0; olt = 0; }
+      else if (cmp.gt === 1 && cmp.lt === 0) { ogt = 1; }
+      else if (cmp.lt === 1 && cmp.gt === 0) { olt = 1; }
+      else if (cmp.gt === 0 && cmp.lt === 0) { ogt = 1; olt = 1; } // 7485 special: all low -> GT=1, LT=1
+    }
+
+    document.getElementById('cmp-ogt').textContent = ogt;
+    document.getElementById('cmp-oeq').textContent = oeq;
+    document.getElementById('cmp-olt').textContent = olt;
+    document.getElementById('cmp-led-gt').className = 'led ' + (ogt ? 'on-1' : '');
+    document.getElementById('cmp-led-eq').className = 'led ' + (oeq ? 'on-0' : '');
+    document.getElementById('cmp-led-lt').className = 'led ' + (olt ? 'on-1' : '');
+
+    document.getElementById('cmp-interpret').innerHTML =
+      `<strong>NKB (bez znaku):</strong> A=${aVal}, B=${bVal} → ` +
+      (aVal !== bVal ? `rozstrzygnięte na bitach A..B (${aVal > bVal ? 'A > B' : 'A < B'}).` : `bity A i B są równe → wyjście zależy od wejść kaskadowych WE!`);
+  }
+
+  // --- TAB 2: CODES EXPLORER ---
+  let codeWidth = 4;
+  let codeBits = [0, 1, 0, 1]; // LSB..MSB
+  function setBitWidth(w, btn) {
+    codeWidth = w;
+    codeBits = new Array(w).fill(0);
+    codeBits[0] = 1; codeBits[w - 1] = 1;
+    btn.parentElement.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    renderCodeExplorer();
+  }
+  function toggleCodeBit(idx) {
+    codeBits[idx] = 1 - codeBits[idx];
+    renderCodeExplorer();
+  }
+  function renderCodeExplorer() {
+    const strip = document.getElementById('code-bits');
+    strip.innerHTML = '';
+    for (let i = codeWidth - 1; i >= 0; i--) {
+      const b = document.createElement('button');
+      b.className = 'bit-btn' + (i === codeWidth - 1 ? ' sign' : '') + (codeBits[i] ? ' on' : '');
+      b.innerHTML = `${codeBits[i]}<div style="font-size:0.65rem;font-weight:400;">b${i}</div>`;
+      b.onclick = () => toggleCodeBit(i);
+      strip.appendChild(b);
+    }
+
+    document.getElementById('tbl-width').textContent = codeWidth;
+    const maxU = (1 << codeWidth) - 1;
+    const maxS = (1 << (codeWidth - 1)) - 1;
+    const minU2 = -(1 << (codeWidth - 1));
+    const tbody = document.querySelector('#code-table tbody');
+    tbody.innerHTML = `
+      <tr>
+        <td><strong>Bez znaku (NKB)</strong></td>
+        <td class="mono" style="font-size:1.1rem;color:#38bdf8;"><strong>${bitsToUnsigned(codeBits)}</strong></td>
+        <td>[0, ${maxU}]</td>
+        <td>Wszystkie bity mają wagi dodatnie</td>
+      </tr>
+      <tr>
+        <td><strong>Modułowy (SM)</strong></td>
+        <td class="mono" style="font-size:1.1rem;color:#f59e0b;"><strong>${bitsToSM(codeBits)}</strong></td>
+        <td>[-${maxS}, +${maxS}]</td>
+        <td>MSB = znak, reszta = moduł (dwa zera)</td>
+      </tr>
+      <tr>
+        <td><strong>Odwrotny (U1)</strong></td>
+        <td class="mono" style="font-size:1.1rem;color:#a855f7;"><strong>${bitsToU1(codeBits)}</strong></td>
+        <td>[-${maxS}, +${maxS}]</td>
+        <td>Ujemne = negacja bitowa (dwa zera)</td>
+      </tr>
+      <tr>
+        <td><strong>Dopełnieniowy (U2)</strong></td>
+        <td class="mono" style="font-size:1.1rem;color:#22c55e;"><strong>${bitsToU2(codeBits)}</strong></td>
+        <td>[${minU2}, +${maxS}]</td>
+        <td>Ujemne = negacja + 1 (jedno zero!)</td>
+      </tr>
+    `;
+  }
+
+  // --- TAB 3: 1-BIT CIRCUITS ---
+  let oneBitType = 'fa';
+  const oneBitIn = { a: 0, b: 0, c: 0, cmpState: 'eq' }; // cmpState: 'gt' | 'eq' | 'lt'
+
+  function select1Bit(type, btn) {
+    oneBitType = type;
+    btn.parentElement.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    render1Bit();
+  }
+  function toggle1Bit(key) {
+    oneBitIn[key] = 1 - oneBitIn[key];
+    render1Bit();
+  }
+  function set1BitCmpState(st) {
+    oneBitIn.cmpState = st;
+    render1Bit();
+  }
+
+  function render1Bit() {
+    const title = document.getElementById('onebit-title');
+    const ctrl = document.getElementById('onebit-controls');
+    const out = document.getElementById('onebit-output');
+    const form = document.getElementById('onebit-formulas');
+    const note = document.getElementById('onebit-note');
+    const tbl = document.getElementById('onebit-table');
+
+    const a = oneBitIn.a, b = oneBitIn.b, c = oneBitIn.c;
+
+    if (oneBitType === 'fa' || oneBitType === 'fs') {
+      const isFA = oneBitType === 'fa';
+      title.textContent = isFA ? 'Pełny 1-bitowy Sumator (FA — Zad. 3)' : 'Pełny 1-bitowy Subtraktor (FS — Zad. 4)';
+      const thirdName = isFA ? 'Przeniesienie wejściowe C_in' : 'Pożyczka wejściowa B_in';
+      ctrl.innerHTML = `
+        <div class="ctrl-row"><label>Bit A</label><button class="btn ${a?'btn-val-1':'btn-val-0'}" onclick="toggle1Bit('a')">A = ${a}</button></div>
+        <div class="ctrl-row"><label>Bit B</label><button class="btn ${b?'btn-val-1':'btn-val-0'}" onclick="toggle1Bit('b')">B = ${b}</button></div>
+        <div class="ctrl-row"><label>${thirdName}</label><button class="btn ${c?'btn-val-1':'btn-val-0'}" onclick="toggle1Bit('c')">${isFA?'C_in':'B_in'} = ${c}</button></div>
+      `;
+
+      if (isFA) {
+        const s = a ^ b ^ c;
+        const cout = (a & b) | (c & (a ^ b));
+        out.innerHTML = `Wynik: <strong>S = ${s}</strong>, <strong>C_out = ${cout}</strong> (ponieważ ${a} + ${b} + ${c} = ${a+b+c} = ${cout}${s}₂)`;
+        form.innerHTML = `S = A ⊕ B ⊕ C_in<br>C_out = A·B + C_in·(A ⊕ B)`;
+        note.innerHTML = `<strong>Jak uzyskać z panelu 47A?</strong> Podepnij bity pod <code>A0, B0, C0</code>, a pozostałe <code>A1..A3, B1..B3</code> do <code>0</code>. Wtedy <code>S0 = S</code>, a <code>S1 = C_out</code>! (Możesz też zbudować z bramek NAND/NOR.)`;
+
+        let rows = '<thead><tr><th>A</th><th>B</th><th>C_in</th><th>S</th><th>C_out</th></tr></thead><tbody>';
+        for (let ia=0; ia<2; ia++) for (let ib=0; ib<2; ib++) for (let ic=0; ic<2; ic++) {
+          const rs = ia ^ ib ^ ic;
+          const rc = (ia & ib) | (ic & (ia ^ ib));
+          const act = (ia===a && ib===b && ic===c) ? 'active-row' : '';
+          rows += `<tr class="${act}"><td>${ia}</td><td>${ib}</td><td>${ic}</td><td>${rs}</td><td>${rc}</td></tr>`;
+        }
+        tbl.innerHTML = rows + '</tbody>';
+      } else {
+        const d = a ^ b ^ c;
+        const bout = ((1 - a) & b) | (c & (1 - (a ^ b)));
+        out.innerHTML = `Wynik: <strong>D = ${d}</strong>, <strong>B_out = ${bout}</strong> (ponieważ ${a} - ${b} - ${c} = ${a-b-c})`;
+        form.innerHTML = `D = A ⊕ B ⊕ B_in<br>B_out = A̅·B + B_in·(A̅ + B) = A̅·B + B_in·(A ⊕ B)̅`;
+        note.innerHTML = `<strong>Ciekawostka arytmetyczna:</strong> <code>A - B - B_in</code> daje tę samą różnicę co <code>A + B̅ + B̅_in</code> (wtedy na <code>C_out</code> sumatora dostajesz <code>B̅_out</code>)!`;
+
+        let rows = '<thead><tr><th>A</th><th>B</th><th>B_in</th><th>D (A-B-B_in)</th><th>B_out</th></tr></thead><tbody>';
+        for (let ia=0; ia<2; ia++) for (let ib=0; ib<2; ib++) for (let ic=0; ic<2; ic++) {
+          const rd = ia ^ ib ^ ic;
+          const rb = ((1 - ia) & ib) | (ic & (1 - (ia ^ ib)));
+          const act = (ia===a && ib===b && ic===c) ? 'active-row' : '';
+          rows += `<tr class="${act}"><td>${ia}</td><td>${ib}</td><td>${ic}</td><td>${rd}</td><td>${rb}</td></tr>`;
+        }
+        tbl.innerHTML = rows + '</tbody>';
+      }
+    } else {
+      const isLSB = oneBitType === 'clsb';
+      title.textContent = isLSB ? 'Pełny 1-bitowy Komparator: LSB → MSB (Zad. 5)' : 'Pełny 1-bitowy Komparator: MSB → LSB (Zad. 6)';
+      const st = oneBitIn.cmpState;
+      ctrl.innerHTML = `
+        <div class="ctrl-row"><label>Aktualny bit A_i</label><button class="btn ${a?'btn-val-1':'btn-val-0'}" onclick="toggle1Bit('a')">A_i = ${a}</button></div>
+        <div class="ctrl-row"><label>Aktualny bit B_i</label><button class="btn ${b?'btn-val-1':'btn-val-0'}" onclick="toggle1Bit('b')">B_i = ${b}</button></div>
+        <div class="ctrl-row">
+          <label>Stan z poprzednich bitów (${isLSB?'młodszych':'starszych'})</label>
+          <div style="display:flex;gap:5px;">
+            <button class="pill ${st==='gt'?'active':''}" onclick="set1BitCmpState('gt')">A&gt;B</button>
+            <button class="pill ${st==='eq'?'active':''}" onclick="set1BitCmpState('eq')">A=B</button>
+            <button class="pill ${st==='lt'?'active':''}" onclick="set1BitCmpState('lt')">A&lt;B</button>
+          </div>
+        </div>
+      `;
+
+      let res = st;
+      if (isLSB) {
+        if (a > b) res = 'gt';
+        else if (a < b) res = 'lt';
+        else res = st;
+      } else {
+        if (st === 'eq') {
+          if (a > b) res = 'gt';
+          else if (a < b) res = 'lt';
+          else res = 'eq';
+        } else {
+          res = st;
+        }
+      }
+
+      const mapTxt = { gt: 'A > B (G=1, E=0, L=0)', eq: 'A = B (G=0, E=1, L=0)', lt: 'A < B (G=0, E=0, L=1)' };
+      out.innerHTML = `Wyjście: <strong>${mapTxt[res]}</strong>`;
+
+      if (isLSB) {
+        form.innerHTML = `Priorytet: aktualne (A_i, B_i) &gt; poprzednie (młodsze bity)<br>` +
+          `G_out = A_i·B̅_i + (A_i ⊕ B_i)̅ · G_in<br>` +
+          `L_out = A̅_i·B_i + (A_i ⊕ B_i)̅ · L_in<br>` +
+          `E_out = (A_i ⊕ B_i)̅ · E_in`;
+        note.innerHTML = `<strong>Jak uzyskać z komparatora 4-bitowego (7485)?</strong> Użyj <code>A0, B0</code> (reszta <code>A1..A3, B1..B3 = 0</code>), a wynik z młodszych bitów podaj na wejścia kaskadowe <code>WE</code>!`;
+      } else {
+        form.innerHTML = `Priorytet: poprzednie (starsze bity) &gt; aktualne (A_i, B_i)<br>` +
+          `G_out = G_in + E_in · A_i·B̅_i<br>` +
+          `L_out = L_in + E_in · A̅_i·B_i<br>` +
+          `E_out = E_in · (A_i ⊕ B_i)̅`;
+        note.innerHTML = `<strong>Jak uzyskać z komparatora 4-bitowego (7485)?</strong> Ponieważ starsze bity mają wyższy priorytet niż młodsze, podaj stan z poprzednich bitów na <strong>najstarszą parę</strong> <code>A3 = G_in, B3 = L_in</code>, a aktualne bity na <code>A2 = A_i, B2 = B_i</code> (reszta <code>0</code>, kaskada <code>(A=B)we=1</code>)!`;
+      }
+
+      const states = [['gt','1,0,0 (A>B)'], ['eq','0,1,0 (A=B)'], ['lt','0,0,1 (A<B)']];
+      let rows = '<thead><tr><th>Poprzedni (G,E,L)</th><th>A_i</th><th>B_i</th><th>Wyjście (G,E,L)</th></tr></thead><tbody>';
+      for (const [sk, slbl] of states) {
+        for (let ia=0; ia<2; ia++) for (let ib=0; ib<2; ib++) {
+          let r = sk;
+          if (isLSB) { if (ia>ib) r='gt'; else if (ia<ib) r='lt'; }
+          else { if (sk==='eq') { if (ia>ib) r='gt'; else if (ia<ib) r='lt'; } }
+          const rLbl = r==='gt' ? '1,0,0 (A>B)' : (r==='eq' ? '0,1,0 (A=B)' : '0,0,1 (A<B)');
+          const act = (sk===st && ia===a && ib===b) ? 'active-row' : '';
+          rows += `<tr class="${act}"><td>${slbl}</td><td>${ia}</td><td>${ib}</td><td>${rLbl}</td></tr>`;
+        }
+      }
+      tbl.innerHTML = rows + '</tbody>';
+    }
+  }
+
+  // --- TAB 4: SERIAL SIMULATOR ---
+  const ser = { mode: 'add', a: [1,0,1,0], b: [1,1,0,0], step: 0, memC: 0, memCmp: 'eq', history: [] };
+  function setSerialMode(m, btn) {
+    ser.mode = m;
+    btn.parentElement.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    resetSerial();
+  }
+  function toggleSerBit(which, idx) {
+    ser[which][idx] = 1 - ser[which][idx];
+    resetSerial();
+  }
+  function resetSerial() {
+    ser.step = 0;
+    ser.memC = 0;
+    ser.memCmp = 'eq';
+    ser.history = [];
+    renderSerial();
+  }
+  function stepSerial() {
+    if (ser.step >= 4) return;
+    const bitIdx = ser.mode === 'cmpmsb' ? (3 - ser.step) : ser.step;
+    const ai = ser.a[bitIdx], bi = ser.b[bitIdx];
+
+    if (ser.mode === 'add') {
+      const s = ai ^ bi ^ ser.memC;
+      const cout = (ai & bi) | (ser.memC & (ai ^ bi));
+      ser.history.push({ bitIdx, ai, bi, inState: 'Cin=' + ser.memC, out: 'S' + bitIdx + '=' + s, nextState: 'Cout=' + cout });
+      ser.memC = cout;
+    } else if (ser.mode === 'cmplsb') {
+      let next = ser.memCmp;
+      if (ai > bi) next = 'gt';
+      else if (ai < bi) next = 'lt';
+      ser.history.push({ bitIdx, ai, bi, inState: ser.memCmp.toUpperCase(), out: next.toUpperCase(), nextState: next.toUpperCase() });
+      ser.memCmp = next;
+    } else {
+      let next = ser.memCmp;
+      if (ser.memCmp === 'eq') {
+        if (ai > bi) next = 'gt';
+        else if (ai < bi) next = 'lt';
+      }
+      ser.history.push({ bitIdx, ai, bi, inState: ser.memCmp.toUpperCase(), out: next.toUpperCase(), nextState: next.toUpperCase() });
+      ser.memCmp = next;
+    }
+    ser.step++;
+    renderSerial();
+  }
+
+  function renderSerial() {
+    ['a','b'].forEach(w => {
+      const cont = document.getElementById('ser-' + w + '-bits');
+      cont.innerHTML = '';
+      for (let i = 3; i >= 0; i--) {
+        const b = document.createElement('button');
+        b.className = 'pin-btn ' + (ser[w][i] ? 'v1' : 'v0');
+        b.style.minWidth = '38px';
+        b.textContent = ser[w][i];
+        b.onclick = () => toggleSerBit(w, i);
+        cont.appendChild(b);
+      }
+      document.getElementById('ser-' + w + '-dec').textContent = bitsToUnsigned(ser[w]);
+    });
+
+    const order = ser.mode === 'cmpmsb' ? [3,2,1,0] : [0,1,2,3];
+    const tl = document.getElementById('serial-timeline');
+    tl.innerHTML = '';
+    order.forEach((bIdx, t) => {
+      const cell = document.createElement('div');
+      let cls = 'tape-cell';
+      if (t < ser.step) cls += ' done';
+      else if (t === ser.step) cls += ' cur';
+      cell.className = cls;
+      cell.innerHTML = `t${t+1}<br><span style="font-size:0.75rem;color:#94a3b8;">bit ${bIdx}</span><br>${ser.a[bIdx]}+${ser.b[bIdx]}`;
+      if (ser.mode !== 'add') cell.innerHTML = `t${t+1}<br><span style="font-size:0.75rem;color:#94a3b8;">bit ${bIdx}</span><br>${ser.a[bIdx]}:${ser.b[bIdx]}`;
+      tl.appendChild(cell);
+    });
+
+    const stateBox = document.getElementById('serial-state-box');
+    if (ser.step === 0) {
+      stateBox.innerHTML = ser.mode === 'add'
+        ? `<strong>Stan początkowy (po resecie przerzutnika):</strong> <code>Q = C_in = 0</code>. Zaczynamy od <strong>bitu 0 (LSB)</strong>!`
+        : `<strong>Stan początkowy (po resecie przerzutników):</strong> <code>EQ = 1 (A=B)</code>. Zaczynamy od bitu <strong>${ser.mode === 'cmpmsb' ? '3 (MSB)' : '0 (LSB)'}</strong>!`;
+    } else {
+      const last = ser.history[ser.history.length - 1];
+      stateBox.innerHTML = `<strong>Po takcie ${ser.step} (bit ${last.bitIdx}):</strong> wejście A=${last.ai}, B=${last.bi}, stan przed taktem <code>${last.inState}</code> → wynik w takcie: <code>${last.out}</code> → w przerzutnikach zapamiętano: <code>${last.nextState}</code>.`;
+    }
+
+    const resBox = document.getElementById('serial-result');
+    if (ser.history.length === 0) {
+      resBox.innerHTML = 'Kliknij „Następny takt zegara”, aby zasymulować kolejne takty.';
+    } else {
+      const lines = ser.history.map((h, i) => `Takt ${i+1} (bit ${h.bitIdx}): A=${h.ai}, B=${h.bi}, ${h.inState} ⇒ ${h.out} (do FF: ${h.nextState})`);
+      if (ser.step === 4) {
+        if (ser.mode === 'add') lines.push(`KONIEC: Sumaryczne przeniesienie w FF = ${ser.memC} (bit 4 wyniku!).`);
+        else lines.push(`KONIEC: Końcowy stan porównania = ${ser.memCmp.toUpperCase()} (prawdziwe: ${bitsToUnsigned(ser.a)} vs ${bitsToUnsigned(ser.b)}).`);
+      }
+      resBox.innerHTML = lines.join('<br>');
+    }
+  }
+
+  // Init
+  updateAdderUI();
+  updateCmpUI();
+  renderCodeExplorer();
+  render1Bit();
+  resetSerial();
+</script>
+</body>
+</html>

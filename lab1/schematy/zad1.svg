@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" width="100%" height="320" style="background:#ffffff; font-family: 'Segoe UI', Arial, sans-serif;">
+<defs>
+  <style>
+    .wire { stroke: #2b2d42; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .bus { stroke: #8d99ae; stroke-width: 1.5; stroke-dasharray: 4,4; fill: none; }
+    .gate { stroke: #1d3557; stroke-width: 2.2; fill: #f1faee; }
+    .gate-xor { stroke: #457b9d; stroke-width: 2.2; fill: #f1faee; }
+    .bubble { stroke: #1d3557; stroke-width: 2.2; fill: #f1faee; }
+    .pin-label { font-size: 13px; font-weight: bold; fill: #1d3557; }
+    .gate-label { font-size: 11px; font-weight: 600; fill: #457b9d; }
+    .title { font-size: 16px; font-weight: bold; fill: #1d3557; }
+    .subtitle { font-size: 12px; fill: #6c757d; }
+    .dot { fill: #1d3557; }
+    .out-label { font-size: 14px; font-weight: bold; fill: #e63946; }
+  </style>
+</defs>
+<text x="20" y="30" class="title">Zadanie 1: Suma wielokrotnością 2 lub 3 (NAND-NAND)</text>
+<text x="20" y="50" class="subtitle">Funkcja: Y = ~A0·~B0 + A0·B0 + ~A1·B1 + A1·~B1 = ~( ~(~A0·~B0) · ~(A0·B0) · ~(~A1·B1) · ~(A1·~B1) )</text>
+
+    <g>
+      <path d="M 220 70 h 25 a 25 25 0 0 1 0 50 h -25 z" class="gate"/>
+      <circle cx="274" cy="95" r="4" class="bubble"/>
+      <text x="238" y="99" class="gate-label">U1</text>
+    </g><line x1="120" y1="85" x2="220" y2="85" class="wire"/>
+<line x1="120" y1="105" x2="220" y2="105" class="wire"/>
+<text x="80" y="89" class="pin-label">~A0</text>
+<text x="80" y="109" class="pin-label">~B0</text>
+<circle cx="120" cy="85" r="3" class="dot"/>
+<circle cx="120" cy="105" r="3" class="dot"/>
+
+    <g>
+      <path d="M 220 130 h 25 a 25 25 0 0 1 0 50 h -25 z" class="gate"/>
+      <circle cx="274" cy="155" r="4" class="bubble"/>
+      <text x="238" y="159" class="gate-label">U2</text>
+    </g><line x1="120" y1="145" x2="220" y2="145" class="wire"/>
+<line x1="120" y1="165" x2="220" y2="165" class="wire"/>
+<text x="80" y="149" class="pin-label">A0</text>
+<text x="80" y="169" class="pin-label">B0</text>
+<circle cx="120" cy="145" r="3" class="dot"/>
+<circle cx="120" cy="165" r="3" class="dot"/>
+
+    <g>
+      <path d="M 220 190 h 25 a 25 25 0 0 1 0 50 h -25 z" class="gate"/>
+      <circle cx="274" cy="215" r="4" class="bubble"/>
+      <text x="238" y="219" class="gate-label">U3</text>
+    </g><line x1="120" y1="205" x2="220" y2="205" class="wire"/>
+<line x1="120" y1="225" x2="220" y2="225" class="wire"/>
+<text x="80" y="209" class="pin-label">~A1</text>
+<text x="80" y="229" class="pin-label">B1</text>
+<circle cx="120" cy="205" r="3" class="dot"/>
+<circle cx="120" cy="225" r="3" class="dot"/>
+
+    <g>
+      <path d="M 220 250 h 25 a 25 25 0 0 1 0 50 h -25 z" class="gate"/>
+      <circle cx="274" cy="275" r="4" class="bubble"/>
+      <text x="238" y="279" class="gate-label">U4</text>
+    </g><line x1="120" y1="265" x2="220" y2="265" class="wire"/>
+<line x1="120" y1="285" x2="220" y2="285" class="wire"/>
+<text x="80" y="269" class="pin-label">A1</text>
+<text x="80" y="289" class="pin-label">~B1</text>
+<circle cx="120" cy="265" r="3" class="dot"/>
+<circle cx="120" cy="285" r="3" class="dot"/>
+
+    <g>
+      <path d="M 440 130 h 35 a 37.5 37.5 0 0 1 0 75 h -35 z" class="gate"/>
+      <circle cx="516" cy="167.5" r="4.5" class="bubble"/>
+      <text x="462" y="172" class="gate-label">U5</text>
+    </g><polyline points="278,95 380,95 380,145 440,145" class="wire"/>
+<polyline points="278,155 360,155 360,160 440,160" class="wire"/>
+<polyline points="278,215 360,215 360,175 440,175" class="wire"/>
+<polyline points="278,275 380,275 380,190 440,190" class="wire"/>
+<line x1="520" y1="167.5" x2="600" y2="167.5" class="wire"/>
+<text x="610" y="172" class="out-label">Y (Wielokrotność 2 lub 3)</text>
+</svg>

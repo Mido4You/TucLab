@@ -1,0 +1,78 @@
+{
+  "title": "Lab 6 - Zadanie 8: Szeregowy komparator (od LSB do MSB)",
+  "description": "Automat Moore'a porównujący liczby bit po bicie od LSB do MSB: X=~(A^B), D_G = A*~B + X*Q_G, D_L = ~A*B + X*Q_L, EQ = ~(Q_G + Q_L).",
+  "inputs": {
+    "A": "Z1",
+    "B": "Z2",
+    "CLK": "Z3",
+    "RST_bar": "Z4"
+  },
+  "outputs": {
+    "GT": "FF1.Q",
+    "EQ": "NOR1.Y",
+    "LT": "FF2.Q"
+  },
+  "panels": [
+    { "panel_type": "35", "id": "35", "title_badge": "35 Z/Z" },
+    { "panel_type": "38", "id": "38#1", "title_badge": "38 #1", "footer_title": "PRZERZUTNIKI Q_G, Q_L + NOT" },
+    {
+      "panel_type": "36W",
+      "id": "36W#1",
+      "title_badge": "36W #1",
+      "footer_title": "TOR WIEKSZOSCI (Q_G)",
+      "slots": [
+        { "slot": 1, "gate": "XOR2", "id": "XOR1", "label": "A^B" },
+        { "slot": 2, "gate": "AND2", "id": "AND1", "label": "A*~B" },
+        { "slot": 3, "gate": "AND2", "id": "AND2", "label": "~A*B" },
+        { "slot": 4, "gate": "OR2", "id": "OR1", "label": "D_G" }
+      ]
+    },
+    {
+      "panel_type": "36W",
+      "id": "36W#2",
+      "title_badge": "36W #2",
+      "footer_title": "PODTRZYMANIE I WYJSCIE EQ",
+      "slots": [
+        { "slot": 1, "gate": "AND2", "id": "AND3", "label": "X*Q_G" },
+        { "slot": 2, "gate": "AND2", "id": "AND4", "label": "X*Q_L" },
+        { "slot": 3, "gate": "OR2", "id": "OR2", "label": "D_L" },
+        { "slot": 4, "gate": "NOR2", "id": "NOR1", "label": "EQ=~(QG+QL)" }
+      ]
+    }
+  ],
+  "nets": [
+    { "name": "S_bar_V5", "from": "38#1.V5.OUT", "to": ["FF1.S_bar", "FF2.S_bar"], "color": "#b91c1c", "stage": "zasilanie" },
+    { "name": "RST_bar", "from": "Z4.Z", "to": ["FF1.R_bar", "FF2.R_bar"], "color": "#7f8c8d", "stage": "zasilanie" },
+    { "name": "A", "from": "Z1.Z", "to": ["XOR1.A", "AND1.A"], "color": "#d94e3b", "stage": "wejscia" },
+    { "name": "A_bar", "from": "Z1.Z_bar", "to": ["AND2.A"], "color": "#e67e22", "stage": "wejscia" },
+    { "name": "B", "from": "Z2.Z", "to": ["XOR1.B", "AND2.B"], "color": "#16a085", "stage": "wejscia" },
+    { "name": "B_bar", "from": "Z2.Z_bar", "to": ["AND1.B"], "color": "#2980b9", "stage": "wejscia" },
+    { "name": "CLK", "from": "Z3.Z", "to": ["FF1.C", "FF2.C"], "color": "#2e86de", "stage": "wejscia" },
+    { "name": "AxorB", "from": "XOR1.Y", "to": ["INV_38.A"], "color": "#d4ac0d", "stage": "logika" },
+    { "name": "X_eq", "from": "INV_38.Y", "to": ["AND3.A", "AND4.A"], "color": "#e07a24", "stage": "logika" },
+    { "name": "Q_G", "from": "FF1.Q", "to": ["AND3.B", "NOR1.A"], "color": "#27ae60", "stage": "logika" },
+    { "name": "Q_L", "from": "FF2.Q", "to": ["AND4.B", "NOR1.B"], "color": "#8e44ad", "stage": "logika" },
+    { "name": "AgtB", "from": "AND1.Y", "to": ["OR1.A"], "color": "#c0392b", "stage": "logika" },
+    { "name": "X_QG", "from": "AND3.Y", "to": ["OR1.B"], "color": "#27ae60", "stage": "logika" },
+    { "name": "AltB", "from": "AND2.Y", "to": ["OR2.A"], "color": "#e84393", "stage": "logika" },
+    { "name": "X_QL", "from": "AND4.Y", "to": ["OR2.B"], "color": "#8e44ad", "stage": "logika" },
+    { "name": "D_G", "from": "OR1.Y", "to": ["FF1.D"], "color": "#f1f5f9", "stage": "wyjscia" },
+    { "name": "D_L", "from": "OR2.Y", "to": ["FF2.D"], "color": "#f1f5f9", "stage": "wyjscia" }
+  ],
+  "initial_switches": { "A": 0, "B": 0, "CLK": 0, "RST_bar": 0 },
+  "initial_state": { "FF1.Q": 0, "FF2.Q": 0 },
+  "test_sequence": [
+    { "A": 0, "B": 0, "CLK": 0, "RST_bar": 0, "expect": { "GT": 0, "EQ": 1, "LT": 0 }, "label": "Reset: stan początkowy EQ=1" },
+    { "A": 0, "B": 1, "CLK": 0, "RST_bar": 1, "expect": { "EQ": 1 }, "label": "1010 vs 1001 bit0 (LSB): A=0, B=1" },
+    { "A": 0, "B": 1, "CLK": 1, "RST_bar": 1, "expect": { "GT": 0, "EQ": 0, "LT": 1 }, "label": "CLK1^: tymczasowo LT=1" },
+    { "A": 1, "B": 0, "CLK": 0, "RST_bar": 1, "expect": { "LT": 1 }, "label": "bit1: A=1, B=0" },
+    { "A": 1, "B": 0, "CLK": 1, "RST_bar": 1, "expect": { "GT": 1, "EQ": 0, "LT": 0 }, "label": "CLK2^: nadpisanie na GT=1!" },
+    { "A": 0, "B": 0, "CLK": 0, "RST_bar": 1, "expect": { "GT": 1 }, "label": "bit2: A=0, B=0" },
+    { "A": 0, "B": 0, "CLK": 1, "RST_bar": 1, "expect": { "GT": 1, "EQ": 0, "LT": 0 }, "label": "CLK3^: utrzymanie GT=1" },
+    { "A": 1, "B": 1, "CLK": 0, "RST_bar": 1, "expect": { "GT": 1 }, "label": "bit3 (MSB): A=1, B=1" },
+    { "A": 1, "B": 1, "CLK": 1, "RST_bar": 1, "expect": { "GT": 1, "EQ": 0, "LT": 0 }, "label": "CLK4^: wynik końcowy 10 > 9 (GT=1)" },
+    { "A": 0, "B": 0, "CLK": 0, "RST_bar": 0, "expect": { "GT": 0, "EQ": 1, "LT": 0 }, "label": "Reset przed kolejną parą (EQ=1)" },
+    { "A": 1, "B": 1, "CLK": 0, "RST_bar": 1, "expect": { "EQ": 1 }, "label": "1101 vs 1101 bit0: A=1, B=1" },
+    { "A": 1, "B": 1, "CLK": 1, "RST_bar": 1, "expect": { "GT": 0, "EQ": 1, "LT": 0 }, "label": "CLK1^: nadal EQ=1" }
+  ]
+}

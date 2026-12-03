@@ -1,0 +1,34 @@
+{
+  "title": "Demo Panel 37: Przerzutnik JK Master-Slave (wyzwalanie zboczem opadającym C oraz S̄/R̄)",
+  "description": "Dowód działania JK-MS na Panelu 37: zbocze narastające 0->1 ładuje tylko stopień Master, a wyjście Q zmienia stan dopiero przy opadającym zboczu 1->0.",
+  "inputs": {
+    "C": "Z1",
+    "S_bar": "Z2",
+    "R_bar": "Z3"
+  },
+  "outputs": {
+    "Q": "JK1.Q",
+    "Q_bar": "JK1.Q_bar"
+  },
+  "panels": [
+    { "panel_type": "35", "id": "35", "title_badge": "35 Z/Z" },
+    { "panel_type": "37", "id": "37#1", "title_badge": "37", "footer_title": "PRZERZUTNIKI JK-MS" }
+  ],
+  "nets": [
+    { "name": "JK_V5", "from": "37#1.V5.OUT", "to": ["JK1.J", "JK1.K"], "stage": "zasilanie" },
+    { "name": "CLK", "from": "Z1.Z", "to": ["JK1.C"], "color": "#2e86de", "stage": "wejscia" },
+    { "name": "S_bar", "from": "Z2.Z", "to": ["JK1.S_bar"], "color": "#e07a24", "stage": "wejscia" },
+    { "name": "R_bar", "from": "Z3.Z", "to": ["JK1.R_bar"], "color": "#8e44ad", "stage": "wejscia" }
+  ],
+  "initial_switches": { "C": 0, "S_bar": 1, "R_bar": 1 },
+  "initial_state": { "JK1.Q": 0 },
+  "test_sequence": [
+    { "C": 0, "S_bar": 1, "R_bar": 1, "expect": { "Q": 0, "Q_bar": 1 }, "label": "Stan początkowy Q=0" },
+    { "C": 1, "S_bar": 1, "R_bar": 1, "expect": { "Q": 0, "Q_bar": 1 }, "label": "C: 0->1 (Master=1, Slave bez zmian Q=0)" },
+    { "C": 0, "S_bar": 1, "R_bar": 1, "expect": { "Q": 1, "Q_bar": 0 }, "label": "C: 1->0 (zbocze opadające: Q przełącza na 1!)" },
+    { "C": 1, "S_bar": 1, "R_bar": 1, "expect": { "Q": 1, "Q_bar": 0 }, "label": "C: 0->1 (Master=0, Slave bez zmian Q=1)" },
+    { "C": 0, "S_bar": 1, "R_bar": 1, "expect": { "Q": 0, "Q_bar": 1 }, "label": "C: 1->0 (zbocze opadające: Q przełącza na 0!)" },
+    { "C": 0, "S_bar": 0, "R_bar": 1, "expect": { "Q": 1, "Q_bar": 0 }, "label": "Asynchroniczne S̄=0 ustawia Q=1" },
+    { "C": 0, "S_bar": 1, "R_bar": 0, "expect": { "Q": 0, "Q_bar": 1 }, "label": "Asynchroniczne R̄=0 zeruje Q=0" }
+  ]
+}

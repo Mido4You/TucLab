@@ -1,0 +1,41 @@
+{
+  "title": "Lab 5 — Zadanie 3 (Wariant D + bramki bez stanu don't care): Nieparzysta (1. bit LSB)",
+  "description": "Automat Moore'a bez stanu 01: D1=!Q1, D2=!Q1*X (NAND2 + NOT na Panelu 36B). Wyjście Y = Q2 (zero bramek na wyjściu!).",
+  "inputs": {
+    "X": "Z1",
+    "CLK": "Z2",
+    "RST_bar": "Z3"
+  },
+  "outputs": {
+    "Q1": "FF1.Q",
+    "Q2": "FF2.Q",
+    "Y": "FF2.Q"
+  },
+  "panels": [
+    { "panel_type": "35", "id": "35", "title_badge": "35 Z/Z" },
+    { "panel_type": "38", "id": "38#1", "title_badge": "38 #1", "footer_title": "PRZERZUTNIKI D (#1)" },
+    { "panel_type": "36B", "id": "36B#1", "title_badge": "36B", "footer_title": "BRAMKA D2 = !Q1 * X" }
+  ],
+  "nets": [
+    { "name": "RST_bar", "from": "Z3.Z", "to": ["FF1.R_bar", "FF2.R_bar"], "color": "#7f8c8d", "stage": "zasilanie" },
+    { "name": "X", "from": "Z1.Z", "to": ["NAND1.B"], "color": "#d94e3b", "stage": "wejscia" },
+    { "name": "CLK", "from": "Z2.Z", "to": ["FF1.C", "FF2.C"], "color": "#2e86de", "stage": "wejscia" },
+    { "name": "D1_loop", "from": "FF1.Q_bar", "to": ["FF1.D"], "color": "#e07a24", "stage": "logika" },
+    { "name": "Q1_bar", "from": "FF1.Q_bar", "to": ["NAND1.A"], "color": "#27ae60", "stage": "logika" },
+    { "name": "nand_y", "from": "NAND1.Y", "to": ["NOT1.A"], "color": "#8e44ad", "stage": "logika" },
+    { "name": "D2_in", "from": "NOT1.Y", "to": ["FF2.D"], "color": "#f1f5f9", "stage": "wyjscia" }
+  ],
+  "initial_switches": { "X": 0, "CLK": 0, "RST_bar": 0 },
+  "initial_state": { "FF1.Q": 0, "FF2.Q": 0 },
+  "test_sequence": [
+    { "X": 0, "CLK": 0, "RST_bar": 0, "expect": { "Q1": 0, "Q2": 0, "Y": 0 }, "label": "Reset Q1=0, Q2=0" },
+    { "X": 1, "CLK": 0, "RST_bar": 1, "expect": { "Y": 0 }, "label": "Słowo 1=[1,0] (od LSB): podano LSB=1" },
+    { "X": 1, "CLK": 1, "RST_bar": 1, "expect": { "Q1": 1, "Q2": 1, "Y": 1 }, "label": "Zbocze po LSB=1 -> WYKRYTO Y=1!" },
+    { "X": 0, "CLK": 0, "RST_bar": 1, "expect": { "Q1": 1, "Q2": 1, "Y": 1 }, "label": "Podawanie MSB=0: Y=1 przez cały takt" },
+    { "X": 0, "CLK": 1, "RST_bar": 1, "expect": { "Q1": 0, "Q2": 0, "Y": 0 }, "label": "Koniec słowa -> czysty powrót do 00" },
+    { "X": 0, "CLK": 0, "RST_bar": 1, "expect": { "Y": 0 }, "label": "Słowo 2=[0,1] (od LSB): podano LSB=0" },
+    { "X": 0, "CLK": 1, "RST_bar": 1, "expect": { "Q1": 1, "Q2": 0, "Y": 0 }, "label": "Zbocze po LSB=0 -> parzysta (Y=0)" },
+    { "X": 1, "CLK": 0, "RST_bar": 1, "expect": { "Q1": 1, "Q2": 0, "Y": 0 }, "label": "Podawanie MSB=1 -> Y=0" },
+    { "X": 1, "CLK": 1, "RST_bar": 1, "expect": { "Q1": 0, "Q2": 0, "Y": 0 }, "label": "Koniec słowa 2 -> powrót do 00 (brak stanu 01)" }
+  ]
+}

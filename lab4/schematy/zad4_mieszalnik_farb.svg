@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740" width="100%" height="740" style="background:#ffffff; font-family: 'Segoe UI', -apple-system, Arial, sans-serif;">
+<defs>
+  <style>
+    .title { font-size: 16px; font-weight: bold; fill: #1d3557; }
+    .subtitle { font-size: 12px; fill: #457b9d; }
+    .section-title { font-size: 13px; font-weight: bold; fill: #1d3557; }
+    .node-circ { fill: #f8fafc; stroke: #1d3557; stroke-width: 2.2; }
+    .node-txt-main { font-size: 12px; font-weight: bold; fill: #0f172a; text-anchor: middle; }
+    .node-txt-sub { font-size: 10px; fill: #475569; text-anchor: middle; }
+    .trans-line { stroke: #334155; stroke-width: 1.8; fill: none; marker-end: url(#arrow4); }
+    .trans-txt { font-size: 10px; font-weight: bold; fill: #0369a1; }
+    .gate-and { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; }
+    .gate-or { fill: #fdf2f8; stroke: #db2777; stroke-width: 1.6; }
+    .gate-nor { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.6; }
+    .gate-txt { font-size: 11px; font-weight: bold; fill: #1e293b; text-anchor: middle; }
+    .wire { stroke: #0f172a; stroke-width: 1.4; fill: none; }
+    .sig-name { font-size: 12px; font-weight: bold; fill: #1e293b; text-anchor: end; }
+    .sig-h2o { stroke: #0284c7; stroke-width: 2.2; fill: none; }
+    .grid-line { stroke: #e2e8f0; stroke-width: 1.2; stroke-dasharray: 2,2; }
+    .phase-label { font-size: 9.5px; font-weight: bold; fill: #64748b; text-anchor: middle; }
+    .pin-lbl { font-size: 9.5px; fill: #475569; }
+  </style>
+  <marker id="arrow4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+  </marker>
+</defs>
+
+<!-- NAGLOWEK -->
+<rect x="15" y="10" width="1170" height="46" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="35" y="32" class="title">Zadanie 4: Zbiornik mieszalnika farb (czujniki x1, x2, x3 &#8226; Z1, Z2, M, O)</text>
+<text x="35" y="47" class="subtitle">Pełny schemat ideowy na bramkach logicznych &#8226; Sekwencja technologiczna 4 faz &#8226; Przebiegi czasowe</text>
+
+<!-- PANEL LEWY: GRAF CYKLU TECHNOLOGICZNEGO -->
+<rect x="15" y="64" width="410" height="345" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="30" y="86" class="section-title">1. Graf sekwencji technologicznej (kod Graya)</text>
+
+<!-- Faza 1: Z1 -->
+<circle cx="95" cy="160" r="36" class="node-circ"/>
+<text x="95" y="152" class="node-txt-main">Faza 1</text>
+<text x="95" y="166" font-size="10" font-weight="bold" fill="#0284c7" text-anchor="middle">y1y2 = 00</text>
+<text x="95" y="180" class="node-txt-sub" fill="#2563eb" font-weight="bold">Z1=1</text>
+
+<!-- Faza 2: Z2 + M -->
+<circle cx="315" cy="160" r="36" class="node-circ"/>
+<text x="315" y="152" class="node-txt-main">Faza 2</text>
+<text x="315" y="166" font-size="10" font-weight="bold" fill="#0284c7" text-anchor="middle">y1y2 = 01</text>
+<text x="315" y="180" class="node-txt-sub" fill="#d97706" font-weight="bold">Z2=1, M=1</text>
+
+<!-- Faza 3: Oproznianie O (pelny) -->
+<circle cx="315" cy="295" r="36" class="node-circ"/>
+<text x="315" y="287" class="node-txt-main">Faza 3</text>
+<text x="315" y="301" font-size="10" font-weight="bold" fill="#0284c7" text-anchor="middle">y1y2 = 11</text>
+<text x="315" y="315" class="node-txt-sub" fill="#dc2626" font-weight="bold">O=1</text>
+
+<!-- Faza 4: Oproznianie O (ponizej x2) -->
+<circle cx="95" cy="295" r="36" class="node-circ"/>
+<text x="95" y="287" class="node-txt-main">Faza 4</text>
+<text x="95" y="301" font-size="10" font-weight="bold" fill="#0284c7" text-anchor="middle">y1y2 = 10</text>
+<text x="95" y="315" class="node-txt-sub" fill="#dc2626" font-weight="bold">O=1</text>
+
+<!-- Przejscia -->
+<path d="M 131 160 L 279 160" class="trans-line"/>
+<text x="205" y="152" class="trans-txt" text-anchor="middle">x2=1</text>
+
+<path d="M 315 196 L 315 259" class="trans-line"/>
+<text x="325" y="230" class="trans-txt">x1=1</text>
+
+<path d="M 279 295 L 131 295" class="trans-line"/>
+<text x="205" y="287" class="trans-txt" text-anchor="middle">x2=0</text>
+
+<path d="M 95 259 L 95 196" class="trans-line"/>
+<text x="65" y="230" class="trans-txt">x3=0</text>
+
+<!-- PANEL PRAWY: DEDYKOWANY SCHEMAT BRAMKOWY -->
+<rect x="435" y="64" width="750" height="345" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="450" y="86" class="section-title">2. Schemat ideowy na bramkach logicznych (Panel 36)</text>
+
+<!-- Sekcja Zmiennych Stanu Y1, Y2 -->
+<rect x="445" y="100" width="315" height="295" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="455" y="120" font-size="11" font-weight="bold" fill="#7c3aed">Zmienne stanu pamięci procesu:</text>
+
+<!-- Bramki dla Y1: x1 + y1*x2 + y1*x3 -->
+<text x="455" y="140" font-size="10" fill="#334155">&#8226; Y1 = x1 + y1&#183;x2 + y1&#183;x3 :</text>
+<rect x="460" y="150" width="40" height="24" rx="4" class="gate-and"/>
+<text x="480" y="166" class="gate-txt">&amp;</text>
+<text x="445" y="158" class="pin-lbl">y1</text>
+<text x="445" y="170" class="pin-lbl">x2</text>
+
+<rect x="460" y="180" width="40" height="24" rx="4" class="gate-and"/>
+<text x="480" y="196" class="gate-txt">&amp;</text>
+<text x="445" y="188" class="pin-lbl">y1</text>
+<text x="445" y="200" class="pin-lbl">x3</text>
+
+<rect x="535" y="155" width="45" height="40" rx="4" class="gate-or"/>
+<text x="557" y="180" class="gate-txt">&#8805;1</text>
+<line x1="500" y1="162" x2="535" y2="170" class="wire"/>
+<line x1="500" y1="192" x2="535" y2="185" class="wire"/>
+<line x1="445" y1="145" x2="535" y2="160" class="wire"/>
+<text x="430" y="147" class="pin-lbl">x1</text>
+<line x1="580" y1="175" x2="625" y2="175" class="wire"/>
+<circle cx="625" cy="175" r="3" fill="#7c3aed"/>
+<text x="605" y="167" font-size="10.5" font-weight="bold" fill="#7c3aed">Y1</text>
+
+<!-- Bramki dla Y2: x2*y1_bar + y2*x1 + y2*x2 -->
+<text x="455" y="235" font-size="10" fill="#334155">&#8226; Y2 = x2&#183;y1&#773; + y2&#183;x1 + y2&#183;x2 :</text>
+<rect x="460" y="245" width="40" height="24" rx="4" class="gate-and"/>
+<text x="480" y="261" class="gate-txt">&amp;</text>
+<text x="442" y="253" class="pin-lbl">x2</text>
+<text x="442" y="265" class="pin-lbl">y1&#773;</text>
+
+<rect x="460" y="275" width="40" height="24" rx="4" class="gate-and"/>
+<text x="480" y="291" class="gate-txt">&amp;</text>
+<text x="442" y="283" class="pin-lbl">y2</text>
+<text x="442" y="295" class="pin-lbl">x1</text>
+
+<rect x="460" y="305" width="40" height="24" rx="4" class="gate-and"/>
+<text x="480" y="321" class="gate-txt">&amp;</text>
+<text x="442" y="313" class="pin-lbl">y2</text>
+<text x="442" y="325" class="pin-lbl">x2</text>
+
+<rect x="535" y="265" width="45" height="46" rx="4" class="gate-or"/>
+<text x="557" y="293" class="gate-txt">&#8805;1</text>
+<line x1="500" y1="257" x2="535" y2="275" class="wire"/>
+<line x1="500" y1="287" x2="535" y2="288" class="wire"/>
+<line x1="500" y1="317" x2="535" y2="300" class="wire"/>
+<line x1="580" y1="288" x2="625" y2="288" class="wire"/>
+<circle cx="625" cy="288" r="3" fill="#7c3aed"/>
+<text x="605" y="280" font-size="10.5" font-weight="bold" fill="#7c3aed">Y2</text>
+
+<line x1="625" y1="175" x2="625" y2="365" class="wire-fb"/>
+<line x1="625" y1="365" x2="435" y2="365" class="wire-fb"/>
+<text x="455" y="380" font-size="9" font-weight="bold" fill="#7c3aed">Sprzężenia zwrotne Y1&#8594;y1, Y2&#8594;y2</text>
+
+<!-- Sekcja Wyjsc Wykonawczych Z1, Z2, M, O -->
+<rect x="770" y="100" width="405" height="295" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="785" y="122" font-size="11.5" font-weight="bold" fill="#0f172a">Bramki elementów wykonawczych:</text>
+
+<!-- Z1 = y1_bar * y2_bar (Bramka NOR) -->
+<text x="785" y="145" font-size="10.5" fill="#334155">&#8226; Zawór Z1 = y1&#773; &#183; y2&#773; = (y1 + y2)&#773; (Bramka NOR):</text>
+<rect x="800" y="152" width="50" height="30" rx="4" class="gate-nor"/>
+<text x="822" y="171" class="gate-txt">&#8805;1</text>
+<circle cx="854" cy="167" r="3" fill="#ffffff" stroke="#dc2626" stroke-width="1.6"/>
+<line x1="857" y1="167" x2="930" y2="167" style="stroke:#2563eb; stroke-width:2.2; fill:none;"/>
+<polygon points="930,162 945,167 930,172" fill="#2563eb"/>
+<text x="955" y="171" font-size="11" font-weight="bold" fill="#2563eb">Zawór Z1 (LED)</text>
+
+<!-- Z2 = y1_bar * y2 (Bramka AND) -->
+<text x="785" y="210" font-size="10.5" fill="#334155">&#8226; Zawór Z2 oraz Mieszadło M = y1&#773; &#183; y2 (Bramka AND):</text>
+<rect x="800" y="217" width="50" height="30" rx="4" class="gate-and"/>
+<text x="825" y="236" class="gate-txt">&amp;</text>
+<line x1="850" y1="232" x2="930" y2="232" style="stroke:#d97706; stroke-width:2.2; fill:none;"/>
+<polygon points="930,227 945,232 930,237" fill="#d97706"/>
+<text x="955" y="231" font-size="11" font-weight="bold" fill="#d97706">Zawór Z2 (LED)</text>
+
+<line x1="910" y1="232" x2="910" y2="255" style="stroke:#16a34a; stroke-width:2.2; fill:none;"/>
+<line x1="910" y1="255" x2="930" y2="255" style="stroke:#16a34a; stroke-width:2.2; fill:none;"/>
+<polygon points="930,250 945,255 930,260" fill="#16a34a"/>
+<text x="955" y="259" font-size="11" font-weight="bold" fill="#16a34a">Mieszadło M (LED)</text>
+
+<!-- Odplyw O = y1 -->
+<text x="785" y="295" font-size="10.5" fill="#334155">&#8226; Zawór odpływu O = y1 (Bezpośrednio ze stanu y1):</text>
+<line x1="800" y1="312" x2="930" y2="312" style="stroke:#dc2626; stroke-width:2.2; fill:none;"/>
+<polygon points="930,307 945,312 930,317" fill="#dc2626"/>
+<text x="955" y="316" font-size="11" font-weight="bold" fill="#dc2626">Odpływ O (LED)</text>
+
+<text x="785" y="355" font-size="10" font-weight="bold" fill="#166534">&#10004; Kompletna realizacja procesu chemicznego na bramkach Panelu 36!</text>
+
+<!-- DOL: PRZEBIEGI CZASOWE -->
+<rect x="15" y="420" width="1170" height="305" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="35" y="440" class="section-title">3. Przebieg czasowy pełnego cyklu produkcji farby w mieszalniku</text>
+
+<line x1="150" y1="450" x2="150" y2="710" class="grid-line"/>
+<line x1="390" y1="450" x2="390" y2="710" class="grid-line"/>
+<line x1="630" y1="450" x2="630" y2="710" class="grid-line"/>
+<line x1="870" y1="450" x2="870" y2="710" class="grid-line"/>
+<line x1="1080" y1="450" x2="1080" y2="710" class="grid-line"/>
+
+<text x="270" y="455" class="phase-label">1. Dopływ Z1 (do x2)</text>
+<text x="510" y="455" class="phase-label">2. Dopływ Z2 + Mieszadło M (do x1)</text>
+<text x="750" y="455" class="phase-label">3. Opróżnianie odpływem O (do x3)</text>
+<text x="975" y="455" class="phase-label">4. Restart cyklu (Z1)</text>
+
+<!-- Poziom cieczy -->
+<text x="140" y="480" class="sig-name">Poziom cieczy</text>
+<polyline points="150,495 390,475 630,460 870,495 1080,475" class="sig-h2o"/>
+<text x="148" y="463" font-size="9" fill="#0284c7">x1 (góra)</text>
+<text x="148" y="478" font-size="9" fill="#0284c7">x2 (środek)</text>
+<text x="148" y="498" font-size="9" fill="#0284c7">x3 (dół)</text>
+
+<!-- Zawor Z1 -->
+<text x="140" y="525" class="sig-name" style="fill:#2563eb;">Zawór Z1</text>
+<polyline points="150,515 390,515 390,535 870,535 870,515 1150,515" style="stroke:#2563eb; stroke-width:2.2; fill:none;"/>
+
+<!-- Zawor Z2 -->
+<text x="140" y="565" class="sig-name" style="fill:#d97706;">Zawór Z2</text>
+<polyline points="150,575 390,575 390,555 630,555 630,575 1150,575" style="stroke:#d97706; stroke-width:2.2; fill:none;"/>
+
+<!-- Mieszadlo M -->
+<text x="140" y="605" class="sig-name" style="fill:#16a34a;">Mieszadło M</text>
+<polyline points="150,615 390,615 390,595 630,595 630,615 1150,615" style="stroke:#16a34a; stroke-width:2.2; fill:none;"/>
+
+<!-- Odplyw O -->
+<text x="140" y="645" class="sig-name" style="fill:#dc2626;">Odpływ O</text>
+<polyline points="150,655 630,655 630,635 870,635 870,655 1150,655" style="stroke:#dc2626; stroke-width:2.2; fill:none;"/>
+
+<!-- Stan y1 -->
+<text x="140" y="685" class="sig-name" style="fill:#7c3aed;">Stan y1</text>
+<polyline points="150,695 630,695 630,675 870,675 870,695 1150,695" style="stroke:#7c3aed; stroke-width:2.0; fill:none;"/>
+
+</svg>

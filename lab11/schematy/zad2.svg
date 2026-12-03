@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 680" width="100%" height="680" style="background:#ffffff; font-family: 'Segoe UI', -apple-system, Arial, sans-serif;">
+<defs>
+  <style>
+    .wire { stroke: #2b2d42; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-thin { stroke: #4a5568; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-z1 { stroke: #1d3557; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-z2 { stroke: #2a9d8f; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-z3 { stroke: #e76f51; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-z4 { stroke: #9b5de5; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .rail-vcc { stroke: #e63946; stroke-width: 2.5; fill: none; }
+    .rail-gnd { stroke: #1d3557; stroke-width: 2.5; fill: none; }
+    .rail-sig { stroke: #2a9d8f; stroke-width: 2; fill: none; }
+    .rail-sig-inv { stroke: #e76f51; stroke-width: 2; fill: none; }
+    .chip { stroke: #1d3557; stroke-width: 2.5; fill: #f8fafc; rx: 8; ry: 8; }
+    .chip-hdr { fill: #1d3557; font-size: 15px; font-weight: bold; text-anchor: middle; }
+    .chip-sub { fill: #64748b; font-size: 11px; text-anchor: middle; }
+    .pin-label { font-size: 11px; font-weight: 600; fill: #334155; }
+    .pin-label-r { font-size: 11px; font-weight: 600; fill: #334155; text-anchor: end; }
+    .gate { stroke: #1d3557; stroke-width: 2.2; fill: #f1faee; }
+    .gate-xor { stroke: #457b9d; stroke-width: 2.2; fill: #f1faee; }
+    .bubble { stroke: #1d3557; stroke-width: 2; fill: #ffffff; }
+    .gate-label { font-size: 10px; font-weight: bold; fill: #1d3557; }
+    .title { font-size: 17px; font-weight: bold; fill: #1d3557; }
+    .subtitle { font-size: 12px; fill: #64748b; }
+    .dot { fill: #1d3557; }
+    .dot-z1 { fill: #1d3557; }
+    .dot-z2 { fill: #2a9d8f; }
+    .dot-z3 { fill: #e76f51; }
+    .dot-z4 { fill: #9b5de5; }
+    .out-label { font-size: 15px; font-weight: bold; fill: #e63946; }
+    .tag { font-size: 11px; font-weight: bold; fill: white; }
+    .box-title { font-size: 12.5px; font-weight: bold; }
+    .pin-tag { font-size: 9.5px; font-weight: bold; fill: #475569; }
+  </style>
+</defs>
+<text x="25" y="32" class="title">Zadanie 2: Układ wielowyjściowy (Z1, Z2, Z3, Z4) na demultiplekserze 16-bitowym</text>
+<text x="25" y="52" class="subtitle">DMUX 1:16 (dekoder 74154 z wyjściami aktywnymi w zerze) + bramki NAND wielowejściowe</text>
+<rect x="80" y="80" width="180" height="560" class="chip"/>
+<text x="170" y="106" class="chip-hdr">DMUX 1:16</text>
+<text x="170" y="122" class="chip-sub">(Dekoder 74154)</text>
+<line x1="20" y1="190" x2="80" y2="190" class="wire"/>
+<circle cx="20" cy="190" r="3" class="dot"/>
+<text x="8" y="194" class="pin-label" style="font-size:12px; font-weight:bold;">x1</text>
+<text x="88" y="194" class="pin-label">S3</text>
+<line x1="20" y1="240" x2="80" y2="240" class="wire"/>
+<circle cx="20" cy="240" r="3" class="dot"/>
+<text x="8" y="244" class="pin-label" style="font-size:12px; font-weight:bold;">x2</text>
+<text x="88" y="244" class="pin-label">S2</text>
+<line x1="20" y1="290" x2="80" y2="290" class="wire"/>
+<circle cx="20" cy="290" r="3" class="dot"/>
+<text x="8" y="294" class="pin-label" style="font-size:12px; font-weight:bold;">x3</text>
+<text x="88" y="294" class="pin-label">S1</text>
+<line x1="20" y1="340" x2="80" y2="340" class="wire"/>
+<circle cx="20" cy="340" r="3" class="dot"/>
+<text x="8" y="344" class="pin-label" style="font-size:12px; font-weight:bold;">x4</text>
+<text x="88" y="344" class="pin-label">S0</text>
+<line x1="260" y1="145" x2="272" y2="145" class="wire-thin"/>
+<circle cx="272" cy="145" r="2.5" class="bubble"/>
+<text x="254" y="149" class="pin-label-r">~Y0</text>
+<line x1="260" y1="174" x2="272" y2="174" class="wire-thin"/>
+<circle cx="272" cy="174" r="2.5" class="bubble"/>
+<text x="254" y="178" class="pin-label-r">~Y1</text>
+<line x1="260" y1="203" x2="272" y2="203" class="wire-thin"/>
+<circle cx="272" cy="203" r="2.5" class="bubble"/>
+<text x="254" y="207" class="pin-label-r">~Y2</text>
+<line x1="260" y1="232" x2="272" y2="232" class="wire-thin"/>
+<circle cx="272" cy="232" r="2.5" class="bubble"/>
+<text x="254" y="236" class="pin-label-r">~Y3</text>
+<line x1="260" y1="261" x2="272" y2="261" class="wire-thin"/>
+<circle cx="272" cy="261" r="2.5" class="bubble"/>
+<text x="254" y="265" class="pin-label-r">~Y4</text>
+<line x1="260" y1="290" x2="272" y2="290" class="wire-thin"/>
+<circle cx="272" cy="290" r="2.5" class="bubble"/>
+<text x="254" y="294" class="pin-label-r">~Y5</text>
+<line x1="260" y1="319" x2="272" y2="319" class="wire-thin"/>
+<circle cx="272" cy="319" r="2.5" class="bubble"/>
+<text x="254" y="323" class="pin-label-r">~Y6</text>
+<line x1="260" y1="348" x2="272" y2="348" class="wire-thin"/>
+<circle cx="272" cy="348" r="2.5" class="bubble"/>
+<text x="254" y="352" class="pin-label-r">~Y7</text>
+<line x1="260" y1="377" x2="272" y2="377" class="wire-thin"/>
+<circle cx="272" cy="377" r="2.5" class="bubble"/>
+<text x="254" y="381" class="pin-label-r">~Y8</text>
+<line x1="260" y1="406" x2="272" y2="406" class="wire-thin"/>
+<circle cx="272" cy="406" r="2.5" class="bubble"/>
+<text x="254" y="410" class="pin-label-r">~Y9</text>
+<line x1="260" y1="435" x2="272" y2="435" class="wire-thin"/>
+<circle cx="272" cy="435" r="2.5" class="bubble"/>
+<text x="254" y="439" class="pin-label-r">~Y10</text>
+<line x1="260" y1="464" x2="272" y2="464" class="wire-thin"/>
+<circle cx="272" cy="464" r="2.5" class="bubble"/>
+<text x="254" y="468" class="pin-label-r">~Y11</text>
+<line x1="260" y1="493" x2="272" y2="493" class="wire-thin"/>
+<circle cx="272" cy="493" r="2.5" class="bubble"/>
+<text x="254" y="497" class="pin-label-r">~Y12</text>
+<line x1="260" y1="522" x2="272" y2="522" class="wire-thin"/>
+<circle cx="272" cy="522" r="2.5" class="bubble"/>
+<text x="254" y="526" class="pin-label-r">~Y13</text>
+<line x1="260" y1="551" x2="272" y2="551" class="wire-thin"/>
+<circle cx="272" cy="551" r="2.5" class="bubble"/>
+<text x="254" y="555" class="pin-label-r">~Y14</text>
+<line x1="260" y1="580" x2="272" y2="580" class="wire-thin"/>
+<circle cx="272" cy="580" r="2.5" class="bubble"/>
+<text x="254" y="584" class="pin-label-r">~Y15</text>
+<line x1="274.5" y1="174" x2="290" y2="174" class="wire-thin"/>
+<circle cx="290" cy="174" r="2" class="dot"/>
+<line x1="274.5" y1="203" x2="306" y2="203" class="wire-thin"/>
+<circle cx="306" cy="203" r="2" class="dot"/>
+<line x1="274.5" y1="319" x2="322" y2="319" class="wire-thin"/>
+<circle cx="322" cy="319" r="2" class="dot"/>
+<line x1="274.5" y1="348" x2="338" y2="348" class="wire-thin"/>
+<circle cx="338" cy="348" r="2" class="dot"/>
+<line x1="274.5" y1="377" x2="354" y2="377" class="wire-thin"/>
+<circle cx="354" cy="377" r="2" class="dot"/>
+<line x1="274.5" y1="435" x2="370" y2="435" class="wire-thin"/>
+<circle cx="370" cy="435" r="2" class="dot"/>
+<line x1="274.5" y1="464" x2="386" y2="464" class="wire-thin"/>
+<circle cx="386" cy="464" r="2" class="dot"/>
+<line x1="274.5" y1="493" x2="402" y2="493" class="wire-thin"/>
+<circle cx="402" cy="493" r="2" class="dot"/>
+<line x1="274.5" y1="522" x2="418" y2="522" class="wire-thin"/>
+<circle cx="418" cy="522" r="2" class="dot"/>
+<line x1="274.5" y1="551" x2="434" y2="551" class="wire-thin"/>
+<circle cx="434" cy="551" r="2" class="dot"/>
+<line x1="274.5" y1="580" x2="450" y2="580" class="wire-thin"/>
+<circle cx="450" cy="580" r="2" class="dot"/>
+
+        <g>
+          <path d="M 640 125 h 25 a 25.0 25.0 0 0 1 0 50 h -25 z" class="gate"/>
+          <circle cx="694" cy="150" r="3.5" class="bubble"/>
+          <text x="648" y="154" class="gate-label">NAND5</text>
+          <line x1="697.5" y1="150" x2="750" y2="150" class="wire-z1" style="stroke-width:2.5;"/>
+          <circle cx="750" cy="150" r="4" class="dot-z1"/>
+          <text x="765" y="155" class="out-label" style="fill:#1d3557;">Z1</text>
+        </g><polyline points="322,319 322,132.0 640,132.0" class="wire-z1"/>
+<circle cx="322" cy="132.0" r="2" class="dot-z1"/>
+<polyline points="354,377 354,141.0 640,141.0" class="wire-z1"/>
+<circle cx="354" cy="141.0" r="2" class="dot-z1"/>
+<polyline points="370,435 370,150.0 640,150.0" class="wire-z1"/>
+<circle cx="370" cy="150.0" r="2" class="dot-z1"/>
+<polyline points="386,464 386,159.0 640,159.0" class="wire-z1"/>
+<circle cx="386" cy="159.0" r="2" class="dot-z1"/>
+<polyline points="402,493 402,168.0 640,168.0" class="wire-z1"/>
+<circle cx="402" cy="168.0" r="2" class="dot-z1"/>
+
+        <g>
+          <path d="M 640 250 h 25 a 30.0 30.0 0 0 1 0 60 h -25 z" class="gate"/>
+          <circle cx="694" cy="280" r="3.5" class="bubble"/>
+          <text x="648" y="284" class="gate-label">NAND6</text>
+          <line x1="697.5" y1="280" x2="750" y2="280" class="wire-z2" style="stroke-width:2.5;"/>
+          <circle cx="750" cy="280" r="4" class="dot-z2"/>
+          <text x="765" y="285" class="out-label" style="fill:#2a9d8f;">Z2</text>
+        </g><polyline points="290,174 290,257.0 640,257.0" class="wire-z2"/>
+<circle cx="290" cy="257.0" r="2" class="dot-z2"/>
+<polyline points="322,319 322,266.2 640,266.2" class="wire-z2"/>
+<circle cx="322" cy="266.2" r="2" class="dot-z2"/>
+<polyline points="402,493 402,275.4 640,275.4" class="wire-z2"/>
+<circle cx="402" cy="275.4" r="2" class="dot-z2"/>
+<polyline points="418,522 418,284.6 640,284.6" class="wire-z2"/>
+<circle cx="418" cy="284.6" r="2" class="dot-z2"/>
+<polyline points="434,551 434,293.8 640,293.8" class="wire-z2"/>
+<circle cx="434" cy="293.8" r="2" class="dot-z2"/>
+<polyline points="450,580 450,303.0 640,303.0" class="wire-z2"/>
+<circle cx="450" cy="303.0" r="2" class="dot-z2"/>
+
+        <g>
+          <path d="M 640 385 h 25 a 25.0 25.0 0 0 1 0 50 h -25 z" class="gate"/>
+          <circle cx="694" cy="410" r="3.5" class="bubble"/>
+          <text x="648" y="414" class="gate-label">NAND5</text>
+          <line x1="697.5" y1="410" x2="750" y2="410" class="wire-z3" style="stroke-width:2.5;"/>
+          <circle cx="750" cy="410" r="4" class="dot-z3"/>
+          <text x="765" y="415" class="out-label" style="fill:#e76f51;">Z3</text>
+        </g><polyline points="354,377 354,392.0 640,392.0" class="wire-z3"/>
+<circle cx="354" cy="392.0" r="2" class="dot-z3"/>
+<polyline points="370,435 370,401.0 640,401.0" class="wire-z3"/>
+<circle cx="370" cy="401.0" r="2" class="dot-z3"/>
+<polyline points="386,464 386,410.0 640,410.0" class="wire-z3"/>
+<circle cx="386" cy="410.0" r="2" class="dot-z3"/>
+<polyline points="402,493 402,419.0 640,419.0" class="wire-z3"/>
+<circle cx="402" cy="419.0" r="2" class="dot-z3"/>
+<polyline points="434,551 434,428.0 640,428.0" class="wire-z3"/>
+<circle cx="434" cy="428.0" r="2" class="dot-z3"/>
+
+        <g>
+          <path d="M 640 518 h 25 a 22.0 22.0 0 0 1 0 44 h -25 z" class="gate"/>
+          <circle cx="694" cy="540" r="3.5" class="bubble"/>
+          <text x="648" y="544" class="gate-label">NAND4</text>
+          <line x1="697.5" y1="540" x2="750" y2="540" class="wire-z4" style="stroke-width:2.5;"/>
+          <circle cx="750" cy="540" r="4" class="dot-z4"/>
+          <text x="765" y="545" class="out-label" style="fill:#9b5de5;">Z4</text>
+        </g><polyline points="306,203 306,525.0 640,525.0" class="wire-z4"/>
+<circle cx="306" cy="525.0" r="2" class="dot-z4"/>
+<polyline points="322,319 322,535.0 640,535.0" class="wire-z4"/>
+<circle cx="322" cy="535.0" r="2" class="dot-z4"/>
+<polyline points="338,348 338,545.0 640,545.0" class="wire-z4"/>
+<circle cx="338" cy="545.0" r="2" class="dot-z4"/>
+<polyline points="418,522 418,555.0 640,555.0" class="wire-z4"/>
+<circle cx="418" cy="555.0" r="2" class="dot-z4"/>
+</svg>

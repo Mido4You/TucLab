@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TUC Ćwiczenie 6 — Zadanie 6 (Komparator 1-bit MSB → LSB)</title>
+  <style>
+    :root { --bg:#0b1120; --card:#1e293b; --border:#334155; --accent:#38bdf8; --green:#22c55e; --red:#ef4444; --amber:#f59e0b; --text:#f8fafc; --muted:#94a3b8; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:'Segoe UI',system-ui,sans-serif; }
+    body { background:var(--bg); color:var(--text); padding:20px; line-height:1.55; }
+    header { max-width:1380px; margin:0 auto 18px; border-bottom:2px solid var(--border); padding-bottom:14px; }
+    h1 { font-size:1.7rem; color:var(--accent); margin-bottom:6px; }
+    .subtitle { color:var(--muted); font-size:0.95rem; }
+    .variant-bar { max-width:1380px; margin:0 auto 18px; display:flex; gap:10px; flex-wrap:wrap; }
+    .v-btn { background:var(--card); color:var(--muted); border:1px solid var(--border); padding:10px 16px; border-radius:10px; cursor:pointer; font-weight:700; font-size:0.92rem; transition:0.16s; }
+    .v-btn:hover { background:#283549; color:var(--text); }
+    .v-btn.active { background:var(--accent); color:#0b1120; border-color:var(--accent); }
+    .main-wrap { max-width:1380px; margin:0 auto; display:flex; flex-direction:column; gap:20px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; box-shadow:0 8px 20px rgba(0,0,0,0.28); }
+    .card h2 { font-size:1.22rem; color:var(--accent); border-bottom:1px solid var(--border); padding-bottom:8px; margin-bottom:14px; }
+    .grid-board { display:grid; grid-template-columns:2.15fr 1fr; gap:18px; align-items:start; }
+    @media (max-width:1120px) { .grid-board { grid-template-columns:1fr; } }
+    .sim-bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; background:#0f172a; border:1px solid var(--border); padding:12px 14px; border-radius:10px; margin-bottom:12px; }
+    .sim-controls { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+    .btn { border:none; border-radius:7px; padding:8px 13px; font-weight:700; cursor:pointer; font-size:0.86rem; }
+    .btn-0 { background:#334155; color:#e2e8f0; }
+    .btn-1 { background:#22c55e; color:#052e16; }
+    .btn-step { background:#a855f7; color:white; }
+    .btn-ghost { background:#1e293b; color:#cbd5e1; border:1px solid #475569; }
+    .status-strip { display:flex; gap:18px; flex-wrap:wrap; align-items:center; font-size:0.92rem; background:#0f172a; padding:10px 14px; border-radius:8px; margin-bottom:12px; border-left:4px solid var(--accent); }
+    svg#boardSvg { width:100%; height:auto; display:block; background:#111827; border-radius:10px; border:1px solid #334155; user-select:none; }
+    .wire-list { max-height:530px; overflow-y:auto; display:flex; flex-direction:column; gap:6px; padding-right:4px; }
+    .wire-item { display:flex; align-items:flex-start; gap:10px; padding:8px 10px; border-radius:8px; background:#0f172a; border:1px solid #263244; cursor:pointer; font-size:0.83rem; }
+    .wire-item:hover { border-color:var(--accent); background:#162235; }
+    .wire-item.active { border-color:#facc15; background:rgba(250,204,21,0.12); }
+    .wire-dot { width:13px; height:13px; border-radius:50%; flex-shrink:0; margin-top:3px; border:2px solid rgba(255,255,255,0.4); }
+    .wire-num { font-weight:800; color:var(--accent); min-width:22px; }
+    .note-box { background:rgba(245,158,11,0.1); border-left:4px solid var(--amber); padding:10px 13px; border-radius:8px; font-size:0.86rem; color:#fde68a; margin-top:10px; }
+    code { background:#0f172a; padding:1px 5px; border-radius:4px; color:#38bdf8; font-family:monospace; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Ćwiczenie 6 — Zadanie 6: Pełny 1-bitowy komparator (od bitów najbardziej znaczących MSB → LSB)</h1>
+  <p class="subtitle">Priorytet: stan ze starszych bitów (Gin, Lin) decyduje przed aktualną parą (Ai, Bi). Wersja NAND mieści się na zaledwie 1 tablicy!</p>
+</header>
+
+<div class="variant-bar">
+  <button class="v-btn active" onclick="setVar('47B', this)">6A: Z Modułu 47B (0 bramek)</button>
+  <button class="v-btn" onclick="setVar('NAND', this)">6B: Bramki NAND (tylko 1 tablica!)</button>
+  <button class="v-btn" onclick="setVar('NOR', this)">6C: Bramki NOR (2 tablice)</button>
+</div>
+
+<div class="main-wrap">
+  <div class="card">
+    <h2 id="title-h2">6A: Pełny 1-bitowy komparator MSB → LSB z Modułu 47B</h2>
+    <div class="sim-bar">
+      <div class="sim-controls">
+        <button id="btn-a" class="btn btn-0" onclick="tog('A')">Z1 (Ai) = 0</button>
+        <button id="btn-b" class="btn btn-0" onclick="tog('B')">Z2 (Bi) = 0</button>
+        <span style="color:#475569;">|</span>
+        <span style="font-size:0.84rem;color:#94a3b8;">Stan ze starszych:</span>
+        <button id="st-gt" class="btn btn-0" onclick="setPrev('gt')">A&gt;B (Z3=1,Z4=0)</button>
+        <button id="st-eq" class="btn btn-1" onclick="setPrev('eq')">A=B (Z3=0,Z4=0)</button>
+        <button id="st-lt" class="btn btn-0" onclick="setPrev('lt')">A&lt;B (Z3=0,Z4=1)</button>
+      </div>
+      <div class="sim-controls">
+        <button class="btn btn-step" onclick="stepWire(-1)">◀ Poprzedni</button>
+        <button class="btn btn-step" onclick="stepWire(1)">Następny kabelek ▶</button>
+        <button class="btn btn-ghost" onclick="clearFocus()">Pokaż wszystkie</button>
+      </div>
+    </div>
+
+    <div class="status-strip" id="status-strip"></div>
+
+    <div class="grid-board">
+      <div><svg id="boardSvg" viewBox="0 0 1120 600" xmlns="http://www.w3.org/2000/svg"></svg></div>
+      <div>
+        <h3 style="margin-top:0;">Kabelki krok po kroku (<span id="w-cnt">0</span> połączeń)</h3>
+        <div class="wire-list" id="wire-list"></div>
+        <div id="tip-box" class="note-box"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let varKey = '47B';
+const inp = { A:0, B:0, prev:'eq' };
+let focusWire = null;
+const SOCK = {};
+function reg(k,x,y){ SOCK[k]={x,y}; }
+function tog(k){ inp[k]=1-inp[k]; render(); }
+function setPrev(p){ inp.prev=p; render(); }
+function setVar(k, btn){
+  varKey = k; focusWire = null;
+  document.querySelectorAll('.v-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+function stepWire(d){
+  const w = getWires();
+  if(focusWire===null) focusWire = d>0 ? 1 : w.length;
+  else { focusWire += d; if(focusWire<1) focusWire=w.length; if(focusWire>w.length) focusWire=1; }
+  render();
+}
+function clearFocus(){ focusWire=null; render(); }
+
+function getWires(){
+  if(varKey==='47B') return [
+    { id:1, color:'#ef4444', from:'P35.Z3', to:'P47B.A3', desc:'Z3 (Gin ze starszych) → 47B A3 (najwyższy priorytet!)' },
+    { id:2, color:'#a855f7', from:'P35.Z4', to:'P47B.B3', desc:'Z4 (Lin ze starszych) → 47B B3' },
+    { id:3, color:'#38bdf8', from:'P35.Z1', to:'P47B.A2', desc:'Z1 (Ai) → 47B A2' },
+    { id:4, color:'#22c55e', from:'P35.Z2', to:'P47B.B2', desc:'Z2 (Bi) → 47B B2' },
+    { id:5, color:'#64748b', from:'P47B.GND', to:'P47B.A1', desc:'Stałe 0 → A1, A0, B1, B0 oraz (A>B)we, (A<B)we' },
+    { id:6, color:'#eab308', from:'P47B.VCC', to:'P47B.IEQ', desc:'Stałe 1 (+5V) → (A=B)we (kaskada równości = 1)' }
+  ];
+  if(varKey==='NAND') return [
+    { id:1, color:'#a855f7', from:'P35.Z4N', to:'T1.G4.A', desc:'Z4̅ (Lin̅) → T1.B4 (4-wej.) wej. 1' },
+    { id:2, color:'#38bdf8', from:'P35.Z1', to:'T1.G4.B', desc:'Z1 (Ai) → T1.B4 wej. 2' },
+    { id:3, color:'#22c55e', from:'P35.Z2N', to:'T1.G4.C', desc:'Z2̅ (Bi̅) → T1.B4 wej. 3 (wej. 4 → +5V)' },
+    { id:4, color:'#ef4444', from:'P35.Z3N', to:'T1.G1.A', desc:'Z3̅ (Gin̅) → T1.B1 wejście A' },
+    { id:5, color:'#06b6d4', from:'T1.G4.Y', to:'T1.G1.B', desc:'T1.B4 wyjście → T1.B1 wejście B → WYJŚCIE Gout (A>B)!' },
+    { id:6, color:'#ef4444', from:'P35.Z3N', to:'T1.G5.A', desc:'Z3̅ (Gin̅) → T1.B5 (4-wej.) wej. 1' },
+    { id:7, color:'#38bdf8', from:'P35.Z1N', to:'T1.G5.B', desc:'Z1̅ (Ai̅) → T1.B5 wej. 2' },
+    { id:8, color:'#22c55e', from:'P35.Z2', to:'T1.G5.C', desc:'Z2 (Bi) → T1.B5 wej. 3 (wej. 4 → +5V)' },
+    { id:9, color:'#a855f7', from:'P35.Z4N', to:'T1.G2.A', desc:'Z4̅ (Lin̅) → T1.B2 wejście A' },
+    { id:10, color:'#ec4899', from:'T1.G5.Y', to:'T1.G2.B', desc:'T1.B5 wyjście → T1.B2 wejście B → WYJŚCIE Lout (A<B)!' }
+  ];
+  return [
+    { id:1, color:'#a855f7', from:'P35.Z4', to:'T1.G4.A', desc:'Z4 (Lin) → T1.B4 (4-wej.) wej. 1' },
+    { id:2, color:'#38bdf8', from:'P35.Z1N', to:'T1.G4.B', desc:'Z1̅ (Ai̅) → T1.B4 wej. 2' },
+    { id:3, color:'#22c55e', from:'P35.Z2', to:'T1.G4.C', desc:'Z2 (Bi) → T1.B4 wej. 3 (wej. 4 → 0V)' },
+    { id:4, color:'#ef4444', from:'P35.Z3', to:'T1.G1.A', desc:'Z3 (Gin) → T1.B1 wej. A' },
+    { id:5, color:'#06b6d4', from:'T1.G4.Y', to:'T1.G1.B', desc:'T1.B4 → T1.B1 wej. B (daje G̅out)' },
+    { id:6, color:'#06b6d4', from:'T1.G1.Y', to:'T1.G2.A', desc:'T1.B1 → T1.B2 (zwarte oba wej. A i B) → WYJŚCIE Gout!' },
+    { id:7, color:'#ef4444', from:'P35.Z3', to:'T2.G4.A', desc:'Z3 (Gin) → T2.B4 (4-wej.) wej. 1' },
+    { id:8, color:'#38bdf8', from:'P35.Z1', to:'T2.G4.B', desc:'Z1 (Ai) → T2.B4 wej. 2' },
+    { id:9, color:'#22c55e', from:'P35.Z2N', to:'T2.G4.C', desc:'Z2̅ (Bi̅) → T2.B4 wej. 3 (wej. 4 → 0V)' },
+    { id:10, color:'#a855f7', from:'P35.Z4', to:'T2.G1.A', desc:'Z4 (Lin) → T2.B1 wej. A' },
+    { id:11, color:'#ec4899', from:'T2.G4.Y', to:'T2.G1.B', desc:'T2.B4 → T2.B1 wej. B (daje L̅out)' },
+    { id:12, color:'#ec4899', from:'T2.G1.Y', to:'T2.G2.A', desc:'T2.B1 → T2.B2 (zwarte oba wej.) → WYJŚCIE Lout!' },
+    { id:13, color:'#eab308', from:'T1.G2.Y', to:'T2.G3.A', desc:'T1.B2 (Gout) → T2.B3 wej. A' },
+    { id:14, color:'#eab308', from:'T2.G2.Y', to:'T2.G3.B', desc:'T2.B2 (Lout) → T2.B3 wej. B → WYJŚCIE Eout (A=B)!' }
+  ];
+}
+
+function render(){
+  document.getElementById('btn-a').textContent = `Z1 (Ai) = ${inp.A}`;
+  document.getElementById('btn-a').className = 'btn ' + (inp.A?'btn-1':'btn-0');
+  document.getElementById('btn-b').textContent = `Z2 (Bi) = ${inp.B}`;
+  document.getElementById('btn-b').className = 'btn ' + (inp.B?'btn-1':'btn-0');
+  ['gt','eq','lt'].forEach(k=>{ document.getElementById('st-'+k).className = 'btn ' + (inp.prev===k?'btn-1':'btn-0'); });
+
+  const gin = inp.prev==='gt'?1:0, lin = inp.prev==='lt'?1:0;
+  let res = inp.prev;
+  if(inp.prev==='eq'){ if(inp.A>inp.B) res='gt'; else if(inp.A<inp.B) res='lt'; }
+  const gout = res==='gt'?1:0, eout = res==='eq'?1:0, lout = res==='lt'?1:0;
+
+  document.getElementById('status-strip').innerHTML =
+    `<span>Starsze bity: <code>Gin=${gin}, Lin=${lin}</code> | Aktualne: <code>Ai=${inp.A}, Bi=${inp.B}</code></span>` +
+    `<span>Wyjście: <strong style="color:#22c55e;">Gout=${gout}, Eout=${eout}, Lout=${lout} (${res==='gt'?'A>B':(res==='eq'?'A=B':'A<B')})</strong></span>`;
+
+  document.getElementById('title-h2').textContent = varKey==='47B'
+    ? '6A: Pełny 1-bitowy komparator MSB → LSB z Modułu 47B'
+    : (varKey==='NAND' ? '6B: Pełny 1-bitowy komparator MSB → LSB na 1 tablicy NAND!' : '6C: Pełny 1-bitowy komparator MSB → LSB na 2 tablicach NOR');
+
+  document.getElementById('tip-box').innerHTML = varKey==='47B'
+    ? '<strong>Wskazówka:</strong> <code>A3, B3</code> mają najwyższy priorytet na 47B — dlatego podajemy na nie <code>Gin, Lin</code> ze starszych bitów, a aktualne <code>Ai, Bi</code> na <code>A2, B2</code>!'
+    : (varKey==='NAND'
+      ? '<strong>Wskazówka (NAND):</strong> Tylko 4 bramki na jednej tablicy! <code>Gout = Gin + Lin̅·Ai·Bi̅</code> oraz <code>Lout = Lin + Gin̅·Ai̅·Bi</code>.'
+      : '<strong>Wskazówka (NOR):</strong> Na 2 tablicach NOR uzyskujemy wszystkie trzy wyjścia: <code>Gout</code>, <code>Lout</code> i <code>Eout</code>.');
+
+  const svg = document.getElementById('boardSvg');
+  Object.keys(SOCK).forEach(k=>delete SOCK[k]);
+  let out = '';
+  const sock=(k,x,y)=>{ reg(k,x,y); return `<circle cx="${x}" cy="${y}" r="6" fill="#334155" stroke="#94a3b8" stroke-width="2"/><circle cx="${x}" cy="${y}" r="2" fill="#0f172a"/>`; };
+  const led=(x,y,v)=>`<circle cx="${x}" cy="${y}" r="4.5" fill="${v?'#ef4444':'#22c55e'}" stroke="#0f172a" stroke-width="1.2"/>`;
+
+  out += `<rect x="16" y="16" width="230" height="568" rx="8" fill="#e5e7eb" stroke="#94a3b8" stroke-width="2"/>`;
+  out += `<rect x="16" y="16" width="68" height="30" fill="#16a34a"/><text x="50" y="37" text-anchor="middle" fill="#fff" font-weight="800" font-size="16">35</text>`;
+  const zs = [
+    {k:'Z1',v:inp.A,l:'Z1 (Ai)'},{k:'Z2',v:inp.B,l:'Z2 (Bi)'},
+    {k:'Z3',v:gin,l:'Z3 (Gin)'},{k:'Z4',v:lin,l:'Z4 (Lin)'}
+  ];
+  zs.forEach((z,i)=>{
+    const y = 85 + i*115;
+    out += `<rect x="34" y="${y-16}" width="32" height="36" rx="4" fill="#16a34a" stroke="#0f172a"/><text x="50" y="${y+7}" text-anchor="middle" fill="#fff" font-weight="800">Z</text>`;
+    out += `<text x="74" y="${y+2}" fill="#0f172a" font-size="11" font-weight="800">${z.l}</text>` + led(170,y-4,z.v) + sock('P35.'+z.k, 202, y-4);
+    out += `<text x="74" y="${y+22}" fill="#475569" font-size="11" font-weight="800">${z.k}̅</text>` + led(170,y+20,1-z.v) + sock('P35.'+z.k+'N', 202, y+20);
+  });
+
+  if(varKey==='47B'){
+    out += `<rect x="330" y="16" width="560" height="568" rx="8" fill="#e5e7eb" stroke="#94a3b8" stroke-width="2"/>`;
+    out += `<rect x="330" y="16" width="80" height="32" fill="#581c87"/><text x="370" y="38" text-anchor="middle" fill="#fff" font-weight="800" font-size="16">47B</text>`;
+    out += sock('P47B.VCC', 375, 140) + `<text x="389" y="144" fill="#b91c1c" font-weight="800" font-size="12">1</text>`;
+    out += sock('P47B.GND', 375, 440) + `<text x="389" y="444" fill="#15803d" font-weight="800" font-size="12">0</text>`;
+    out += `<rect x="550" y="120" width="120" height="320" rx="4" fill="#fde047" stroke="#0f172a" stroke-width="2.5"/>`;
+    out += `<text x="610" y="280" text-anchor="middle" fill="#0f172a" font-weight="800" font-size="13">KOMPARATOR 47B</text>`;
+    out += sock('P47B.A1', 485, 160) + `<text x="430" y="164" fill="#475569" font-weight="700" font-size="10">A1,A0,B1,B0=0</text>`;
+    out += sock('P47B.A2', 485, 200) + `<text x="455" y="204" fill="#0f172a" font-weight="800" font-size="12">A2 (Ai)</text>` + led(532,200,inp.A);
+    out += sock('P47B.A3', 485, 236) + `<text x="450" y="240" fill="#0f172a" font-weight="800" font-size="12">A3 (Gin)</text>` + led(532,236,gin);
+    out += sock('P47B.B2', 485, 340) + `<text x="455" y="344" fill="#0f172a" font-weight="800" font-size="12">B2 (Bi)</text>` + led(532,340,inp.B);
+    out += sock('P47B.B3', 485, 376) + `<text x="450" y="380" fill="#0f172a" font-weight="800" font-size="12">B3 (Lin)</text>` + led(532,376,lin);
+    out += led(688,195,1)+sock('P47B.IEQ',730,195)+`<text x="748" y="199" fill="#0f172a" font-weight="800" font-size="12">(A=B)we = 1</text>`;
+    out += led(688,330,gout)+`<text x="710" y="334" fill="#0f172a" font-weight="800" font-size="13">A&gt;B = ${gout}</text>`;
+    out += led(688,365,eout)+`<text x="710" y="369" fill="#0f172a" font-weight="800" font-size="13">A=B = ${eout}</text>`;
+    out += led(688,400,lout)+`<text x="710" y="404" fill="#0f172a" font-weight="800" font-size="13">A&lt;B = ${lout}</text>`;
+  } else {
+    const tables = varKey==='NAND' ? ['T1'] : ['T1','T2'];
+    const t1b4 = varKey==='NAND' ? ((1-lin)&(inp.A)&(1-inp.B)?0:1) : ((lin|(1-inp.A)|inp.B)?0:1);
+    const t1b5 = varKey==='NAND' ? ((1-gin)&(1-inp.A)&(inp.B)?0:1) : 0;
+    const t1b1 = varKey==='NAND' ? gout : (1-gout);
+    const t1b2 = varKey==='NAND' ? lout : gout;
+    const t2b4 = (gin|inp.A|(1-inp.B))?0:1;
+    const t2b1 = 1-lout, t2b2 = lout, t2b3 = eout;
+    const vals = { T1:[t1b1,t1b2,0,t1b4,t1b5], T2:[t2b1,t2b2,t2b3,t2b4,0] };
+
+    tables.forEach((tKey, ti)=>{
+      const bx = 285 + ti*415;
+      out += `<rect x="${bx}" y="16" width="390" height="568" rx="8" fill="#e5e7eb" stroke="#94a3b8" stroke-width="2"/>`;
+      out += `<rect x="${bx}" y="554" width="390" height="30" fill="#1e3a8a"/><text x="${bx+195}" y="574" text-anchor="middle" fill="#fff" font-weight="800" font-size="12">TABLICA ${ti+1}: BRAMKI ${varKey}</text>`;
+      for(let g=1; g<=5; g++){
+        const gy = 70 + (g-1)*96;
+        const is4 = g>=4;
+        out += `<rect x="${bx+160}" y="${gy-22}" width="64" height="${is4?56:44}" rx="6" fill="#fde047" stroke="#0f172a" stroke-width="2"/>`;
+        out += `<circle cx="${bx+229}" cy="${gy+2}" r="4.5" fill="#e5e7eb" stroke="#0f172a" stroke-width="1.5"/>`;
+        out += `<text x="${bx+192}" y="${gy+6}" text-anchor="middle" fill="#0f172a" font-weight="800" font-size="11">B${g}</text>`;
+        out += sock(`${tKey}.G${g}.A`, bx+125, gy-10) + sock(`${tKey}.G${g}.B`, bx+125, gy+12);
+        if(is4) out += sock(`${tKey}.G${g}.C`, bx+125, gy+26);
+        out += led(bx+250, gy+2, vals[tKey][g-1]) + sock(`${tKey}.G${g}.Y`, bx+280, gy+2);
+        if(varKey==='NAND' && g===1) out += `<text x="${bx+295}" y="${gy+6}" fill="#0f172a" font-weight="800" font-size="12">Gout=${gout}</text>`;
+        if(varKey==='NAND' && g===2) out += `<text x="${bx+295}" y="${gy+6}" fill="#0f172a" font-weight="800" font-size="12">Lout=${lout}</text>`;
+        if(varKey==='NOR' && tKey==='T1' && g===2) out += `<text x="${bx+295}" y="${gy+6}" fill="#0f172a" font-weight="800" font-size="12">Gout=${gout}</text>`;
+        if(varKey==='NOR' && tKey==='T2' && g===2) out += `<text x="${bx+295}" y="${gy+6}" fill="#0f172a" font-weight="800" font-size="12">Lout=${lout}</text>`;
+        if(varKey==='NOR' && tKey==='T2' && g===3) out += `<text x="${bx+295}" y="${gy+6}" fill="#0f172a" font-weight="800" font-size="12">Eout=${eout}</text>`;
+      }
+    });
+  }
+
+  const wires = getWires();
+  wires.forEach((w, idx)=>{
+    const p1=SOCK[w.from], p2=SOCK[w.to];
+    if(!p1 || !p2) return;
+    const isFoc = focusWire===w.id;
+    const op = focusWire===null ? 0.85 : (isFoc ? 1 : 0.12);
+    const sw = isFoc ? 4.2 : 2.3;
+    const mx = (p1.x+p2.x)/2 + (idx%3 - 1)*14;
+    out += `<path d="M ${p1.x} ${p1.y} C ${mx} ${p1.y}, ${mx} ${p2.y}, ${p2.x} ${p2.y}" fill="none" stroke="${w.color}" stroke-width="${sw}" opacity="${op}" stroke-linecap="round"/>`;
+  });
+  svg.innerHTML = out;
+
+  document.getElementById('w-cnt').textContent = wires.length;
+  const wl = document.getElementById('wire-list');
+  wl.innerHTML = '';
+  wires.forEach(w=>{
+    const d = document.createElement('div');
+    d.className = 'wire-item' + (focusWire===w.id ? ' active' : '');
+    d.innerHTML = `<span class="wire-dot" style="background:${w.color};"></span><span class="wire-num">${w.id}.</span><span>${w.desc}</span>`;
+    d.onclick = () => { focusWire = (focusWire===w.id ? null : w.id); render(); };
+    wl.appendChild(d);
+  });
+}
+render();
+</script>
+</body>
+</html>

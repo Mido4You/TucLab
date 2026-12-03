@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740" width="100%" height="740" style="background:#ffffff; font-family: 'Segoe UI', -apple-system, Arial, sans-serif;">
+<defs>
+  <style>
+    .title { font-size: 16px; font-weight: bold; fill: #1d3557; }
+    .subtitle { font-size: 12px; fill: #457b9d; }
+    .section-title { font-size: 13px; font-weight: bold; fill: #1d3557; }
+    .node-circ { fill: #f8fafc; stroke: #1d3557; stroke-width: 2.2; }
+    .node-txt-main { font-size: 12px; font-weight: bold; fill: #0f172a; text-anchor: middle; }
+    .node-txt-sub { font-size: 10px; fill: #475569; text-anchor: middle; }
+    .trans-line { stroke: #334155; stroke-width: 1.8; fill: none; marker-end: url(#arrow3); }
+    .trans-txt { font-size: 10px; font-weight: bold; fill: #0369a1; }
+    .gate-and { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; }
+    .gate-nor { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.6; }
+    .gate-txt { font-size: 11px; font-weight: bold; fill: #1e293b; text-anchor: middle; }
+    .wire { stroke: #0f172a; stroke-width: 1.4; fill: none; }
+    .wire-p1 { stroke: #2563eb; stroke-width: 2.2; fill: none; }
+    .wire-p2 { stroke: #d97706; stroke-width: 2.2; fill: none; }
+    .wire-fb { stroke: #dc2626; stroke-width: 1.4; stroke-dasharray: 3,3; fill: none; }
+    .sig-name { font-size: 12px; font-weight: bold; fill: #1e293b; text-anchor: end; }
+    .sig-btn { stroke: #0284c7; stroke-width: 2.0; fill: none; }
+    .grid-line { stroke: #e2e8f0; stroke-width: 1.2; stroke-dasharray: 2,2; }
+    .phase-label { font-size: 9.5px; font-weight: bold; fill: #64748b; text-anchor: middle; }
+    .pin-lbl { font-size: 9.5px; fill: #475569; }
+  </style>
+  <marker id="arrow3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+  </marker>
+</defs>
+
+<!-- NAGLOWEK -->
+<rect x="15" y="10" width="1170" height="46" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="35" y="32" class="title">Zadanie 3: Układ sterowania silnikiem (prawo P, lewo L, hamowanie H)</text>
+<text x="35" y="47" class="subtitle">Pełny schemat ideowy na bramkach NOR i AND (Panel 36) &#8226; Wzajemna blokada sprzętowa &#8226; Reset wyłącznikiem xH</text>
+
+<!-- PANEL LEWY: GRAF STANOW -->
+<rect x="15" y="64" width="390" height="345" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="30" y="86" class="section-title">1. Graf stanów automatu z blokadą</text>
+
+<circle cx="195" cy="140" r="34" class="node-circ"/>
+<text x="195" y="135" class="node-txt-main">STOP</text>
+<text x="195" y="150" class="node-txt-sub" fill="#dc2626" font-weight="bold">H=1, P=0, L=0</text>
+
+<circle cx="85" cy="275" r="34" class="node-circ"/>
+<text x="85" y="270" class="node-txt-main">PRAWO</text>
+<text x="85" y="285" class="node-txt-sub" fill="#2563eb" font-weight="bold">P=1, L=0, H=0</text>
+
+<circle cx="305" cy="275" r="34" class="node-circ"/>
+<text x="305" y="270" class="node-txt-main">LEWO</text>
+<text x="305" y="285" class="node-txt-sub" fill="#d97706" font-weight="bold">L=1, P=0, H=0</text>
+
+<!-- Przejscia -->
+<path d="M 170 160 L 105 245" class="trans-line"/>
+<text x="120" y="195" class="trans-txt">xP=1</text>
+
+<path d="M 105 245 L 175 160" class="trans-line" stroke="#dc2626"/>
+<text x="155" y="220" font-size="10" font-weight="bold" fill="#dc2626">xH=1</text>
+
+<path d="M 220 160 L 285 245" class="trans-line"/>
+<text x="265" y="195" class="trans-txt">xL=1</text>
+
+<path d="M 285 245 L 215 160" class="trans-line" stroke="#dc2626"/>
+<text x="235" y="220" font-size="10" font-weight="bold" fill="#dc2626">xH=1</text>
+
+<text x="195" y="325" font-size="11" font-weight="bold" fill="#b91c1c" text-anchor="middle">&#10006; Blokada: brak przejścia PRAWO &#8596; LEWO</text>
+
+<!-- PANEL PRAWY: DEDYKOWANY SCHEMAT BRAMKOWY (2 ZATRZASKI RS NA BRAMKACH NOR) -->
+<rect x="415" y="64" width="770" height="345" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="430" y="86" class="section-title">2. Szczegółowy schemat ideowy na bramkach logicznych (Panel 36)</text>
+
+<!-- ZATRZASK 1: PRAWO (P) -->
+<rect x="425" y="100" width="365" height="135" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="435" y="118" font-size="11" font-weight="bold" fill="#2563eb">Zatrzask RS ruchu w PRAWO (bramki AND + 2x NOR):</text>
+
+<!-- Bramka AND blokujaca start w prawo -->
+<rect x="440" y="135" width="45" height="30" rx="4" class="gate-and"/>
+<text x="462" y="154" class="gate-txt">&amp;</text>
+<text x="430" y="145" class="pin-lbl">xP</text>
+<text x="430" y="160" class="pin-lbl">L&#773;</text>
+
+<!-- NOR 1A (Reset xH) -->
+<rect x="525" y="130" width="50" height="32" rx="4" class="gate-nor"/>
+<text x="550" y="150" class="gate-txt">&#8805;1</text>
+<circle cx="580" cy="146" r="3" fill="#ffffff" stroke="#dc2626" stroke-width="1.6"/>
+<text x="500" y="138" class="pin-lbl" fill="#dc2626">xH</text>
+
+<!-- NOR 1B (Set S1) -->
+<rect x="525" y="180" width="50" height="32" rx="4" class="gate-nor"/>
+<text x="550" y="200" class="gate-txt">&#8805;1</text>
+<circle cx="580" cy="196" r="3" fill="#ffffff" stroke="#dc2626" stroke-width="1.6"/>
+
+<line x1="485" y1="150" x2="525" y2="190" class="wire"/>
+<!-- Sprzezenia skrosne zatrzasku 1 -->
+<line x1="584" y1="146" x2="620" y2="146" class="wire"/>
+<circle cx="620" cy="146" r="3" fill="#0f172a"/>
+<line x1="620" y1="146" x2="510" y2="202" class="wire-fb"/>
+<line x1="510" y1="202" x2="525" y2="202" class="wire-fb"/>
+
+<line x1="584" y1="196" x2="650" y2="196" class="wire-p1"/>
+<circle cx="630" cy="196" r="3" fill="#0f172a"/>
+<line x1="630" y1="196" x2="510" y2="152" class="wire-fb"/>
+<line x1="510" y1="152" x2="525" y2="152" class="wire-fb"/>
+
+<!-- Wyjscie P -->
+<polygon points="650,191 665,196 650,201" fill="#2563eb"/>
+<text x="675" y="200" font-size="11" font-weight="bold" fill="#2563eb">P (Prawo)</text>
+
+<!-- ZATRZASK 2: LEWO (L) -->
+<rect x="425" y="245" width="365" height="135" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="435" y="263" font-size="11" font-weight="bold" fill="#d97706">Zatrzask RS ruchu w LEWO (bramki AND + 2x NOR):</text>
+
+<!-- Bramka AND blokujaca start w lewo -->
+<rect x="440" y="280" width="45" height="30" rx="4" class="gate-and"/>
+<text x="462" y="299" class="gate-txt">&amp;</text>
+<text x="430" y="290" class="pin-lbl">xL</text>
+<text x="430" y="305" class="pin-lbl">P&#773;</text>
+
+<!-- NOR 2A (Reset xH) -->
+<rect x="525" y="275" width="50" height="32" rx="4" class="gate-nor"/>
+<text x="550" y="295" class="gate-txt">&#8805;1</text>
+<circle cx="580" cy="291" r="3" fill="#ffffff" stroke="#dc2626" stroke-width="1.6"/>
+<text x="500" y="283" class="pin-lbl" fill="#dc2626">xH</text>
+
+<!-- NOR 2B (Set S2) -->
+<rect x="525" y="325" width="50" height="32" rx="4" class="gate-nor"/>
+<text x="550" y="345" class="gate-txt">&#8805;1</text>
+<circle cx="580" cy="341" r="3" fill="#ffffff" stroke="#dc2626" stroke-width="1.6"/>
+
+<line x1="485" y1="295" x2="525" y2="335" class="wire"/>
+<!-- Sprzezenia skrosne zatrzasku 2 -->
+<line x1="584" y1="291" x2="620" y2="291" class="wire"/>
+<circle cx="620" cy="291" r="3" fill="#0f172a"/>
+<line x1="620" y1="291" x2="510" y2="347" class="wire-fb"/>
+<line x1="510" y1="347" x2="525" y2="347" class="wire-fb"/>
+
+<line x1="584" y1="341" x2="650" y2="341" class="wire-p2"/>
+<circle cx="630" cy="341" r="3" fill="#0f172a"/>
+<line x1="630" y1="341" x2="510" y2="297" class="wire-fb"/>
+<line x1="510" y1="297" x2="525" y2="297" class="wire-fb"/>
+
+<!-- Wyjscie L -->
+<polygon points="650,336 665,341 650,346" fill="#d97706"/>
+<text x="675" y="345" font-size="11" font-weight="bold" fill="#d97706">L (Lewo)</text>
+
+<!-- SYGNAŁ HAMOWANIA H (BRAMKA NOR3) -->
+<rect x="805" y="100" width="370" height="280" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="820" y="125" font-size="11.5" font-weight="bold" fill="#0f172a">Sygnał postoju / hamowania H:</text>
+<text x="820" y="150" font-size="10.5" fill="#334155">&#8226; H = (P + L)&#773; = P&#773; &#183; L&#773; (Bramka NOR3):</text>
+
+<rect x="840" y="170" width="55" height="36" rx="4" class="gate-nor"/>
+<text x="865" y="192" class="gate-txt">&#8805;1</text>
+<circle cx="900" cy="188" r="3.5" fill="#ffffff" stroke="#dc2626" stroke-width="1.6"/>
+<text x="825" y="180" class="pin-lbl">P</text>
+<text x="825" y="198" class="pin-lbl">L</text>
+
+<line x1="904" y1="188" x2="970" y2="188" style="stroke:#dc2626; stroke-width:2.2; fill:none;"/>
+<polygon points="970,183 985,188 970,193" fill="#dc2626"/>
+<text x="995" y="192" font-size="11" font-weight="bold" fill="#dc2626">H (Hamulec LED)</text>
+
+<rect x="820" y="230" width="340" height="135" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="830" y="250" font-size="10.5" font-weight="bold" fill="#166534">&#10004; Bezpieczeństwo mostka silnika:</text>
+<text x="830" y="270" font-size="10" fill="#334155">1. Wciśnięcie xL podczas jazdy w prawo (P=1) jest</text>
+<text x="830" y="285" font-size="10" fill="#334155">blokowane na bramce AND2 przez sygnał P&#773;=0.</text>
+<text x="830" y="305" font-size="10" fill="#334155">2. Zmiana kierunku wymaga uprzedniego zatrzymania</text>
+<text x="830" y="320" font-size="10" fill="#334155">silnika przyciskiem xH (Reset obu zatrzasków).</text>
+<text x="830" y="340" font-size="10" font-weight="bold" fill="#2563eb">Układ gotowy do montażu z bramek na Panelu 36!</text>
+
+<!-- DOL: PRZEBIEGI CZASOWE -->
+<rect x="15" y="420" width="1170" height="305" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="35" y="440" class="section-title">3. Wykres czasowy sterowania pracą silnika (Test ignorowania przeciwnego kierunku)</text>
+
+<line x1="150" y1="450" x2="150" y2="710" class="grid-line"/>
+<line x1="300" y1="450" x2="300" y2="710" class="grid-line"/>
+<line x1="450" y1="450" x2="450" y2="710" class="grid-line"/>
+<line x1="600" y1="450" x2="600" y2="710" class="grid-line"/>
+<line x1="750" y1="450" x2="750" y2="710" class="grid-line"/>
+<line x1="900" y1="450" x2="900" y2="710" class="grid-line"/>
+<line x1="1050" y1="450" x2="1050" y2="710" class="grid-line"/>
+
+<text x="225" y="455" class="phase-label">1. Impuls xP -> Start Prawo</text>
+<text x="375" y="455" class="phase-label">2. Impuls xL (IGNOROWANY)</text>
+<text x="525" y="455" class="phase-label">3. Impuls xH -> Stop/Hamulec</text>
+<text x="675" y="455" class="phase-label">4. Impuls xL -> Start Lewo</text>
+<text x="825" y="455" class="phase-label">5. Impuls xP (IGNOROWANY)</text>
+<text x="975" y="455" class="phase-label">6. Impuls xH -> Stop</text>
+
+<!-- xP -->
+<text x="140" y="485" class="sig-name">Przycisk xP</text>
+<polyline points="150,490 200,490 200,470 240,470 240,490 750,490 750,470 790,470 790,490 1150,490" class="sig-btn"/>
+
+<!-- xL -->
+<text x="140" y="525" class="sig-name">Przycisk xL</text>
+<polyline points="150,530 350,530 350,510 390,510 390,530 630,530 630,510 670,510 670,530 1150,530" class="sig-btn"/>
+
+<!-- xH -->
+<text x="140" y="565" class="sig-name">Przycisk xH</text>
+<polyline points="150,570 490,570 490,550 530,550 530,570 920,570 920,550 960,550 960,570 1150,570" class="sig-btn" style="stroke:#dc2626;"/>
+
+<!-- Wyjscie P (Prawo) -->
+<text x="140" y="610" class="sig-name" style="fill:#2563eb;">Wyjście P (Prawo)</text>
+<polyline points="150,620 200,620 200,595 490,595 490,620 1150,620" class="wire-p1"/>
+
+<!-- Wyjscie L (Lewo) -->
+<text x="140" y="650" class="sig-name" style="fill:#d97706;">Wyjście L (Lewo)</text>
+<polyline points="150,660 630,660 630,635 920,635 920,660 1150,660" style="stroke:#d97706; stroke-width:2.2; fill:none;"/>
+
+<!-- Wyjscie H (Hamowanie) -->
+<text x="140" y="690" class="sig-name" style="fill:#dc2626;">Wyjście H (Hamulec)</text>
+<polyline points="150,675 200,675 200,700 490,700 490,675 630,675 630,700 920,700 920,675 1150,675" style="stroke:#dc2626; stroke-width:2.2; fill:none;"/>
+
+</svg>

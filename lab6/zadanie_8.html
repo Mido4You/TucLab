@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TUC Ćwiczenie 6 — Zadanie 8 (Szeregowy komparator LSB → MSB)</title>
+  <style>
+    :root { --bg:#0b1120; --card:#1e293b; --border:#334155; --accent:#38bdf8; --green:#22c55e; --red:#ef4444; --amber:#f59e0b; --text:#f8fafc; --muted:#94a3b8; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:'Segoe UI',system-ui,sans-serif; }
+    body { background:var(--bg); color:var(--text); padding:20px; line-height:1.55; }
+    header { max-width:1380px; margin:0 auto 18px; border-bottom:2px solid var(--border); padding-bottom:14px; }
+    h1 { font-size:1.7rem; color:var(--accent); margin-bottom:6px; }
+    .subtitle { color:var(--muted); font-size:0.95rem; }
+    .variant-bar { max-width:1380px; margin:0 auto 18px; display:flex; gap:10px; flex-wrap:wrap; }
+    .v-btn { background:var(--card); color:var(--muted); border:1px solid var(--border); padding:10px 16px; border-radius:10px; cursor:pointer; font-weight:700; font-size:0.92rem; transition:0.16s; }
+    .v-btn:hover { background:#283549; color:var(--text); }
+    .v-btn.active { background:var(--accent); color:#0b1120; border-color:var(--accent); }
+    .main-wrap { max-width:1380px; margin:0 auto; display:flex; flex-direction:column; gap:20px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; box-shadow:0 8px 20px rgba(0,0,0,0.28); }
+    .card h2 { font-size:1.22rem; color:var(--accent); border-bottom:1px solid var(--border); padding-bottom:8px; margin-bottom:14px; }
+    .grid-board { display:grid; grid-template-columns:2.15fr 1fr; gap:18px; align-items:start; }
+    @media (max-width:1120px) { .grid-board { grid-template-columns:1fr; } }
+    .sim-bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; background:#0f172a; border:1px solid var(--border); padding:12px 14px; border-radius:10px; margin-bottom:12px; }
+    .sim-controls { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+    .btn { border:none; border-radius:7px; padding:8px 13px; font-weight:700; cursor:pointer; font-size:0.86rem; }
+    .btn-0 { background:#334155; color:#e2e8f0; }
+    .btn-1 { background:#22c55e; color:#052e16; }
+    .btn-clk { background:var(--accent); color:#0b1120; }
+    .btn-rst { background:#ef4444; color:white; }
+    .btn-step { background:#a855f7; color:white; }
+    .btn-ghost { background:#1e293b; color:#cbd5e1; border:1px solid #475569; }
+    .status-strip { display:flex; gap:18px; flex-wrap:wrap; align-items:center; font-size:0.92rem; background:#0f172a; padding:10px 14px; border-radius:8px; margin-bottom:12px; border-left:4px solid var(--accent); }
+    svg#boardSvg { width:100%; height:auto; display:block; background:#111827; border-radius:10px; border:1px solid #334155; user-select:none; }
+    .wire-list { max-height:530px; overflow-y:auto; display:flex; flex-direction:column; gap:6px; padding-right:4px; }
+    .wire-item { display:flex; align-items:flex-start; gap:10px; padding:8px 10px; border-radius:8px; background:#0f172a; border:1px solid #263244; cursor:pointer; font-size:0.83rem; }
+    .wire-item:hover { border-color:var(--accent); background:#162235; }
+    .wire-item.active { border-color:#facc15; background:rgba(250,204,21,0.12); }
+    .wire-dot { width:13px; height:13px; border-radius:50%; flex-shrink:0; margin-top:3px; border:2px solid rgba(255,255,255,0.4); }
+    .wire-num { font-weight:800; color:var(--accent); min-width:22px; }
+    .note-box { background:rgba(245,158,11,0.1); border-left:4px solid var(--amber); padding:10px 13px; border-radius:8px; font-size:0.86rem; color:#fde68a; margin-top:10px; }
+    .history-log { display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; font-family:monospace; font-size:0.83rem; }
+    .hist-chip { background:#0f172a; border:1px solid #334155; padding:4px 9px; border-radius:6px; }
+    code { background:#0f172a; padding:1px 5px; border-radius:4px; color:#38bdf8; font-family:monospace; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Ćwiczenie 6 — Zadanie 8: Szeregowy komparator (LSB → MSB)</h1>
+  <p class="subtitle">2 przerzutniki pamiętają stan porównania (Q1 = A&gt;B, Q2 = A&lt;B; 00 = A=B). Przed startem kliknij Reset (R̅=0).</p>
+</header>
+
+<div class="variant-bar">
+  <button class="v-btn active" onclick="setVar('47B_D_NOR', this)">8A: 47B + D (38) + 1x NOR (najprostszy!)</button>
+  <button class="v-btn" onclick="setVar('47B_D_NAND', this)">8B: 47B + D (38) + 1x NAND + NOT</button>
+  <button class="v-btn" onclick="setVar('47B_JK', this)">8C: 47B + JK-MS (37) + 1x NOR + NOT</button>
+  <button class="v-btn" onclick="setVar('NAND_D', this)">8D: 2 tablice NAND + D (38) (bez 47B)</button>
+</div>
+
+<div class="main-wrap">
+  <div class="card">
+    <h2 id="title-h2">8A: Szeregowy komparator LSB → MSB (47B + D + 1x NOR)</h2>
+    <div class="sim-bar">
+      <div class="sim-controls">
+        <button id="btn-a" class="btn btn-0" onclick="tog('A')">Z1 (Ai) = 0</button>
+        <button id="btn-b" class="btn btn-0" onclick="tog('B')">Z2 (Bi) = 0</button>
+        <button id="btn-clk" class="btn btn-clk" onclick="pulseClock()">Z3 (CLK): Impuls zegara</button>
+        <button class="btn btn-rst" onclick="resetSim()">Z4 (Reset R̅=0)</button>
+      </div>
+      <div class="sim-controls">
+        <button class="btn btn-step" onclick="stepWire(-1)">◀ Poprzedni</button>
+        <button class="btn btn-step" onclick="stepWire(1)">Następny kabelek ▶</button>
+        <button class="btn btn-ghost" onclick="clearFocus()">Pokaż wszystkie</button>
+      </div>
+    </div>
+
+    <div class="status-strip" id="status-strip"></div>
+
+    <div class="grid-board">
+      <div>
+        <svg id="boardSvg" viewBox="0 0 1120 600" xmlns="http://www.w3.org/2000/svg"></svg>
+        <div class="history-log" id="hist-log"></div>
+      </div>
+      <div>
+        <h3 style="margin-top:0;">Kabelki krok po kroku (<span id="w-cnt">0</span> połączeń)</h3>
+        <div class="wire-list" id="wire-list"></div>
+        <div id="tip-box" class="note-box"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let varKey = '47B_D_NOR';
+const sim = { A:0, B:0, Q1:0, Q2:0, logs:[] };
+let focusWire = null;
+const SOCK = {};
+function reg(k,x,y){ SOCK[k]={x,y}; }
+function tog(k){ sim[k]=1-sim[k]; render(); }
+function resetSim(){ sim.Q1=0; sim.Q2=0; sim.logs=[]; render(); }
+function evalOut(){
+  let n1=sim.Q1, n2=sim.Q2;
+  if(sim.A > sim.B){ n1=1; n2=0; }
+  else if(sim.A < sim.B){ n1=0; n2=1; }
+  return { gout:n1, lout:n2, eout:(n1===0&&n2===0)?1:0 };
+}
+function pulseClock(){
+  const o = evalOut();
+  const lbl = o.gout?'A>B':(o.lout?'A<B':'A=B');
+  sim.logs.push(`T${sim.logs.length+1}: (${sim.A},${sim.B}) ⇒ ${lbl}`);
+  sim.Q1=o.gout; sim.Q2=o.lout;
+  render();
+}
+function setVar(k, btn){
+  varKey = k; focusWire = null;
+  document.querySelectorAll('.v-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+function stepWire(d){
+  const w = getWires();
+  if(focusWire===null) focusWire = d>0 ? 1 : w.length;
+  else { focusWire += d; if(focusWire<1) focusWire=w.length; if(focusWire>w.length) focusWire=1; }
+  render();
+}
+function clearFocus(){ focusWire=null; render(); }
+
+function getWires(){
+  if(varKey==='47B_D_NOR') return [
+    { id:1, color:'#38bdf8', from:'P35.Z1', to:'P47B.A0', desc:'Z1 (Ai) → 47B A0' },
+    { id:2, color:'#22c55e', from:'P35.Z2', to:'P47B.B0', desc:'Z2 (Bi) → 47B B0' },
+    { id:3, color:'#64748b', from:'P47B.GND', to:'P47B.A1', desc:'Stałe 0 → A1..A3 oraz B1..B3' },
+    { id:4, color:'#ef4444', from:'P38.VCC', to:'P38.S1', desc:'Stałe 1 (+5V) → FF1 S̅1 oraz FF2 S̅2' },
+    { id:5, color:'#fb923c', from:'P35.Z4N', to:'P38.R1', desc:'Z4̅ (Reset) → FF1 R̅1 oraz FF2 R̅2' },
+    { id:6, color:'#0ea5e9', from:'P35.Z3', to:'P38.C1', desc:'Z3 (CLK) → FF1 >C1 oraz FF2 >C2' },
+    { id:7, color:'#f43f5e', from:'P47B.OGT', to:'P38.D1', desc:'47B wyjście (A>B) → FF1 D1' },
+    { id:8, color:'#a855f7', from:'P47B.OLT', to:'P38.D2', desc:'47B wyjście (A<B) → FF2 D2' },
+    { id:9, color:'#f43f5e', from:'P38.Q1', to:'P47B.IGT', desc:'FF1 Q1 → 47B kaskada (A>B)we' },
+    { id:10, color:'#a855f7', from:'P38.Q2', to:'P47B.ILT', desc:'FF2 Q2 → 47B kaskada (A<B)we' },
+    { id:11, color:'#eab308', from:'P38.Q1', to:'PG.G1A', desc:'FF1 Q1 → bramka NOR B1 wejście A' },
+    { id:12, color:'#eab308', from:'P38.Q2', to:'PG.G1B', desc:'FF2 Q2 → bramka NOR B1 wejście B' },
+    { id:13, color:'#84cc16', from:'PG.G1Y', to:'P47B.IEQ', desc:'NOR B1 wyjście → 47B kaskada (A=B)we' }
+  ];
+  if(varKey==='47B_D_NAND') return [
+    { id:1, color:'#38bdf8', from:'P35.Z1', to:'P47B.A0', desc:'Z1 (Ai) → 47B A0' },
+    { id:2, color:'#22c55e', from:'P35.Z2', to:'P47B.B0', desc:'Z2 (Bi) → 47B B0' },
+    { id:3, color:'#64748b', from:'P47B.GND', to:'P47B.A1', desc:'Stałe 0 → A1..A3 oraz B1..B3' },
+    { id:4, color:'#ef4444', from:'P38.VCC', to:'P38.S1', desc:'Stałe 1 (+5V) → FF1 S̅1 oraz FF2 S̅2' },
+    { id:5, color:'#fb923c', from:'P35.Z4N', to:'P38.R1', desc:'Z4̅ (Reset) → FF1 R̅1 oraz FF2 R̅2' },
+    { id:6, color:'#0ea5e9', from:'P35.Z3', to:'P38.C1', desc:'Z3 (CLK) → FF1 >C1 oraz FF2 >C2' },
+    { id:7, color:'#f43f5e', from:'P47B.OGT', to:'P38.D1', desc:'47B wyjście (A>B) → FF1 D1' },
+    { id:8, color:'#a855f7', from:'P47B.OLT', to:'P38.D2', desc:'47B wyjście (A<B) → FF2 D2' },
+    { id:9, color:'#f43f5e', from:'P38.Q1', to:'P47B.IGT', desc:'FF1 Q1 → 47B kaskada (A>B)we' },
+    { id:10, color:'#a855f7', from:'P38.Q2', to:'P47B.ILT', desc:'FF2 Q2 → 47B kaskada (A<B)we' },
+    { id:11, color:'#eab308', from:'P38.Q1N', to:'PG.G1A', desc:'FF1 Q̅1 → bramka NAND B1 wejście A' },
+    { id:12, color:'#eab308', from:'P38.Q2N', to:'PG.G1B', desc:'FF2 Q̅2 → bramka NAND B1 wejście B' },
+    { id:13, color:'#06b6d4', from:'PG.G1Y', to:'P38.NOTI', desc:'NAND B1 wyjście → NOT (środek Modułu 38)' },
+    { id:14, color:'#84cc16', from:'P38.NOTO', to:'P47B.IEQ', desc:'NOT wyjście → 47B kaskada (A=B)we' }
+  ];
+  if(varKey==='47B_JK') return [
+    { id:1, color:'#38bdf8', from:'P35.Z1', to:'P47B.A0', desc:'Z1 (Ai) → 47B A0' },
+    { id:2, color:'#22c55e', from:'P35.Z2', to:'P47B.B0', desc:'Z2 (Bi) → 47B B0' },
+    { id:3, color:'#64748b', from:'P47B.GND', to:'P47B.A1', desc:'Stałe 0 → A1..A3 oraz B1..B3' },
+    { id:4, color:'#ef4444', from:'P37.VCC', to:'P37.S1', desc:'Stałe 1 (+5V) → FF1 S̅1 oraz FF2 S̅2' },
+    { id:5, color:'#fb923c', from:'P35.Z4N', to:'P37.R1', desc:'Z4̅ (Reset) → FF1 R̅1 oraz FF2 R̅2' },
+    { id:6, color:'#0ea5e9', from:'P35.Z3', to:'P37.C1', desc:'Z3 (CLK) → FF1 o>C1 oraz FF2 o>C2 (zbocze ↓)' },
+    { id:7, color:'#f43f5e', from:'P47B.OGT', to:'P37.J1', desc:'47B (A>B) → FF1 J1 oraz przez NOT (na 37) → FF1 K1' },
+    { id:8, color:'#a855f7', from:'P47B.OLT', to:'P37.J2', desc:'47B (A<B) → FF2 J2 oraz przez inwerter (bramka B2 ze zwartymi wej.) → FF2 K2' },
+    { id:9, color:'#f43f5e', from:'P37.Q1', to:'P47B.IGT', desc:'FF1 Q1 → 47B (A>B)we oraz do NOR B1 wej. A' },
+    { id:10, color:'#a855f7', from:'P37.Q2', to:'P47B.ILT', desc:'FF2 Q2 → 47B (A<B)we oraz do NOR B1 wej. B' },
+    { id:11, color:'#84cc16', from:'PG.G1Y', to:'P47B.IEQ', desc:'NOR B1 wyjście → 47B (A=B)we' }
+  ];
+  return [
+    { id:1, color:'#38bdf8', from:'P35.Z1', to:'T1.G1A', desc:'Z1 (Ai) i Z2̅ (Bi̅) → układ MAJ dla Gout (Tablica 1 NAND z Zad. 5)' },
+    { id:2, color:'#22c55e', from:'P35.Z2', to:'T2.G1B', desc:'Z1̅ (Ai̅) i Z2 (Bi) → układ MAJ dla Lout (Tablica 2 NAND z Zad. 5)' },
+    { id:3, color:'#ef4444', from:'P38.VCC', to:'P38.S1', desc:'Stałe 1 (+5V) → FF1 S̅1 oraz FF2 S̅2' },
+    { id:4, color:'#fb923c', from:'P35.Z4N', to:'P38.R1', desc:'Z4̅ (Reset) → FF1 R̅1 oraz FF2 R̅2' },
+    { id:5, color:'#0ea5e9', from:'P35.Z3', to:'P38.C1', desc:'Z3 (CLK) → FF1 >C1 oraz FF2 >C2' },
+    { id:6, color:'#f43f5e', from:'T1.G4Y', to:'P38.D1', desc:'Gout (Tablica 1) → FF1 D1; Q1 wraca jako Gin na Tablicę 1' },
+    { id:7, color:'#a855f7', from:'T2.G4Y', to:'P38.D2', desc:'Lout (Tablica 2) → FF2 D2; Q2 wraca jako Lin na Tablicę 2' }
+  ];
+}
+
+function render(){
+  document.getElementById('btn-a').textContent = `Z1 (Ai) = ${sim.A}`;
+  document.getElementById('btn-a').className = 'btn ' + (sim.A?'btn-1':'btn-0');
+  document.getElementById('btn-b').textContent = `Z2 (Bi) = ${sim.B}`;
+  document.getElementById('btn-b').className = 'btn ' + (sim.B?'btn-1':'btn-0');
+
+  const o = evalOut();
+  const prevTxt = sim.Q1 ? 'A>B' : (sim.Q2 ? 'A<B' : 'A=B');
+  const curTxt = o.gout ? 'A>B' : (o.lout ? 'A<B' : 'A=B');
+
+  document.getElementById('status-strip').innerHTML =
+    `<span>Stan pamięci (Q1,Q2): <code>(${sim.Q1},${sim.Q2}) = ${prevTxt}</code></span>` +
+    `<span>Aktualny wynik (47B): <strong style="color:#22c55e;">${curTxt}</strong></span>`;
+
+  const titles = {
+    '47B_D_NOR':'8A: Szeregowy komparator LSB → MSB (47B + D + 1x NOR)',
+    '47B_D_NAND':'8B: Szeregowy komparator LSB → MSB (47B + D + 1x NAND + NOT)',
+    '47B_JK':'8C: Szeregowy komparator LSB → MSB (47B + JK-MS + NOR + NOT)',
+    'NAND_D':'8D: Szeregowy komparator LSB → MSB (2 tablice NAND + D)'
+  };
+  document.getElementById('title-h2').textContent = titles[varKey];
+  document.getElementById('tip-box').innerHTML = varKey==='47B_D_NOR'
+    ? '<strong>Najwygodniejszy wariant:</strong> Tylko 1 bramka NOR! Po resecie <code>Q1=0, Q2=0</code>, więc NOR wystawia <code>(A=B)we=1</code>.'
+    : (varKey==='47B_D_NAND'
+      ? '<strong>Wariant NAND:</strong> Wykorzystujemy wyjścia zanegowane <code>Q̅1, Q̅2</code> przerzutników D + bramkę <code>NAND</code> + wbudowany <code>NOT</code> na Module 38.'
+      : (varKey==='47B_JK'
+        ? '<strong>Wariant JK-MS:</strong> Każdy przerzutnik JK wymaga negacji wejścia na <code>K</code> (<code>K1 = G̅out</code> przez NOT z 37, <code>K2 = L̅out</code> przez 2. bramkę ze zwartymi wejściami).'
+        : '<strong>Bez 47B:</strong> Wersja na 2 tablicach NAND z Zad. 5 nie potrzebuje sygnału <code>Ein</code> — wystarczą same linie <code>Q1 (Gin)</code> i <code>Q2 (Lin)</code>!'));
+
+  const svg = document.getElementById('boardSvg');
+  Object.keys(SOCK).forEach(k=>delete SOCK[k]);
+  let out = '';
+  const sock=(k,x,y)=>{ reg(k,x,y); return `<circle cx="${x}" cy="${y}" r="6" fill="#334155" stroke="#94a3b8" stroke-width="2"/><circle cx="${x}" cy="${y}" r="2" fill="#0f172a"/>`; };
+  const led=(x,y,v)=>`<circle cx="${x}" cy="${y}" r="4.5" fill="${v?'#ef4444':'#22c55e'}" stroke="#0f172a" stroke-width="1.2"/>`;
+
+  // Panel 35
+  out += `<rect x="16" y="16" width="200" height="568" rx="8" fill="#e5e7eb" stroke="#94a3b8" stroke-width="2"/>`;
+  out += `<rect x="16" y="16" width="58" height="30" fill="#16a34a"/><text x="45" y="37" text-anchor="middle" fill="#fff" font-weight="800" font-size="16">35</text>`;
+  const zs = [{k:'Z1',v:sim.A,l:'Z1 (Ai)'},{k:'Z2',v:sim.B,l:'Z2 (Bi)'},{k:'Z3',v:0,l:'Z3 (CLK)'},{k:'Z4N',v:1,l:'Z4̅ (RST)'}];
+  zs.forEach((z,i)=>{
+    const y = 95 + i*110;
+    out += `<rect x="32" y="${y-16}" width="30" height="30" rx="4" fill="#16a34a" stroke="#0f172a"/><text x="47" y="${y+5}" text-anchor="middle" fill="#fff" font-weight="800">Z</text>`;
+    out += `<text x="70" y="${y+4}" fill="#0f172a" font-size="11" font-weight="800">${z.l}</text>` + led(152,y,z.v) + sock('P35.'+z.k, 182, y);
+  });
+
+  const is47 = varKey.startsWith('47B');
+  if(is47){
+    out += `<rect x="246" y="16" width="440" height="568" rx="8" fill="#e5e7eb" stroke="#94a3b8" stroke-width="2"/>`;
+    out += `<rect x="246" y="16" width="76" height="32" fill="#581c87"/><text x="284" y="38" text-anchor="middle" fill="#fff" font-weight="800" font-size="16">47B</text>`;
+    out += sock('P47B.GND', 284, 440) + `<text x="296" y="444" fill="#15803d" font-weight="800" font-size="12">0</text>`;
+    out += `<rect x="405" y="120" width="110" height="320" rx="4" fill="#fde047" stroke="#0f172a" stroke-width="2.5"/>`;
+    out += `<text x="460" y="280" text-anchor="middle" fill="#0f172a" font-weight="800" font-size="12">KOMP. 47B</text>`;
+    out += sock('P47B.A0', 345, 145) + `<text x="320" y="149" fill="#0f172a" font-weight="800" font-size="12">A0</text>` + led(388,145,sim.A);
+    out += sock('P47B.A1', 345, 185) + `<text x="295" y="189" fill="#475569" font-weight="700" font-size="10">A1..B3=0</text>`;
+    out += sock('P47B.B0', 345, 305) + `<text x="320" y="309" fill="#0f172a" font-weight="800" font-size="12">B0</text>` + led(388,305,sim.B);
+    out += led(534,155,sim.Q1) + sock('P47B.IGT', 572, 155) + `<text x="590" y="159" fill="#0f172a" font-weight="800" font-size="11">(A&gt;B)we</text>`;
+    out += led(534,195,(sim.Q1===0&&sim.Q2===0)?1:0) + sock('P47B.IEQ', 572, 195) + `<text x="590" y="199" fill="#0f172a" font-weight="800" font-size="11">(A=B)we</text>`;
+    out += led(534,235,sim.Q2) + sock('P47B.ILT', 572, 235) + `<text x="590" y="239" fill="#0f172a" font-weight="800" font-size="11">(A&lt;B)we</text>`;
+    out += led(534,325,o.gout) + sock('P47B.OGT', 572, 325) + `<text x="590" y="329" fill="#0f172a" font-weight="800" font-size="12">A&gt;B = ${o.gout}</text>`;
+    out += led(534,365,o.eout) + `<text x="556" y="369" fill="#0f172a" font-weight="800" font-size="12">A=B = ${o.eout}</text>`;
+    out += led(534,405,o.lout) + sock('P47B.OLT', 572, 405) + `<text x="590" y="409" fill="#0f172a" font-weight="800" font-size="12">A&lt;B = ${o.lout}</text>`;
+  } else {
+    out += `<rect x="246" y="16" width="440" height="568" rx="8" fill="#e5e7eb" stroke="#94a3b8" stroke-width="2"/>`;
+    out += `<rect x="246" y="554" width="440" height="30" fill="#1e3a8a"/><text x="466" y="574" text-anchor="middle" fill="#fff" font-weight="800" font-size="12">2 TABLICE NAND (Zad. 5B)</text>`;
+    out += `<rect x="340" y="110" width="230" height="140" rx="6" fill="#fde047" stroke="#0f172a" stroke-width="2"/><text x="455" y="185" text-anchor="middle" fill="#0f172a" font-weight="800" font-size="13">T1: MAJ(Ai, Bi̅, Q1)</text>`;
+    out += sock('T1.G1A', 300, 160) + led(588,180,o.gout) + sock('T1.G4Y', 615, 180) + `<text x="630" y="184" fill="#0f172a" font-weight="800" font-size="12">Gout=${o.gout}</text>`;
+    out += `<rect x="340" y="310" width="230" height="140" rx="6" fill="#fde047" stroke="#0f172a" stroke-width="2"/><text x="455" y="385" text-anchor="middle" fill="#0f172a" font-weight="800" font-size="13">T2: MAJ(Ai̅, Bi, Q2)</text>`;
+    out += sock('T2.G1B', 300, 360) + led(588,380,o.lout) + sock('T2.G4Y', 615, 380) + `<text x="630" y="384" fill="#0f172a" font-weight="800" font-size="12">Lout=${o.lout}</text>`;
+  }
+
+  // FF Panel (38 or 37) + optional small gate
+  const isJK = varKey==='47B_JK';
+  const fx = 716, ffKey = isJK ? 'P37' : 'P38';
+  out += `<rect x="${fx}" y="16" width="388" height="568" rx="8" fill="#e5e7eb" stroke="#94a3b8" stroke-width="2"/>`;
+  out += `<rect x="${fx}" y="16" width="70" height="32" fill="${isJK?'#0284c7':'#0f766e'}"/><text x="${fx+35}" y="38" text-anchor="middle" fill="#fff" font-weight="800" font-size="16">${isJK?'37':'38'}</text>`;
+  out += sock(`${ffKey}.VCC`, fx+40, 120) + `<text x="${fx+52}" y="124" fill="#b91c1c" font-weight="800" font-size="12">1</text>`;
+
+  [1,2].forEach(n=>{
+    const fy = n===1 ? 75 : 300;
+    const qv = n===1 ? sim.Q1 : sim.Q2;
+    out += `<rect x="${fx+140}" y="${fy}" width="110" height="140" rx="4" fill="#fde047" stroke="#0f172a" stroke-width="2.5"/>`;
+    out += sock(`${ffKey}.S${n}`, fx+195, fy-18) + `<text x="${fx+210}" y="${fy-14}" fill="#0f172a" font-weight="800" font-size="11">S̅${n}=1</text>`;
+    out += sock(`${ffKey}.R${n}`, fx+195, fy+158) + `<text x="${fx+210}" y="${fy+162}" fill="#0f172a" font-weight="800" font-size="11">R̅${n}</text>`;
+    out += led(fx+265, fy+40, qv) + sock(`${ffKey}.Q${n}`, fx+295, fy+40) + `<text x="${fx+310}" y="${fy+44}" fill="#0f172a" font-weight="800" font-size="12">Q${n}=${qv}</text>`;
+    out += led(fx+265, fy+100, 1-qv) + sock(`${ffKey}.Q${n}N`, fx+295, fy+100) + `<text x="${fx+310}" y="${fy+104}" fill="#475569" font-weight="800" font-size="12">Q̅${n}</text>`;
+    if(!isJK){
+      out += sock(`P38.D${n}`, fx+100, fy+40) + `<text x="${fx+76}" y="${fy+44}" fill="#0f172a" font-weight="800" font-size="12">D${n}</text>`;
+      out += sock(`P38.C${n}`, fx+100, fy+100) + `<text x="${fx+72}" y="${fy+104}" fill="#0f172a" font-weight="800" font-size="12">&gt;C${n}</text>`;
+    } else {
+      out += sock(`P37.J${n}`, fx+100, fy+30) + `<text x="${fx+78}" y="${fy+34}" fill="#0f172a" font-weight="800" font-size="12">J${n}</text>`;
+      out += sock(`P37.C${n}`, fx+100, fy+70) + `<text x="${fx+68}" y="${fy+74}" fill="#0f172a" font-weight="800" font-size="12">o&gt;C${n}</text>`;
+      out += sock(`P37.K${n}`, fx+100, fy+110) + `<text x="${fx+78}" y="${fy+114}" fill="#0f172a" font-weight="800" font-size="12">K${n}</text>`;
+    }
+  });
+
+  if(varKey==='47B_D_NOR' || varKey==='47B_D_NAND' || varKey==='47B_JK'){
+    const gx = fx+85, gy = 515;
+    out += `<rect x="${gx}" y="${gy-22}" width="75" height="38" rx="6" fill="#fde047" stroke="#0f172a" stroke-width="2"/>`;
+    out += `<text x="${gx+37}" y="${gy+2}" text-anchor="middle" fill="#0f172a" font-weight="800" font-size="11">${varKey==='47B_D_NAND'?'NAND B1':'NOR B1'}</text>`;
+    out += sock('PG.G1A', gx-25, gy-10) + sock('PG.G1B', gx-25, gy+10) + sock('PG.G1Y', gx+100, gy);
+    if(varKey==='47B_D_NAND'){
+      out += `<polygon points="${gx+145},${gy-14} ${gx+145},${gy+14} ${gx+172},${gy}" fill="#fde047" stroke="#0f172a" stroke-width="2"/>`;
+      out += sock('P38.NOTI', gx+130, gy) + sock('P38.NOTO', gx+195, gy);
+    }
+  }
+
+  const wires = getWires();
+  wires.forEach((w, idx)=>{
+    const p1=SOCK[w.from], p2=SOCK[w.to];
+    if(!p1 || !p2) return;
+    const isFoc = focusWire===w.id;
+    const op = focusWire===null ? 0.85 : (isFoc ? 1 : 0.12);
+    const sw = isFoc ? 4.2 : 2.3;
+    const mx = (p1.x+p2.x)/2 + (idx%3 - 1)*14;
+    out += `<path d="M ${p1.x} ${p1.y} C ${mx} ${p1.y}, ${mx} ${p2.y}, ${p2.x} ${p2.y}" fill="none" stroke="${w.color}" stroke-width="${sw}" opacity="${op}" stroke-linecap="round"/>`;
+  });
+  svg.innerHTML = out;
+
+  document.getElementById('w-cnt').textContent = wires.length;
+  const wl = document.getElementById('wire-list');
+  wl.innerHTML = '';
+  wires.forEach(w=>{
+    const d = document.createElement('div');
+    d.className = 'wire-item' + (focusWire===w.id ? ' active' : '');
+    d.innerHTML = `<span class="wire-dot" style="background:${w.color};"></span><span class="wire-num">${w.id}.</span><span>${w.desc}</span>`;
+    d.onclick = () => { focusWire = (focusWire===w.id ? null : w.id); render(); };
+    wl.appendChild(d);
+  });
+  document.getElementById('hist-log').innerHTML = sim.logs.map(l=>`<span class="hist-chip">${l}</span>`).join('');
+}
+render();
+</script>
+</body>
+</html>

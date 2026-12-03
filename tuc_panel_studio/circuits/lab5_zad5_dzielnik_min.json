@@ -1,0 +1,56 @@
+{
+  "title": "Lab 5 — Zadanie 5: Programowany dzielnik częstotliwości o najmniejszym wypełnieniu (÷2: 1/2, ÷4: 1/4)",
+  "description": "Synchroniczny licznik mod-4 na Panelu 37 JK-MS. Wyjście Y = Q0 * (!P + Q1): aktywne w 1 z 2 taktów dla P=0 oraz tylko w stanie 11 (1 z 4 taktów) dla P=1.",
+  "inputs": {
+    "P": "Z1",
+    "CLK": "Z2",
+    "RST_bar": "Z3"
+  },
+  "outputs": {
+    "Q0": "JK1.Q",
+    "Q1": "JK2.Q",
+    "Y": "OUT_Y.Y"
+  },
+  "panels": [
+    { "panel_type": "35", "id": "35", "title_badge": "35 Z/Z" },
+    { "panel_type": "37", "id": "37#1", "title_badge": "37", "footer_title": "LICZNIK MOD-4 JK-MS" },
+    {
+      "panel_type": "36W",
+      "id": "36W#1",
+      "title_badge": "36W #1",
+      "footer_title": "MIN WYPEŁNIENIE (#1)",
+      "slots": [
+        { "slot": 1, "id": "G_OR", "gate": "OR2", "label": "!P + Q1" },
+        { "slot": 2, "id": "OUT_Y", "gate": "AND2", "label": "Y = Q0*(!P+Q1)" }
+      ]
+    }
+  ],
+  "nets": [
+    { "name": "V5_tie", "from": "37#1.V5.OUT", "to": ["JK1.J", "JK1.K"], "color": "#b91c1c", "stage": "zasilanie" },
+    { "name": "P_low", "from": "Z1.Z_bar", "to": ["G_OR.A"], "color": "#d94e3b", "stage": "wejscia" },
+    { "name": "CLK", "from": "Z2.Z", "to": ["JK1.C", "JK2.C"], "color": "#2e86de", "stage": "wejscia" },
+    { "name": "RST_bar", "from": "Z3.Z", "to": ["JK1.R_bar", "JK2.R_bar"], "color": "#7f8c8d", "stage": "zasilanie" },
+    { "name": "Q0", "from": "JK1.Q", "to": ["JK2.J", "JK2.K", "OUT_Y.A"], "color": "#27ae60", "stage": "logika" },
+    { "name": "Q1", "from": "JK2.Q", "to": ["G_OR.B"], "color": "#8e44ad", "stage": "logika" },
+    { "name": "or_out", "from": "G_OR.Y", "to": ["OUT_Y.B"], "color": "#f1f5f9", "stage": "wyjscia" }
+  ],
+  "initial_switches": { "P": 0, "CLK": 0, "RST_bar": 0 },
+  "initial_state": { "JK1.Q": 0, "JK2.Q": 0 },
+  "test_sequence": [
+    { "P": 0, "CLK": 0, "RST_bar": 0, "expect": { "Q0": 0, "Q1": 0, "Y": 0 }, "label": "Reset" },
+    { "P": 0, "CLK": 1, "RST_bar": 1, "expect": { "Y": 0 }, "label": "÷2 takt 1 (C=1)" },
+    { "P": 0, "CLK": 0, "RST_bar": 1, "expect": { "Q0": 1, "Y": 1 }, "label": "÷2 takt 1 (C↓): Y=1" },
+    { "P": 0, "CLK": 1, "RST_bar": 1, "expect": { "Y": 1 }, "label": "÷2 takt 2 (C=1)" },
+    { "P": 0, "CLK": 0, "RST_bar": 1, "expect": { "Q0": 0, "Y": 0 }, "label": "÷2 takt 2 (C↓): Y=0" },
+
+    { "P": 1, "CLK": 0, "RST_bar": 0, "expect": { "Q0": 0, "Q1": 0, "Y": 0 }, "label": "Reset przed trybem ÷4 (P=1)" },
+    { "P": 1, "CLK": 1, "RST_bar": 1, "expect": { "Y": 0 }, "label": "÷4 stan 00->01 (C=1)" },
+    { "P": 1, "CLK": 0, "RST_bar": 1, "expect": { "Q1": 0, "Q0": 1, "Y": 0 }, "label": "÷4 stan 01 (C↓): Y=0" },
+    { "P": 1, "CLK": 1, "RST_bar": 1, "expect": { "Y": 0 }, "label": "÷4 stan 01->10 (C=1)" },
+    { "P": 1, "CLK": 0, "RST_bar": 1, "expect": { "Q1": 1, "Q0": 0, "Y": 0 }, "label": "÷4 stan 10 (C↓): Y=0" },
+    { "P": 1, "CLK": 1, "RST_bar": 1, "expect": { "Y": 0 }, "label": "÷4 stan 10->11 (C=1)" },
+    { "P": 1, "CLK": 0, "RST_bar": 1, "expect": { "Q1": 1, "Q0": 1, "Y": 1 }, "label": "÷4 stan 11 (C↓): Y=1 (wypełnienie 1/4!)" },
+    { "P": 1, "CLK": 1, "RST_bar": 1, "expect": { "Y": 1 }, "label": "÷4 stan 11->00 (C=1)" },
+    { "P": 1, "CLK": 0, "RST_bar": 1, "expect": { "Q1": 0, "Q0": 0, "Y": 0 }, "label": "÷4 powrót 00 (C↓): Y=0" }
+  ]
+}

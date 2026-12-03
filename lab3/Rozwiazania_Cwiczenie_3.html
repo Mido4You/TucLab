@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TUC Lab 3 — Elementarne automaty sekwencyjne</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  <style>
+    :root {
+      --primary: #1d3557;
+      --primary-light: #457b9d;
+      --accent: #e63946;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #2b2d42;
+      --border: #e2e8f0;
+      --one-bg: #dcfce7;
+      --one-text: #166534;
+      --zero-bg: #f1f5f9;
+      --zero-text: #475569;
+      --forbid-bg: #fee2e2;
+      --forbid-text: #991b1b;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 25px;
+    }
+    .container { max-width: 1140px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, #1d3557, #457b9d);
+      color: white;
+      padding: 35px 40px;
+      border-radius: 14px;
+      margin-bottom: 25px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+    header h1 { margin: 0 0 10px 0; font-size: 28px; }
+    header p { margin: 0; font-size: 15px; opacity: 0.92; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.22);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      margin-top: 12px;
+    }
+    .nav-toc {
+      background: white; padding: 22px 28px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 30px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    .nav-toc h3 { margin-top: 0; color: var(--primary); font-size: 17px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .nav-toc ul { list-style-type: none; padding-left: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 10px; margin-bottom: 0; }
+    .nav-toc a { color: var(--primary-light); text-decoration: none; font-weight: 500; font-size: 14.5px; display: flex; align-items: center; }
+    .nav-toc a:hover { color: var(--accent); text-decoration: underline; }
+    .card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 32px;
+      margin-bottom: 35px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .card h2 { color: var(--primary); border-bottom: 2px solid var(--border); padding-bottom: 12px; margin-top: 0; font-size: 22px; }
+    .card h3 { color: var(--primary-light); margin-top: 25px; margin-bottom: 10px; font-size: 18px; }
+    table.data-table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 14px; background: white; }
+    table.data-table th, table.data-table td { padding: 10px 14px; border: 1px solid var(--border); text-align: center; }
+    table.data-table th { background: #edf2f7; color: var(--primary); font-weight: 600; }
+    table.data-table tr:hover { background-color: #f8fafc; }
+    .state-one { background: var(--one-bg); color: var(--one-text); font-weight: bold; }
+    .state-zero { background: var(--zero-bg); color: var(--zero-text); font-weight: bold; }
+    .state-forbid { background: var(--forbid-bg); color: var(--forbid-text); font-weight: bold; }
+    .schematic-box {
+      background: white; border: 1px solid var(--border); border-radius: 10px;
+      padding: 16px; margin: 22px 0; text-align: center; overflow-x: auto;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .formula-box {
+      background: #f8fafc; border-left: 4px solid var(--primary-light);
+      padding: 14px 20px; border-radius: 4px; margin: 16px 0; font-size: 15px;
+    }
+    .alert-source {
+      background: #fefce8; border-left: 4px solid #ca8a04; padding: 14px 18px;
+      border-radius: 6px; font-size: 14px; color: #713f12; margin: 18px 0; font-style: italic;
+    }
+    .alert-source strong { font-style: normal; color: #854d0e; display: block; margin-bottom: 4px; }
+    .alert-info {
+      background: #eff6ff; border-left: 4px solid #3b82f6; padding: 14px 18px;
+      border-radius: 6px; font-size: 14px; color: #1e40af; margin: 18px 0;
+    }
+    .alert-warning {
+      background: #fef2f2; border-left: 4px solid #ef4444; padding: 14px 18px;
+      border-radius: 6px; font-size: 14px; color: #991b1b; margin: 18px 0;
+    }
+    .alert-success {
+      background: #f0fdf4; border-left: 4px solid #22c55e; padding: 14px 18px;
+      border-radius: 6px; font-size: 14px; color: #166534; margin: 18px 0;
+    }
+    .step-box {
+      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px;
+      padding: 18px 22px; margin: 15px 0;
+    }
+    .step-box h4 { margin: 0 0 8px 0; color: #1d3557; font-size: 15px; }
+    pre.ascii-pin {
+      background: #0f172a; color: #f8fafc; padding: 16px 20px; border-radius: 8px;
+      font-family: "Cascadia Code", Consolas, Monaco, monospace; font-size: 12.5px;
+      line-height: 1.45; overflow-x: auto;
+    }
+    footer {
+      text-align: center; color: #94a3b8; font-size: 13px; margin: 40px 0 20px 0;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>TUC Lab 3 — Elementarne automaty sekwencyjne</h1>
+  <p>Kompletne opracowanie teoretyczne, rozwiązania zadań laboratoryjnych, schematy ideowe i wektorowe wykresy czasowe</p>
+  <div class="badge">Teoria Układów Cyfrowych (TUC) — Laboratorium</div>
+</header>
+
+<div class="card" style="background: #fefce8; border: 1px solid #fef08a;">
+  <h2 style="color: #854d0e; border-bottom-color: #fef08a; margin-top: 0;">Treść zadań z oficjalnej instrukcji ćwiczenia (źródło)</h2>
+  <div style="font-size: 14px; color: #713f12; line-height: 1.7;">
+    <p><strong>Elementy dostępne do realizacji układu:</strong><br>
+    a) przyciski (zadajniki) dla wejść, przez co rozumie się również sygnał zegara systemowego,<br>
+    b) bramki logiczne,<br>
+    c) okablowanie,<br>
+    d) diody sygnalizujące znajdują się zarówno przy przyciskach jak i przy wyjściach elementów logicznych, nie stosuje się więc dodatkowych zestawów dla pokazania stanu wyjść z układu,<br>
+    e) przerzutniki synchroniczne typu D lub JK.</p>
+    
+    <p><strong>Zadania do realizacji podczas ćwiczenia:</strong></p>
+    <ol style="margin-bottom: 0;">
+      <li><strong>Zadanie 1:</strong> <em>Rozpoznaj sposób wyzwalania dla przerzutnika synchronicznego JK (wyzwalanie poziomem, zboczem, dwustopniowe, dwustopniowe z problemami „łapania 1” i „łapania 0”). Przygotuj wykresy czasowe umożliwiające rozpoznanie trybu wyzwalania.</em></li>
+      <li><strong>Zadanie 2:</strong> <em>Rozpoznaj sposób wyzwalania dla przerzutnika synchronicznego D (wyzwalanie poziomem, zboczem, dwustopniowe, dwustopniowe z problemami „łapania 1” i „łapania 0”). Przygotuj wykresy czasowe umożliwiające rozpoznanie trybu wyzwalania.</em></li>
+      <li><strong>Zadanie 3:</strong> <em>Wykorzystując jedynie asynchroniczne wejścia do przerzutnika synchronicznego typu D rozpoznaj poziom ich aktywności oraz które z nich jest dominujące. Przygotuj wykresy czasowe umożliwiające uzyskanie odpowiedzi na postawione pytania.</em></li>
+      <li><strong>Zadanie 4:</strong> <em>Wykorzystując jedynie asynchroniczne wejścia do przerzutnika synchronicznego typu JK rozpoznaj poziom ich aktywności oraz które z nich jest dominujące. Przygotuj wykresy czasowe umożliwiające uzyskanie odpowiedzi na postawione pytania.</em></li>
+      <li><strong>Zadanie 5:</strong> <em>Dla przerzutnika zbudowanego z połączenia dwóch bramek NAND narysuj wykres czasowy ilustrujący zachowanie układu. W oparciu o wykres określ poziom aktywności wejść, oraz które z nich ma charakter dominujący.</em></li>
+      <li><strong>Zadanie 6:</strong> <em>Dla przerzutnika zbudowanego z połączenia dwóch bramek NOR narysuj wykres czasowy ilustrujący zachowanie układu. W oparciu o wykres określ poziom aktywności wejść, oraz które z nich ma charakter dominujący.</em></li>
+    </ol>
+  </div>
+</div>
+
+<nav class="nav-toc">
+  <h3>Spis treści ćwiczenia:</h3>
+  <ul>
+    <li><a href="#teoria">1. Podstawy automatów sekwencyjnych</a></li>
+    <li><a href="#zad1">2. Zadanie 1: Wyzwalanie przerzutnika JK (Panel 37)</a></li>
+    <li><a href="#zad2">3. Zadanie 2: Wyzwalanie przerzutnika D (Panel 38)</a></li>
+    <li><a href="#zad3">4. Zadanie 3: Asynchroniczne wejścia przerzutnika D (Panel 38)</a></li>
+    <li><a href="#zad4">5. Zadanie 4: Asynchroniczne wejścia przerzutnika JK (Panel 37)</a></li>
+    <li><a href="#zad5">6. Zadanie 5: Przerzutnik RS na bramkach NAND</a></li>
+    <li><a href="#zad6">7. Zadanie 6: Przerzutnik RS na bramkach NOR</a></li>
+    <li><a href="#cheat_sheet">8. Ściągawka TTL i zestawienie paneli</a></li>
+  </ul>
+</nav>
+
+<!-- SEKCJA 1: TEORIA -->
+<section class="card" id="teoria">
+  <h2>1. Wprowadzenie teoretyczne — Podstawy sekwencyjne</h2>
+  <p>Automat sekwencyjny charakteryzuje się obecnością <strong>sprzężenia zwrotnego i pamięci stanu wewnętrznego</strong>. W odróżnieniu od układu kombinacyjnego, stan wyjść w chwili $t$ zależy zarówno od aktualnych sygnałów wejściowych $X(t)$, jak i od stanu wewnętrznego automatu $Q(t)$:</p>
+  
+  <div class="formula-box">
+    $$Q(t+1) = \delta(X(t), Q(t)) \quad \text{— funkcja przejść (nowy stan pamięci)}$$
+    $$Y(t) = \lambda(X(t), Q(t)) \quad \text{— model Mealy'ego (wyjście zależy od wejść i stanu)}$$
+    $$Y(t) = \lambda(Q(t)) \quad \text{— model Moore'a (wyjście zależy wyłącznie od bieżącego stanu)}$$
+  </div>
+
+  <h3>Klasyfikacja elementów pamiętających:</h3>
+  <ul>
+    <li><strong>Wyzwalanie poziomem:</strong> Układ reaguje na wejścia informacyjne przez cały czas trwania aktywnego poziomu zegara ($C=1$). W tym przedziale układ jest <em>przezroczysty</em> (ang. <em>transparent</em>).</li>
+    <li><strong>Wyzwalanie zboczem:</strong> Układ przepisuje informację wyłącznie w momencie dynamicznego przejścia napięcia:
+      <ul>
+        <li><strong>Zbocze narastające ($\uparrow$):</strong> przejście ze stanu $0 \to 1$ ($0\text{ V} \to 5\text{ V}$).</li>
+        <li><strong>Zbocze opadające ($\downarrow$):</strong> przejście ze stanu $1 \to 0$ ($5\text{ V} \to 0\text{ V}$).</li>
+      </ul>
+    </li>
+    <li><strong>Wyzwalanie dwustopniowe (z problemem „łapania 1” i „łapania 0”):</strong> Układ dwustopniowy (Master-Slave na Panelu 37 JK-MS). W pierwszym stopniu pobiera stan wejść przy $C=1$, a w drugim stopniu (zbocze opadające $C \to 0$) przepisuje go na wyjście.</li>
+  </ul>
+</section>
+
+<!-- SEKCJA 2: ZADANIE 1 (JK) -->
+<section class="card" id="zad1">
+  <h2>Zadanie 1: Rozpoznanie trybu wyzwalania przerzutnika JK (Panel 37)</h2>
+  
+  <div class="alert-source">
+    <strong>Polecenie ze źródła (instrukcja laboratoryjna):</strong>
+    „1. Rozpoznaj sposób wyzwalania dla przerzutnika synchronicznego JK (wyzwalanie poziomem, zboczem, dwustopniowe, dwustopniowe z problemami „łapania 1” i „łapania 0”). Przygotuj wykresy czasowe umożliwiające rozpoznanie trybu wyzwalania.”
+  </div>
+
+  <div class="formula-box">
+    <strong>Równanie charakterystyczne przerzutnika JK:</strong>
+    $$Q(t+1) = J \cdot \overline{Q}(t) + \overline{K} \cdot Q(t)$$
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr><th>Wejście $J$</th><th>Wejście $K$</th><th>Stan $Q(t+1)$</th><th>Opis działania</th><th>Funkcja logiczna</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>0</td><td>0</td><td>$Q(t)$</td><td>Brak zmiany stanu</td><td><strong>PAMIĘĆ</strong></td></tr>
+      <tr><td>0</td><td>1</td><td class="state-zero">0</td><td>Wymuszenie stanu niskiego</td><td><strong>KASOWANIE (Reset)</strong></td></tr>
+      <tr><td>1</td><td>0</td><td class="state-one">1</td><td>Wymuszenie stanu wysokiego</td><td><strong>USTAWIENIE (Set)</strong></td></tr>
+      <tr><td>1</td><td>1</td><td>$\overline{Q}(t)$</td><td>Zmiana stanu na przeciwny</td><td><strong>PRZEŁĄCZANIE (Toggle)</strong></td></tr>
+    </tbody>
+  </table>
+
+  <h3>Wykres czasowy rozróżniający tryby wyzwalania:</h3>
+  <div class="schematic-box">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" width="100%" height="620" style="background:#ffffff; font-family: 'Segoe UI', -apple-system, Arial, sans-serif;">
+<defs>
+  <style>
+    .title { font-size: 16px; font-weight: bold; fill: #1d3557; }
+    .subtitle { font-size: 12px; fill: #457b9d; }
+    .sig-name { font-size: 13px; font-weight: bold; fill: #2b2d42; }
+    .sig-clk { stroke: #028090; stroke-width: 2.2; fill: none; }
+    .sig-j { stroke: #3a86ff; stroke-width: 2.2; fill: none; }
+    .sig-k { stroke: #3a86ff; stroke-width: 2.2; fill: none; }
+    .sig-q-pos { stroke: #e63946; stroke-width: 2.5; fill: none; }
+    .sig-q-neg { stroke: #8338ec; stroke-width: 2.5; fill: none; }
+    .sig-q-lvl { stroke: #2a9d8f; stroke-width: 2.5; fill: none; }
+    .sig-q-ms { stroke: #f77f00; stroke-width: 2.5; fill: none; }
+    .edge-line { stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 2,2; }
+    .note-hdr { font-size: 12px; font-weight: bold; fill: #1e293b; }
+    .note-txt { font-size: 10.5px; fill: #475569; }
+  </style>
+</defs>
+
+<!-- Naglowek -->
+<text x="30" y="32" class="title">Zadanie 1: Przerzutnik synchroniczny JK &#8212; Wykresy czasowe rozpoznawania trybu wyzwalania</text>
+<text x="30" y="52" class="subtitle">Weryfikacja tryb&#243;w: wyzwalanie poziomem, wyzwalanie zboczem, wyzwalanie dwustopniowe (z problemem &#8222;&#322;apania 1&#8221; i &#8222;&#322;apania 0&#8221;)</text>
+
+<!-- Osie czasu t0..t9 -->
+<line x1="180" y1="85" x2="180" y2="570" class="edge-line"/>
+<text x="180" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t0</text>
+<line x1="245" y1="85" x2="245" y2="570" class="edge-line"/>
+<text x="245" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t1</text>
+<line x1="310" y1="85" x2="310" y2="570" class="edge-line"/>
+<text x="310" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t2</text>
+<line x1="375" y1="85" x2="375" y2="570" class="edge-line"/>
+<text x="375" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t3</text>
+<line x1="440" y1="85" x2="440" y2="570" class="edge-line"/>
+<text x="440" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t4</text>
+<line x1="505" y1="85" x2="505" y2="570" class="edge-line"/>
+<text x="505" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t5</text>
+<line x1="570" y1="85" x2="570" y2="570" class="edge-line"/>
+<text x="570" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t6</text>
+<line x1="635" y1="85" x2="635" y2="570" class="edge-line"/>
+<text x="635" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t7</text>
+<line x1="700" y1="85" x2="700" y2="570" class="edge-line"/>
+<text x="700" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t8</text>
+<line x1="765" y1="85" x2="765" y2="570" class="edge-line"/>
+<text x="765" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t9</text>
+<text x="160" y="125" class="sig-name" text-anchor="end" style="fill:#028090;">C (zegar)</text>
+<polyline points="180,135 245,135 245,110 310,110 310,135 375,135 375,110 440,110 440,135 505,135 505,110 570,110 570,135 635,135 635,110 700,110 700,135 765,135" class="sig-clk"/>
+<text x="160" y="195" class="sig-name" text-anchor="end" style="fill:#3a86ff;">Wej&#347;cie J</text>
+<polyline points="180,205 280,205 280,180 410,180 410,205 488,205 488,180 535,180 535,205 765,205" class="sig-j"/>
+<text x="160" y="265" class="sig-name" text-anchor="end" style="fill:#3a86ff;">Wej&#347;cie K</text>
+<polyline points="180,275 570,275 570,250 660,250 660,275 765,275" class="sig-k"/>
+<text x="160" y="335" class="sig-name" text-anchor="end" style="fill:#e63946;">Q (zboczem &#8593;)</text>
+<polyline points="180,345 375,345 375,320 635,320 635,345 765,345" class="sig-q-pos"/>
+<text x="160" y="405" class="sig-name" text-anchor="end" style="fill:#8338ec;">Q (zboczem &#8595;)</text>
+<polyline points="180,415 310,415 310,390 700,390 700,415 765,415" class="sig-q-neg"/>
+<text x="160" y="475" class="sig-name" text-anchor="end" style="fill:#2a9d8f;">Q (poziomem)</text>
+<polyline points="180,485 280,485 280,460 635,460 635,485 765,485" class="sig-q-lvl"/>
+<text x="160" y="545" class="sig-name" text-anchor="end" style="fill:#f77f00;">Q (dwustopniowe)</text>
+<polyline points="180,555 310,555 310,530 700,530 700,555 765,555" class="sig-q-ms"/>
+
+<rect x="785" y="85" width="295" height="495" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="800" y="112" class="note-hdr" style="fill:#1d3557;">Procedura rozpoznawania:</text>
+
+<text x="800" y="135" class="note-hdr" style="font-size:11px; fill:#028090;">1. Wyzwalanie zboczem vs poziomem:</text>
+<text x="800" y="152" class="note-txt">&#8226; Ustaw sta&#322;y stan zegara C = 1.</text>
+<text x="800" y="167" class="note-txt">&#8226; Zmieniaj wej&#347;cia J i K (0 &#8596; 1).</text>
+<text x="800" y="182" class="note-txt" fill="#334155;">&#8594; Je&#347;li Q zmienia si&#281; przy sta&#322;ym C=1:</text>
+<text x="810" y="196" class="note-txt"><tspan font-weight="bold">wyzwalanie poziomem</tspan>.</text>
+<text x="800" y="211" class="note-txt" fill="#334155;">&#8594; Je&#347;li Q nie reaguje: <tspan font-weight="bold">wyzwalanie zboczem</tspan></text>
+<text x="810" y="225" class="note-txt">lub wyzwalanie dwustopniowe.</text>
+
+<text x="800" y="248" class="note-hdr" style="font-size:11px; fill:#028090;">2. Polaryzacja zbocza:</text>
+<text x="800" y="265" class="note-txt">&#8226; Ustaw J=1, K=0 przy Q=0.</text>
+<text x="800" y="278" class="note-txt">&#8226; Naci&#347;nij i pu&#347;&#263; przycisk zegara C:</text>
+<text x="800" y="293" class="note-txt" fill="#334155;">&#8594; Prze&#322;&#261;czenie przy wci&#347;ni&#281;ciu (0 &#8594; 1):</text>
+<text x="810" y="307" class="note-txt" fill="#e63946;"><tspan font-weight="bold">wyzwalanie zboczem narastaj&#261;cym (&#8593;)</tspan>.</text>
+<text x="800" y="322" class="note-txt" fill="#334155;">&#8594; Prze&#322;&#261;czenie przy puszczeniu (1 &#8594; 0):</text>
+<text x="810" y="336" class="note-txt" fill="#8338ec;"><tspan font-weight="bold">wyzwalanie zboczem opadaj&#261;cym (&#8595;)</tspan>.</text>
+
+<text x="800" y="360" class="note-hdr" style="font-size:11px; fill:#028090;">3. Wyzwalanie dwustopniowe (&#8222;&#322;apanie 1&#8221;):</text>
+<text x="800" y="377" class="note-txt">&#8226; Ustaw Q=0, K=0.</text>
+<text x="800" y="392" class="note-txt">&#8226; Wci&#347;nij i trzymaj przycisk zegara C = 1.</text>
+<text x="800" y="407" class="note-txt">&#8226; Daj kr&#243;tki impuls J (0 &#8594; 1 &#8594; 0).</text>
+<text x="800" y="422" class="note-txt">&#8226; Dopiero teraz pu&#347;&#263; zegar (1 &#8594; 0):</text>
+<text x="800" y="437" class="note-txt" fill="#334155;">&#8594; Je&#347;li Q wskoczy&#322;o na 1 mimo J=0 przy zboczu:</text>
+<text x="810" y="451" class="note-txt"><tspan font-weight="bold" fill="#f77f00;">wyzwalanie dwustopniowe z problemem &#8222;&#322;apania 1&#8221;</tspan>.</text>
+<text x="800" y="468" class="note-txt" fill="#334155;">&#8594; Je&#347;li Q=0: uk&#322;ad czysto zboczowy.</text>
+
+<rect x="795" y="495" width="275" height="75" rx="5" fill="#fef2f2" stroke="#fecaca"/>
+<text x="805" y="513" font-size="10.5" font-weight="bold" fill="#991b1b;">Stanowisko laboratoryjne:</text>
+<text x="805" y="529" font-size="9.5" fill="#7f1d1d;"><tspan font-weight="bold">Panel 37 (JK-MS)</tspan> realizuje wyzwalanie</text>
+<text x="805" y="543" font-size="9.5" fill="#7f1d1d;">dwustopniowe (ze zjawiskiem &#8222;&#322;apania 1&#8221;).</text>
+</svg>
+  </div>
+
+  <h3>Procedura weryfikacji na stanowisku laboratoryjnym (Panel 37 + 35):</h3>
+  <div class="step-box">
+    <h4>Połączenie wstępne:</h4>
+    <p>Połącz wejścia $\overline{S}$ i $\overline{R}$ na Panelu 37 z czerwoną szyną <strong>`1` (+5V)</strong>, aby dezaktywować wymuszenia asynchroniczne.</p>
+  </div>
+  <div class="step-box">
+    <h4>Krok 1: Test zbocza vs poziomu (wykrycie zatrzasku)</h4>
+    <p>Ustaw na wejściu zegarowym stały stan wysoki ($C = 1$). Zmieniaj wejścia $J$ i $K$ ($0 \leftrightarrow 1$):</p>
+    <ul>
+      <li>Dioda $Q$ nie reaguje na zmiany $J$ i $K$ przy stałym poziomie $C=1 \implies$ <strong>układ jest wyzwalany zboczem zegarowym lub dwustopniowo</strong> (wykluczono wyzwalanie poziomem).</li>
+    </ul>
+  </div>
+
+  <div class="step-box">
+    <h4>Krok 2: Test polaryzacji zbocza zegara ($\uparrow$ vs $\downarrow$)</h4>
+    <p>Ustaw $Q=0$, a następnie wejścia informacyjne $J=1, K=0$. Użyj monostabilnego przycisku zegarowego:</p>
+    <ul>
+      <li>W momencie <strong>wciśnięcia przycisku</strong> ($0 \to 1$) dioda $Q$ nie zapala się.</li>
+      <li>Dioda $Q$ zapala się dopiero w momencie <strong>zwolnienia przycisku</strong> ($1 \to 0$) $\implies$ <strong>zbocze opadające ($\downarrow$)</strong>!</li>
+      <li>Potwierdza to symbol $\circ\vartriangleright$ na Panelu 37 (kółko negacji przed trójkątem dynamicznym).</li>
+    </ul>
+  </div>
+
+  <div class="step-box">
+    <h4>Krok 3: Test wyzwalania dwustopniowego z problemem „łapania 1” (Panel 37 JK-MS)</h4>
+    <p>Ustaw $Q=0, K=0$. Wciśnij i trzymaj przycisk zegara ($C = 1$). W trakcie trzymania podaj krótki impuls $J=1$ ($0 \to 1 \to 0$), po czym puść przycisk zegara ($1 \to 0$):</p>
+    <ul>
+      <li>Dioda $Q$ zmienia stan na 1 mimo, że w chwili zbocza opadającego $J$ miało wartość 0 $\implies$ <strong>wyzwalanie dwustopniowe z problemem „łapania 1”</strong>.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SEKCJA 3: ZADANIE 2 (D) -->
+<section class="card" id="zad2">
+  <h2>Zadanie 2: Rozpoznanie trybu wyzwalania przerzutnika D (Panel 38)</h2>
+  
+  <div class="alert-source">
+    <strong>Polecenie ze źródła (instrukcja laboratoryjna):</strong>
+    „2. Rozpoznaj sposób wyzwalania dla przerzutnika synchronicznego D (wyzwalanie poziomem, zboczem, dwustopniowe, dwustopniowe z problemami „łapania 1” i „łapania 0”). Przygotuj wykresy czasowe umożliwiające rozpoznanie trybu wyzwalania.”
+  </div>
+
+  <div class="formula-box">
+    <strong>Równanie charakterystyczne przerzutnika D:</strong>
+    $$Q(t+1) = D$$
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr><th>Wejście informacyjne $D$</th><th>Stan wyjścia $Q(t+1)$</th><th>Działanie</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>0</td><td class="state-zero">0</td><td>Przepisanie zera (Kasowanie)</td></tr>
+      <tr><td>1</td><td class="state-one">1</td><td>Przepisanie jedynki (Ustawienie)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Wykres czasowy identyfikacji architektury przerzutnika D:</h3>
+  <div class="schematic-box">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" width="100%" height="620" style="background:#ffffff; font-family: 'Segoe UI', -apple-system, Arial, sans-serif;">
+<defs>
+  <style>
+    .title { font-size: 16px; font-weight: bold; fill: #1d3557; }
+    .subtitle { font-size: 12px; fill: #457b9d; }
+    .sig-name { font-size: 13px; font-weight: bold; fill: #2b2d42; }
+    .sig-clk { stroke: #028090; stroke-width: 2.2; fill: none; }
+    .sig-d { stroke: #3a86ff; stroke-width: 2.2; fill: none; }
+    .sig-q-pos { stroke: #e63946; stroke-width: 2.5; fill: none; }
+    .sig-q-neg { stroke: #8338ec; stroke-width: 2.5; fill: none; }
+    .sig-q-lvl { stroke: #2a9d8f; stroke-width: 2.5; fill: none; }
+    .edge-line { stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 2,2; }
+    .note-hdr { font-size: 12px; font-weight: bold; fill: #1e293b; }
+    .note-txt { font-size: 10.5px; fill: #475569; }
+  </style>
+</defs>
+
+<!-- Naglowek -->
+<text x="30" y="32" class="title">Zadanie 2: Przerzutnik synchroniczny D &#8212; Wykresy czasowe rozpoznawania trybu wyzwalania</text>
+<text x="30" y="52" class="subtitle">Weryfikacja tryb&#243;w: wyzwalanie zboczem narastaj&#261;cym (Panel 38), zboczem opadaj&#261;cym oraz wyzwalanie poziomem</text>
+
+<!-- Osie czasu t0..t9 -->
+<line x1="180" y1="85" x2="180" y2="570" class="edge-line"/>
+<text x="180" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t0</text>
+<line x1="245" y1="85" x2="245" y2="570" class="edge-line"/>
+<text x="245" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t1</text>
+<line x1="310" y1="85" x2="310" y2="570" class="edge-line"/>
+<text x="310" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t2</text>
+<line x1="375" y1="85" x2="375" y2="570" class="edge-line"/>
+<text x="375" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t3</text>
+<line x1="440" y1="85" x2="440" y2="570" class="edge-line"/>
+<text x="440" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t4</text>
+<line x1="505" y1="85" x2="505" y2="570" class="edge-line"/>
+<text x="505" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t5</text>
+<line x1="570" y1="85" x2="570" y2="570" class="edge-line"/>
+<text x="570" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t6</text>
+<line x1="635" y1="85" x2="635" y2="570" class="edge-line"/>
+<text x="635" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t7</text>
+<line x1="700" y1="85" x2="700" y2="570" class="edge-line"/>
+<text x="700" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t8</text>
+<line x1="765" y1="85" x2="765" y2="570" class="edge-line"/>
+<text x="765" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t9</text>
+<text x="160" y="125" class="sig-name" text-anchor="end" style="fill:#028090;">C (zegar)</text>
+<polyline points="180,135 245,135 245,110 310,110 310,135 375,135 375,110 440,110 440,135 505,135 505,110 570,110 570,135 635,135 635,110 700,110 700,135 765,135" class="sig-clk"/>
+<text x="160" y="210" class="sig-name" text-anchor="end" style="fill:#3a86ff;">Wej&#347;cie D</text>
+<polyline points="180,225 280,225 280,195 345,195 345,225 410,225 410,195 475,195 475,225 520,225 520,195 625,195 625,225 765,225" class="sig-d"/>
+<text x="160" y="315" class="sig-name" text-anchor="end" style="fill:#e63946;">Q (zboczem &#8593;)</text>
+<polyline points="180,335 375,335 375,305 505,305 505,335 635,335 635,305 765,305" class="sig-q-pos"/>
+<text x="160" y="415" class="sig-name" text-anchor="end" style="fill:#8338ec;">Q (zboczem &#8595;)</text>
+<polyline points="180,430 310,430 310,400 440,400 440,430 570,430 570,400 765,400" class="sig-q-neg"/>
+<text x="160" y="515" class="sig-name" text-anchor="end" style="fill:#2a9d8f;">Q (poziomem)</text>
+<polyline points="180,530 280,530 280,500 410,500 410,530 520,530 520,500 765,500" class="sig-q-lvl"/>
+
+<rect x="785" y="85" width="295" height="495" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="800" y="112" class="note-hdr" style="fill:#1d3557;">Procedura rozpoznawania:</text>
+
+<text x="800" y="135" class="note-hdr" style="font-size:11px; fill:#028090;">1. Wyzwalanie poziomem vs zboczem:</text>
+<text x="800" y="152" class="note-txt">1. Wymu&#347; na wej&#347;ciu zegara sta&#322;e C = 1.</text>
+<text x="800" y="167" class="note-txt">2. Prze&#322;&#261;czaj wej&#347;cie D (0 &#8596; 1).</text>
+<text x="800" y="182" class="note-txt" fill="#334155;">&#8594; Je&#347;li dioda Q zmienia si&#281; wraz z D:</text>
+<text x="810" y="196" class="note-txt"><tspan font-weight="bold">wyzwalanie poziomem</tspan>.</text>
+<text x="800" y="211" class="note-txt" fill="#334155;">&#8594; Je&#347;li dioda Q nie reaguje: uk&#322;ad realizuje</text>
+<text x="810" y="225" class="note-txt"><tspan font-weight="bold">wyzwalanie zboczem</tspan>.</text>
+
+<text x="800" y="255" class="note-hdr" style="font-size:11px; fill:#028090;">2. Polaryzacja zbocza:</text>
+<text x="800" y="272" class="note-txt">1. Ustaw D=1 (gdy Q=0).</text>
+<text x="800" y="287" class="note-txt">2. Naci&#347;nij przycisk zegara C (0 &#8594; 1):</text>
+<text x="800" y="302" class="note-txt" fill="#334155;">&#8594; Zapalenie Q w momencie wci&#347;ni&#281;cia:</text>
+<text x="810" y="316" class="note-txt" fill="#e63946;"><tspan font-weight="bold">wyzwalanie zboczem narastaj&#261;cym (&#8593;)</tspan></text>
+<text x="810" y="330" class="note-txt">(cecha uk&#322;adu na <tspan font-weight="bold">Panelu 38</tspan>).</text>
+<text x="800" y="348" class="note-txt">3. Je&#347;li Q zapala si&#281; przy puszczeniu:</text>
+<text x="810" y="362" class="note-txt" fill="#8338ec;"><tspan font-weight="bold">wyzwalanie zboczem opadaj&#261;cym (&#8595;)</tspan>.</text>
+
+<rect x="795" y="420" width="275" height="150" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+<text x="805" y="442" font-size="11" font-weight="bold" fill="#1e40af;">Brak problemu &#8222;&#322;apania 1&#8221;:</text>
+<text x="805" y="462" class="note-txt">W przerzutniku D wej&#347;cie D steruje</text>
+<text x="805" y="477" class="note-txt">symetrycznie obiema ga&#322;&#281;ziami uk&#322;adu.</text>
+<text x="805" y="492" class="note-txt">Dlatego nie wyst&#281;puje w nim asymetryczne</text>
+<text x="805" y="507" class="note-txt">zjawisko &#8222;&#322;apania 1&#8221; i &#8222;&#322;apania 0&#8221;.</text>
+</svg>
+  </div>
+
+  <h3>Procedura identyfikacji na Panelu 38:</h3>
+  <div class="step-box">
+    <h4>Połączenie wstępne:</h4>
+    <p>Podłącz $\overline{S}$ i $\overline{R}$ do `1` (+5V) na Panelu 38.</p>
+  </div>
+  <div class="step-box">
+    <h4>Krok 1: Test przezroczystości (wyzwalanie poziomem vs zboczem)</h4>
+    <p>Podaj $C = 1$ na stałe. Przełączaj wejście $D$ ($0 \leftrightarrow 1$). Wyjście $Q$ nie reaguje $\implies$ badany układ to <strong>przerzutnik wyzwalany zboczem</strong>, a nie poziomem.</p>
+  </div>
+  <div class="step-box">
+    <h4>Krok 2: Test polaryzacji zbocza (zbocze narastające)</h4>
+    <p>Ustaw $D=1$ przy zgaszonym $Q=0$. Wciśnij przycisk zegara:</p>
+    <ul>
+      <li>Zapalenie diody następuje natychmiast w chwili wciśnięcia przycisku ($0 \to 1$) $\implies$ <strong>zbocze narastające ($\uparrow$) — standardowy układ na Panelu 38</strong>.</li>
+      <li>Potwierdza to symbol czystego trójkąta $\vartriangleright$ przy wejściu $C$ na Panelu 38.</li>
+    </ul>
+  </div>
+
+  <div class="alert-success">
+    <strong>Brak problemu „łapania 1”:</strong><br>
+    W przerzutniku D wejście danych steruje symetrycznie obiema gałęziami ($S$ i $R$) poprzez inwerter wewnętrzny ($D$ oraz $\overline{D}$). Każda zmiana sygnału $D$ natychmiast zmienia polaryzację obu gałęzi wewnętrznych, wykluczając asymetryczne "uwięzienie" impulsu jedynki.
+  </div>
+</section>
+
+<!-- SEKCJA 4: ZADANIE 3 (ASYNC D) -->
+<section class="card" id="zad3">
+  <h2>Zadanie 3: Asynchroniczne wejścia w przerzutniku D (Panel 38)</h2>
+  
+  <div class="alert-source">
+    <strong>Polecenie ze źródła (instrukcja laboratoryjna):</strong>
+    „3. Wykorzystując jedynie asynchroniczne wejścia do przerzutnika synchronicznego typu D rozpoznaj poziom ich aktywności oraz które z nich jest dominujące. Przygotuj wykresy czasowe umożliwiające uzyskanie odpowiedzi na postawione pytania.”
+  </div>
+
+  <h3>Wykres czasowy badania wejść asynchronicznych:</h3>
+  <div class="schematic-box">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" width="100%" height="620" style="background:#ffffff; font-family: 'Segoe UI', -apple-system, Arial, sans-serif;">
+<defs>
+  <style>
+    .title { font-size: 16px; font-weight: bold; fill: #1d3557; }
+    .subtitle { font-size: 12px; fill: #457b9d; }
+    .sig-name { font-size: 13px; font-weight: bold; fill: #2b2d42; }
+    .pin-name { font-size: 11px; font-weight: bold; fill: #2b2d42; }
+    .note-hdr { font-size: 12px; font-weight: bold; fill: #1e293b; }
+    .note-txt { font-size: 10.5px; fill: #475569; }
+    .wire { stroke: #2b2d42; stroke-width: 2; fill: none; }
+    .edge-line { stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 2,2; }
+    .sig-pre { stroke: #e63946; stroke-width: 2.2; fill: none; }
+    .sig-clr { stroke: #028090; stroke-width: 2.2; fill: none; }
+    .sig-clk { stroke: #8d99ae; stroke-width: 1.8; fill: none; }
+    .sig-q { stroke: #3a86ff; stroke-width: 2.5; fill: none; }
+    .sig-qn { stroke: #f77f00; stroke-width: 2.2; fill: none; }
+  </style>
+</defs>
+
+<!-- Naglowek -->
+<text x="30" y="32" class="title">Zadanie 3: Asynchroniczne wej&#347;cia do przerzutnika synchronicznego typu D (Panel 38)</text>
+<text x="30" y="52" class="subtitle">Badanie poziomu aktywno&#347;ci wej&#347;&#263; (~S, ~R), nadrz&#281;dno&#347;ci wzgl&#281;dem zegara oraz wej&#347;cia dominuj&#261;cego</text>
+
+<!-- BLOK PRZERZUTNIKA D PO LEWEJ -->
+<rect x="40" y="105" width="150" height="180" rx="8" fill="#f8fafc" stroke="#1d3557" stroke-width="2"/>
+<text x="115" y="130" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d3557;">Przerzutnik D</text>
+<text x="115" y="145" text-anchor="middle" font-size="9.5" fill="#64748b;">(Panel 38)</text>
+
+<!-- Wejscie asynchroniczne ~S na gorze (z inwersja) -->
+<line x1="115" y1="75" x2="115" y2="101" class="wire" stroke="#e63946"/>
+<circle cx="115" cy="101" r="3.5" fill="none" stroke="#e63946" stroke-width="2"/>
+<text x="115" y="68" text-anchor="middle" font-size="11" font-weight="bold" fill="#e63946;">~S (PRESET)</text>
+
+<!-- Wejscie asynchroniczne ~R na dole (z inwersja) -->
+<line x1="115" y1="315" x2="115" y2="289" class="wire" stroke="#028090"/>
+<circle cx="115" cy="289" r="3.5" fill="none" stroke="#028090" stroke-width="2"/>
+<text x="115" y="330" text-anchor="middle" font-size="11" font-weight="bold" fill="#028090;">~R (CLEAR)</text>
+
+<!-- Wejscia synchroniczne: D, C -->
+<line x1="15" y1="175" x2="40" y2="175" class="wire"/>
+<text x="48" y="179" class="pin-name">D</text>
+
+<polyline points="40,215 50,220 40,225" fill="none" stroke="#2b2d42" stroke-width="1.8"/>
+<line x1="15" y1="220" x2="40" y2="220" class="wire"/>
+<text x="55" y="224" class="pin-name">C</text>
+
+<!-- Wyjscia Q i ~Q po prawej -->
+<line x1="190" y1="175" x2="220" y2="175" class="wire"/>
+<text x="180" y="179" class="pin-name" text-anchor="end">Q</text>
+
+<circle cx="194" cy="220" r="3.5" fill="none" stroke="#2b2d42" stroke-width="1.8"/>
+<line x1="198" y1="220" x2="220" y2="220" class="wire"/>
+<text x="180" y="224" class="pin-name" text-anchor="end">~Q</text>
+
+<!-- Karta informacyjna na dole po lewej -->
+<rect x="15" y="355" width="165" height="235" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="24" y="375" font-size="10.5" font-weight="bold" fill="#1d3557;">Stanowisko (Panel 38):</text>
+<text x="24" y="396" font-size="9.5" font-weight="bold" fill="#028090;">Wej&#347;cia asynchroniczne:</text>
+<text x="28" y="414" font-size="8.5" fill="#334155;">&#8226; ~S (g&#243;ra): Ustawienie Q=1</text>
+<text x="28" y="430" font-size="8.5" fill="#334155;">&#8226; ~R (d&#243;&#322;): Kasowanie Q=0</text>
+<text x="28" y="446" font-size="8.5" fill="#334155;">&#8226; Aktywne stanem 0 (GND)</text>
+
+<text x="24" y="475" font-size="9.5" font-weight="bold" fill="#e63946;">Praca normalna:</text>
+<text x="28" y="493" font-size="8.5" fill="#334155;">&#8226; Podepnij ~S i ~R do +5V (1)</text>
+
+<rect x="20" y="525" width="155" height="55" rx="4" fill="#fef9c3" stroke="#fde047"/>
+<text x="25" y="542" font-size="9" font-weight="bold" fill="#854d0e;">Zasada pracowni:</text>
+<text x="25" y="557" font-size="8" fill="#713f12;">Wej&#347;cia ~S i ~R ignoruj&#261;</text>
+<text x="25" y="570" font-size="8" fill="#713f12;">zegar C oraz wej&#347;cie D!</text>
+
+<!-- WYKRES CZASOWY PO PRAWEJ -->
+<line x1="270" y1="85" x2="270" y2="580" class="edge-line"/>
+<text x="270" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t0</text>
+<line x1="320" y1="85" x2="320" y2="580" class="edge-line"/>
+<text x="320" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t1</text>
+<line x1="370" y1="85" x2="370" y2="580" class="edge-line"/>
+<text x="370" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t2</text>
+<line x1="420" y1="85" x2="420" y2="580" class="edge-line"/>
+<text x="420" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t3</text>
+<line x1="470" y1="85" x2="470" y2="580" class="edge-line"/>
+<text x="470" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t4</text>
+<line x1="520" y1="85" x2="520" y2="580" class="edge-line"/>
+<text x="520" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t5</text>
+<line x1="570" y1="85" x2="570" y2="580" class="edge-line"/>
+<text x="570" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t6</text>
+<line x1="620" y1="85" x2="620" y2="580" class="edge-line"/>
+<text x="620" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t7</text>
+<line x1="670" y1="85" x2="670" y2="580" class="edge-line"/>
+<text x="670" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t8</text>
+<line x1="720" y1="85" x2="720" y2="580" class="edge-line"/>
+<text x="720" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t9</text>
+<text x="250" y="125" class="sig-name" text-anchor="end" style="fill:#8d99ae;">C (zegar)</text>
+<polyline points="270,135 295,135 295,115 320,115 320,135 345,135 345,115 370,115 370,135 395,135 395,115 420,115 420,135 445,135 445,115 470,115 470,135 495,135 495,115 520,115 520,135 545,135 545,115 570,115 570,135 595,135 595,115 620,115 620,135 645,135 645,115 670,115 670,135 720,135" class="sig-clk"/>
+<text x="250" y="195" class="sig-name" text-anchor="end" style="fill:#e63946;">~S</text>
+<polyline points="270,180 320,180 320,205 370,205 370,180 520,180 520,205 620,205 620,180 720,180" class="sig-pre"/>
+<text x="250" y="265" class="sig-name" text-anchor="end" style="fill:#028090;">~R</text>
+<polyline points="270,250 420,250 420,275 470,275 470,250 520,250 520,275 620,275 620,250 720,250" class="sig-clr"/>
+<text x="250" y="355" class="sig-name" text-anchor="end" style="fill:#3a86ff;">Wyj&#347;cie Q</text>
+<polyline points="270,365 320,365 320,340 420,340 420,365 520,365 520,340 720,340" class="sig-q"/>
+<text x="250" y="445" class="sig-name" text-anchor="end" style="fill:#f77f00;">Wyj&#347;cie ~Q</text>
+<polyline points="270,430 320,430 320,455 420,455 420,430 520,430 520,430 620,430 620,455 720,455" class="sig-qn"/>
+<rect x="520" y="85" width="100" height="495" fill="#fee2e2" opacity="0.35"/>
+<text x="570" y="102" font-size="9" font-weight="bold" fill="#dc2626" text-anchor="middle">~S=0 i ~R=0</text>
+<text x="570" y="495" font-size="9" font-weight="bold" fill="#dc2626" text-anchor="middle">Q = 1 i ~Q = 1 !</text>
+<text x="570" y="510" font-size="8" fill="#991b1b" text-anchor="middle">(Stan wewn. sprzeczny)</text>
+
+<rect x="745" y="85" width="335" height="495" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="760" y="112" class="note-hdr" style="fill:#1d3557;">Odpowiedzi na pytania z polecenia 3:</text>
+
+<text x="760" y="135" class="note-hdr" style="font-size:11px; fill:#028090;">1. Poziom aktywno&#347;ci wej&#347;&#263;:</text>
+<text x="760" y="152" class="note-txt">&#8226; Wej&#347;cia ~S i ~R s&#261; <tspan font-weight="bold" fill="#e63946;">aktywne poziomem niskim</tspan></text>
+<text x="770" y="167" class="note-txt">(stanem logicznym 0 / 0 V / zwarcie do masy).</text>
+<text x="760" y="182" class="note-txt">&#8226; Stan spoczynkowy (brak dzia&#322;ania): <tspan font-weight="bold">~S = 1, ~R = 1</tspan>.</text>
+
+<text x="760" y="215" class="note-hdr" style="font-size:11px; fill:#028090;">2. Nadrz&#281;dno&#347;&#263; wzgl&#281;dem wej&#347;&#263; synchronicznych:</text>
+<text x="760" y="232" class="note-txt">&#8226; Wej&#347;cia asynchroniczne maj&#261; bezwzgl&#281;dny priorytet</text>
+<text x="770" y="246" class="note-txt">nad wej&#347;ciem danych D oraz zegarem C.</text>
+<text x="760" y="261" class="note-txt">&#8226; Wymuszenie zachodzi natychmiastowo.</text>
+
+<text x="760" y="295" class="note-hdr" style="font-size:11px; fill:#028090;">3. Kt&#243;re wej&#347;cie jest dominuj&#261;ce?</text>
+<text x="760" y="312" class="note-txt">&#8226; Przy podaniu ~S = 0 oraz ~R = 0 naraz:</text>
+<text x="770" y="327" class="note-txt" fill="#334155;">&#8594; <tspan font-weight="bold">&#379;adne wej&#347;cie nie dominuje logicznie!</tspan></text>
+<text x="770" y="342" class="note-txt" fill="#334155;">&#8594; Obie bramki wymuszaj&#261; stan: <tspan font-weight="bold" fill="#dc2626;">Q = 1 oraz ~Q = 1</tspan>.</text>
+<text x="760" y="365" class="note-txt">&#8226; O stanie po zwolnieniu pobudzenia decyduje to,</text>
+<text x="770" y="380" class="note-txt">kt&#243;re wej&#347;cie zostanie zwolnione (wr&#243;ci do 1) jako <tspan font-weight="bold">DRUGIE</tspan>:</text>
+<text x="775" y="398" class="note-txt">&#8226; puszczenie ~S najpierw &#8594; zostaje <tspan font-weight="bold" fill="#028090;">Q = 0 (kasowanie)</tspan>.</text>
+<text x="775" y="415" class="note-txt">&#8226; puszczenie ~R najpierw &#8594; zostaje <tspan font-weight="bold" fill="#e63946;">Q = 1 (ustawienie)</tspan>.</text>
+<text x="775" y="432" class="note-txt">&#8226; jednoczesne zwolnienie &#8594; hazard i stan nieustalony.</text>
+
+<rect x="755" y="460" width="315" height="110" rx="5" fill="#fef9c3" stroke="#fde047"/>
+<text x="765" y="478" font-size="10.5" font-weight="bold" fill="#854d0e;">Wnioski laboratoryjne:</text>
+<text x="765" y="495" font-size="9.5" fill="#713f12;">1. Do normalnej pracy jako przerzutnik D, wej&#347;cia</text>
+<text x="775" y="509" font-size="9.5" fill="#713f12;">~S i ~R <tspan font-weight="bold">MUSZ&#264; by&#263; pod&#322;&#261;czone do +5V (1)</tspan>!</text>
+<text x="765" y="525" font-size="9.5" fill="#713f12;">2. Stan ~S = ~R = 0 jest stanem zabronionym.</text>
+<text x="765" y="545" font-size="9.5" fill="#713f12;">3. Zwolnienie wej&#347;&#263; w spos&#243;b jednoczesny prowadzi</text>
+<text x="775" y="559" font-size="9.5" fill="#713f12;">do nieprzewidywalnego stanu wyj&#347;cia.</text>
+</svg>
+  </div>
+
+  <h3>Odpowiedzi na pytania z instrukcji:</h3>
+  <div class="step-box">
+    <h4>1. Poziom aktywności wejść ($\overline{S}$ i $\overline{R}$ na Panelu 38):</h4>
+    <p>Wejścia $\overline{S}$ ($\overline{\text{PRESET}}$) i $\overline{R}$ ($\overline{\text{CLEAR}}$) są <strong>aktywne poziomem niskim (stanem logicznym 0 / 0 V / zwarcie do masy)</strong>, co symbolizuje kółko inwersji na panelu. Stanem spoczynku (normalna praca) jest stan wysoki: $\overline{S} = 1, \overline{R} = 1$ (+5V).</p>
+  </div>
+
+  <div class="step-box">
+    <h4>2. Nadrzędność (priorytet) względem zegara C:</h4>
+    <p>Wejścia asynchroniczne posiadają <strong>bezwzględny priorytet nad wejściami synchronicznymi ($D, C$)</strong>. Podanie 0 na $\overline{S}$ lub $\overline{R}$ natychmiast wymusza stan wyjścia, całkowicie ignorując zegar taktujący.</p>
+  </div>
+
+  <div class="step-box">
+    <h4>3. Które wejście jest dominujące przy $\overline{S} = 0$ i $\overline{R} = 0$?</h4>
+    <p>W standardowym przerzutniku 7474 na Panelu 38:</p>
+    <ul>
+      <li>Podanie obu zer jednocześnie wymusza stan fizyczny: <span class="state-forbid">Q = 1 oraz ~Q = 1</span> (utrata komplementarności wyjść!).</li>
+      <li>Żadne z wejść <strong>nie dominuje logicznie</strong> w czasie trwania pobudzenia.</li>
+      <li>O stanie ustalonym po powrocie decyduje <strong>kolejność zwalniania wejść</strong>:
+        <ul>
+          <li>Wcześniejsze zwolnienie $\overline{S} \to 1$ (przy trzymanym $\overline{R}=0$) $\implies$ ustala się <strong>$Q=0$ (kasowanie)</strong>.</li>
+          <li>Wcześniejsze zwolnienie $\overline{R} \to 1$ (przy trzymanym $\overline{S}=0$) $\implies$ ustala się <strong>$Q=1$ (ustawienie)</strong>.</li>
+        </ul>
+      </li>
+      <li>Jednoczesne zwolnienie obu sygnałów prowadzi do <strong>hazardu i metastabilności</strong>. Stan ten jest stanem zabronionym!</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SEKCJA 5: ZADANIE 4 (ASYNC JK - KOMPLETNIE ROZWINIĘTE) -->
+<section class="card" id="zad4">
+  <h2>Zadanie 4: Asynchroniczne wejścia w przerzutniku JK (Panel 37)</h2>
+  
+  <div class="alert-source">
+    <strong>Polecenie ze źródła (instrukcja laboratoryjna):</strong>
+    „4. Wykorzystując jedynie asynchroniczne wejścia do przerzutnika synchronicznego typu JK rozpoznaj poziom ich aktywności oraz które z nich jest dominujące. Przygotuj wykresy czasowe umożliwiające uzyskanie odpowiedzi na postawione pytania.”
+  </div>
+
+  <div class="alert-info">
+    <strong>Stanowisko i podłączenie aparatury (Panel 37 + Panel 35):</strong><br>
+    W przerzutniku JK-MS na <strong>Panelu 37</strong> wejścia asynchroniczne to górne gniazdo <strong>$\overline{S}$</strong> (ustawienie) oraz dolne gniazdo <strong>$\overline{R}$</strong> (kasowanie). Zgodnie z poleceniem zadania, badanie wykonuje się <strong>wyłącznie przy użyciu wejść asynchronicznych</strong> — wejścia synchroniczne $J, K$ oraz zegar $C$ nie biorą udziału w sterowaniu (pozostają niepodłączone lub zwarte do 0V). Gniazda $\overline{S}$ i $\overline{R}$ łączymy z wyjściami $Z$ zadajników 1 i 2 na <strong>Panelu 35</strong>.
+  </div>
+
+  <h3>Wykres czasowy badania asynchronicznych wejść przerzutnika JK:</h3>
+  <div class="schematic-box">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" width="100%" height="620" style="background:#ffffff; font-family: 'Segoe UI', -apple-system, Arial, sans-serif;">
+<defs>
+  <style>
+    .title { font-size: 16px; font-weight: bold; fill: #1d3557; }
+    .subtitle { font-size: 12px; fill: #457b9d; }
+    .sig-name { font-size: 13px; font-weight: bold; fill: #2b2d42; }
+    .pin-name { font-size: 11px; font-weight: bold; fill: #2b2d42; }
+    .note-hdr { font-size: 12px; font-weight: bold; fill: #1e293b; }
+    .note-txt { font-size: 10.5px; fill: #475569; }
+    .wire { stroke: #2b2d42; stroke-width: 2; fill: none; }
+    .edge-line { stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 2,2; }
+    .sig-pre { stroke: #e63946; stroke-width: 2.2; fill: none; }
+    .sig-clr { stroke: #028090; stroke-width: 2.2; fill: none; }
+    .sig-clk { stroke: #8d99ae; stroke-width: 1.8; fill: none; }
+    .sig-q { stroke: #3a86ff; stroke-width: 2.5; fill: none; }
+    .sig-qn { stroke: #f77f00; stroke-width: 2.2; fill: none; }
+  </style>
+</defs>
+
+<!-- Naglowek -->
+<text x="30" y="32" class="title">Zadanie 4: Asynchroniczne wej&#347;cia do przerzutnika synchronicznego typu JK (Panel 37)</text>
+<text x="30" y="52" class="subtitle">Badanie poziomu aktywno&#347;ci wej&#347;&#263; (~S, ~R), nadrz&#281;dno&#347;ci wzgl&#281;dem wej&#347;&#263; J, K, C oraz wej&#347;cia dominuj&#261;cego</text>
+
+<!-- BLOK PRZERZUTNIKA JK PO LEWEJ -->
+<rect x="40" y="105" width="150" height="180" rx="8" fill="#f8fafc" stroke="#1d3557" stroke-width="2"/>
+<text x="115" y="130" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d3557;">Przerzutnik JK-MS</text>
+<text x="115" y="145" text-anchor="middle" font-size="9.5" fill="#64748b;">(Panel 37)</text>
+
+<!-- Wejscie asynchroniczne ~S na gorze (z inwersja) -->
+<line x1="115" y1="75" x2="115" y2="101" class="wire" stroke="#e63946"/>
+<circle cx="115" cy="101" r="3.5" fill="none" stroke="#e63946" stroke-width="2"/>
+<text x="115" y="68" text-anchor="middle" font-size="11" font-weight="bold" fill="#e63946;">~S (PRESET)</text>
+
+<!-- Wejscie asynchroniczne ~R na dole (z inwersja) -->
+<line x1="115" y1="315" x2="115" y2="289" class="wire" stroke="#028090"/>
+<circle cx="115" cy="289" r="3.5" fill="none" stroke="#028090" stroke-width="2"/>
+<text x="115" y="330" text-anchor="middle" font-size="11" font-weight="bold" fill="#028090;">~R (CLEAR)</text>
+
+<!-- Wejscia synchroniczne po lewej: J, C, K -->
+<line x1="15" y1="165" x2="40" y2="165" class="wire"/>
+<text x="48" y="169" class="pin-name">J</text>
+
+<circle cx="36" cy="200" r="3" fill="none" stroke="#2b2d42" stroke-width="1.5"/>
+<polyline points="40,195 50,200 40,205" fill="none" stroke="#2b2d42" stroke-width="1.8"/>
+<line x1="15" y1="200" x2="33" y2="200" class="wire"/>
+<text x="55" y="204" class="pin-name">C</text>
+
+<line x1="15" y1="235" x2="40" y2="235" class="wire"/>
+<text x="48" y="239" class="pin-name">K</text>
+
+<!-- Wyjscia Q i ~Q po prawej -->
+<line x1="190" y1="165" x2="220" y2="165" class="wire"/>
+<text x="180" y="169" class="pin-name" text-anchor="end">Q</text>
+
+<circle cx="194" cy="235" r="3.5" fill="none" stroke="#2b2d42" stroke-width="1.8"/>
+<line x1="198" y1="235" x2="220" y2="235" class="wire"/>
+<text x="180" y="239" class="pin-name" text-anchor="end">~Q</text>
+
+<!-- Karta informacyjna na dole po lewej -->
+<rect x="15" y="355" width="165" height="235" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="24" y="375" font-size="10.5" font-weight="bold" fill="#1d3557;">Stanowisko (Panel 37):</text>
+<text x="24" y="396" font-size="9.5" font-weight="bold" fill="#028090;">Wej&#347;cia asynchroniczne:</text>
+<text x="28" y="414" font-size="8.5" fill="#334155;">&#8226; ~S: g&#243;rne gniazdo (Ustawienie)</text>
+<text x="28" y="430" font-size="8.5" fill="#334155;">&#8226; ~R: dolne gniazdo (Kasowanie)</text>
+<text x="28" y="446" font-size="8.5" fill="#334155;">&#8226; Aktywne stanem niskim 0</text>
+
+<text x="24" y="475" font-size="9.5" font-weight="bold" fill="#e63946;">Nadrz&#281;dno&#347;&#263; uk&#322;adu:</text>
+<text x="28" y="493" font-size="8.5" fill="#334155;">&#8226; Dzia&#322;aj&#261; z pomini&#281;ciem Mastera</text>
+<text x="28" y="507" font-size="8.5" fill="#334155;">&#8226; Blokuj&#261; dzia&#322;anie J, K i zegara C</text>
+
+<rect x="20" y="525" width="155" height="55" rx="4" fill="#fef9c3" stroke="#fde047"/>
+<text x="25" y="542" font-size="9" font-weight="bold" fill="#854d0e;">Zasada pracowni:</text>
+<text x="25" y="557" font-size="8" fill="#713f12;">Do normalnej pracy JK,</text>
+<text x="25" y="570" font-size="8" fill="#713f12;">~S i ~R podepnij do +5V (1)!</text>
+
+<!-- WYKRES CZASOWY PO PRAWEJ -->
+<line x1="270" y1="85" x2="270" y2="580" class="edge-line"/>
+<text x="270" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t0</text>
+<line x1="320" y1="85" x2="320" y2="580" class="edge-line"/>
+<text x="320" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t1</text>
+<line x1="370" y1="85" x2="370" y2="580" class="edge-line"/>
+<text x="370" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t2</text>
+<line x1="420" y1="85" x2="420" y2="580" class="edge-line"/>
+<text x="420" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t3</text>
+<line x1="470" y1="85" x2="470" y2="580" class="edge-line"/>
+<text x="470" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t4</text>
+<line x1="520" y1="85" x2="520" y2="580" class="edge-line"/>
+<text x="520" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t5</text>
+<line x1="570" y1="85" x2="570" y2="580" class="edge-line"/>
+<text x="570" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t6</text>
+<line x1="620" y1="85" x2="620" y2="580" class="edge-line"/>
+<text x="620" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t7</text>
+<line x1="670" y1="85" x2="670" y2="580" class="edge-line"/>
+<text x="670" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t8</text>
+<line x1="720" y1="85" x2="720" y2="580" class="edge-line"/>
+<text x="720" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t9</text>
+<text x="250" y="125" class="sig-name" text-anchor="end" style="fill:#8d99ae;">C (zegar)</text>
+<polyline points="270,135 295,135 295,115 320,115 320,135 345,135 345,115 370,115 370,135 395,135 395,115 420,115 420,135 445,135 445,115 470,115 470,135 495,135 495,115 520,115 520,135 545,135 545,115 570,115 570,135 595,135 595,115 620,115 620,135 645,135 645,115 670,115 670,135 720,135" class="sig-clk"/>
+<text x="250" y="195" class="sig-name" text-anchor="end" style="fill:#e63946;">~S</text>
+<polyline points="270,180 320,180 320,205 370,205 370,180 520,180 520,205 620,205 620,180 720,180" class="sig-pre"/>
+<text x="250" y="265" class="sig-name" text-anchor="end" style="fill:#028090;">~R</text>
+<polyline points="270,250 420,250 420,275 470,275 470,250 520,250 520,275 620,275 620,250 720,250" class="sig-clr"/>
+<text x="250" y="355" class="sig-name" text-anchor="end" style="fill:#3a86ff;">Wyj&#347;cie Q</text>
+<polyline points="270,365 320,365 320,340 420,340 420,365 520,365 520,340 720,340" class="sig-q"/>
+<text x="250" y="445" class="sig-name" text-anchor="end" style="fill:#f77f00;">Wyj&#347;cie ~Q</text>
+<polyline points="270,430 320,430 320,455 420,455 420,430 520,430 520,430 620,430 620,455 720,455" class="sig-qn"/>
+<rect x="520" y="85" width="100" height="495" fill="#fee2e2" opacity="0.35"/>
+<text x="570" y="102" font-size="9" font-weight="bold" fill="#dc2626" text-anchor="middle">~S=0 i ~R=0</text>
+<text x="570" y="495" font-size="9" font-weight="bold" fill="#dc2626" text-anchor="middle">Q = 1 i ~Q = 1 !</text>
+<text x="570" y="510" font-size="8" fill="#991b1b" text-anchor="middle">(Stan wewn. sprzeczny)</text>
+
+<rect x="745" y="85" width="335" height="495" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="760" y="112" class="note-hdr" style="fill:#1d3557;">Odpowiedzi na pytania z polecenia 4:</text>
+
+<text x="760" y="135" class="note-hdr" style="font-size:11px; fill:#028090;">1. Poziom aktywno&#347;ci wej&#347;&#263;:</text>
+<text x="760" y="152" class="note-txt">&#8226; Wej&#347;cia ~S i ~R przerzutnika JK s&#261;</text>
+<text x="770" y="167" class="note-txt"><tspan font-weight="bold" fill="#e63946;">aktywne poziomem niskim (stanem 0 / 0 V)</tspan>.</text>
+<text x="760" y="182" class="note-txt">&#8226; Stan spoczynkowy: <tspan font-weight="bold">~S = 1, ~R = 1</tspan> (brak dzia&#322;ania).</text>
+
+<text x="760" y="215" class="note-hdr" style="font-size:11px; fill:#028090;">2. Nadrz&#281;dno&#347;&#263; wzgl&#281;dem wej&#347;&#263; J, K i zegara C:</text>
+<text x="760" y="232" class="note-txt">&#8226; Wej&#347;cia asynchroniczne wprowadzaj&#261; sygna&#322;</text>
+<text x="770" y="246" class="note-txt">bezpo&#347;rednio do bramek zatrzasku wyj&#347;ciowego.</text>
+<text x="760" y="261" class="note-txt">&#8226; Ca&#322;kowicie ignoruj&#261; stan wej&#347;&#263; J, K oraz zegara C!</text>
+
+<text x="760" y="295" class="note-hdr" style="font-size:11px; fill:#028090;">3. Kt&#243;re wej&#347;cie jest dominuj&#261;ce?</text>
+<text x="760" y="312" class="note-txt">&#8226; Podanie ~S = 0 oraz ~R = 0 naraz:</text>
+<text x="770" y="327" class="note-txt" fill="#334155;">&#8594; <tspan font-weight="bold">&#379;adne wej&#347;cie nie ma dominacji logicznej!</tspan></text>
+<text x="770" y="342" class="note-txt" fill="#334155;">&#8594; Wymusza stan fizyczny: <tspan font-weight="bold" fill="#dc2626;">Q = 1 oraz ~Q = 1</tspan>.</text>
+<text x="760" y="365" class="note-txt">&#8226; Przy powrocie decyduje kolejno&#347;&#263; zwalniania:</text>
+<text x="775" y="380" class="note-txt">&#8226; puszczenie ~S wcze&#347;niej &#8594; zostaje <tspan font-weight="bold" fill="#028090;">Q = 0 (kasowanie)</tspan>.</text>
+<text x="775" y="398" class="note-txt">&#8226; puszczenie ~R wcze&#347;niej &#8594; zostaje <tspan font-weight="bold" fill="#e63946;">Q = 1 (ustawienie)</tspan>.</text>
+<text x="775" y="415" class="note-txt">&#8226; zwolnienie jednoczesne &#8594; hazard i stan losowy.</text>
+
+<rect x="755" y="460" width="315" height="110" rx="5" fill="#fef9c3" stroke="#fde047"/>
+<text x="765" y="478" font-size="10.5" font-weight="bold" fill="#854d0e;">Wskaz&#243;wka laboratoryjna:</text>
+<text x="765" y="495" font-size="9.5" fill="#713f12;">W trakcie badania zadania 4 na Panelu 37, wej&#347;cia</text>
+<text x="775" y="509" font-size="9.5" fill="#713f12;">synchroniczne J, K, C mog&#261; pozosta&#263; wolne</text>
+<text x="765" y="525" font-size="9.5" fill="#713f12;">lub podpi&#281;te do 0V. Wej&#347;cia ~S i ~R sterowane s&#261;</text>
+<text x="775" y="539" font-size="9.5" fill="#713f12;">z wyj&#347;&#263; Z zadajnik&#243;w Panelu 35.</text>
+</svg>
+  </div>
+
+  <h3>Tabela stanów wejść asynchronicznych w przerzutniku JK:</h3>
+  <table class="data-table">
+    <thead>
+      <tr><th>Wejście $\overline{S}$ (Zadajnik 1)</th><th>Wejście $\overline{R}$ (Zadajnik 2)</th><th>Wyjście $Q(t+1)$</th><th>Wyjście $\overline{Q}(t+1)$</th><th>Stan automatu</th><th>Opis zachowania na panelu</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1 (+5V)</td><td>1 (+5V)</td><td>$Q(t)$</td><td>$\overline{Q}(t)$</td><td><strong>PAMIĘĆ</strong></td><td>Stan spoczynkowy; brak wymuszenia asynchronicznego.</td></tr>
+      <tr><td>0 (GND)</td><td>1 (+5V)</td><td class="state-one">1</td><td class="state-zero">0</td><td><strong>USTAWIENIE (SET)</strong></td><td>Dioda $Q$ zapala się natychmiast bez udziału zegara $C$.</td></tr>
+      <tr><td>1 (+5V)</td><td>0 (GND)</td><td class="state-zero">0</td><td class="state-one">1</td><td><strong>KASOWANIE (RESET)</strong></td><td>Dioda $Q$ gaśnie, dioda $\overline{Q}$ zapala się.</td></tr>
+      <tr><td>0 (GND)</td><td>0 (GND)</td><td class="state-forbid">1*</td><td class="state-forbid">1*</td><td class="state-forbid">STAN ZABRONIONY</td><td>Świecą OBIE diody naraz! Wyjścia przestają być komplementarne.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Szczegółowe odpowiedzi na pytania postawione w poleceniu 4:</h3>
+
+  <div class="step-box">
+    <h4>1. Jaki jest poziom aktywności wejść asynchronicznych $\overline{S}$ i $\overline{R}$?</h4>
+    <p>Wejścia asynchroniczne przerzutnika JK są <strong>aktywne poziomem niskim (stanem logicznym 0 / 0 V / zwarcie do masy)</strong>:</p>
+    <ul>
+      <li>Potwierdza to obecność kółka inwersji przy wyprowadzeniach $\overline{S}$ i $\overline{R}$ na symbolu Panelu 37.</li>
+      <li>Gdy na wejściach panuje stan wysoki ($\overline{S} = 1, \overline{R} = 1$, czyli połączenie z +5V), wejścia są nieaktywne (stan spoczynkowy).</li>
+      <li>Zwarcie wejścia $\overline{S}$ do masy (0 V) bezwarunkowo wymusza stan $Q = 1$.</li>
+      <li>Zwarcie wejścia $\overline{R}$ do masy (0 V) bezwarunkowo wymusza stan $Q = 0$.</li>
+    </ul>
+  </div>
+
+  <div class="step-box">
+    <h4>2. Nadrzędność względem wejść synchronicznych ($J, K, C$):</h4>
+    <p>Wejścia asynchroniczne mają <strong>bezwzględny priorytet nad wejściami synchronicznymi</strong>:</p>
+    <ul>
+      <li>W architekturze dwustopniowej JK-MS sygnały $\overline{S}$ i $\overline{R}$ wysterowują bezpośrednio bramki wewnętrznych zatrzasków (zarówno Master, jak i Slave), z pominięciem układu bramkowania wejściowego.</li>
+      <li>Ustawienie lub kasowanie asynchroniczne zachodzi <strong>natychmiastowo</strong> w chwili pojawienia się zera, całkowicie ignorując stan linii $J, K$ oraz taktowanie zegara $C$.</li>
+    </ul>
+  </div>
+
+  <div class="step-box">
+    <h4>3. Które wejście jest dominujące?</h4>
+    <p>Badanie przeprowadzamy przez jednoczesne podanie stanu aktywnego na oba wejścia: $\overline{S} = 0$ oraz $\overline{R} = 0$:</p>
+    <ul>
+      <li><strong>W trakcie trwania pobudzenia ($\overline{S}=0, \overline{R}=0$):</strong>  
+        Na wyjściach ustala się stan fizyczny: <span class="state-forbid">Q = 1 oraz ~Q = 1</span>.  
+        Obie diody LED na panelu świecą się jednocześnie. Wynika to z faktu, że obie wewnętrzne bramki otrzymują zero na wejściu dominującym.  
+        <strong>Wniosek: Żadne z wejść nie dominuje logicznie nad drugim w czasie trwania pobudzenia.</strong></li>
+      <li><strong>Podczas powrotu do stanu spoczynkowego (dominacja czasowa po zwolnieniu):</strong>  
+        O tym, jaki stan ustali się w pamięci przerzutnika, decyduje wyłącznie <strong>kolejność powrotu wejść do stanu 1</strong>:
+        <ol>
+          <li>Gdy najpierw zwolnimy $\overline{S}$ ($0 \to 1$), a wejście $\overline{R}$ nadal trzymamy w stanie 0 $\implies$ układ przechodzi przez stan $\overline{S}=1, \overline{R}=0$, ustalając końcowy stan <strong>$Q = 0$ (kasowanie)</strong>. Dominuje wejście $\overline{R}$ zwolnione jako drugie!</li>
+          <li>Gdy najpierw zwolnimy $\overline{R}$ ($0 \to 1$), a wejście $\overline{S}$ nadal trzymamy w stanie 0 $\implies$ układ przechodzi przez stan $\overline{S}=0, \overline{R}=1$, ustalając końcowy stan <strong>$Q = 1$ (ustawienie)</strong>. Dominuje wejście $\overline{S}$ zwolnione jako drugie!</li>
+          <li>Gdy oba wejścia zostaną zwolnione idealnie jednocześnie ($\overline{S}: 0 \to 1$ oraz $\overline{R}: 0 \to 1$) $\implies$ wewnątrz układu dochodzi do <strong>wyścigu bramek (hazardu)</strong>, a stan wyjścia staje się losowy lub układ wpada w oscylacje. Z tego powodu stan $\overline{S}=0, \overline{R}=0$ jest <strong>stanem zabronionym w projektowaniu</strong>.</li>
+        </ol>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- SEKCJA 6: ZADANIE 5 (RS-NAND) -->
+<section class="card" id="zad5">
+  <h2>Zadanie 5: Przerzutnik asynchroniczny RS na dwóch bramkach NAND</h2>
+  
+  <div class="alert-source">
+    <strong>Polecenie ze źródła (instrukcja laboratoryjna):</strong>
+    „5. Dla przerzutnika zbudowanego z połączenia dwóch bramek NAND narysuj wykres czasowy ilustrujący zachowanie układu. W oparciu o wykres określ poziom aktywności wejść, oraz które z nich ma charakter dominujący.”
+  </div>
+
+  <div class="formula-box">
+    <strong>Równania logiczne automatu:</strong>
+    $$Q = \overline{\overline{S} \cdot \overline{Q}} = S + \overline{\overline{Q}}$$
+    $$\overline{Q} = \overline{\overline{R} \cdot Q} = R + \overline{Q}$$
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr><th>Wejście $\overline{S}$</th><th>Wejście $\overline{R}$</th><th>Wyjście $Q(t+1)$</th><th>Wyjście $\overline{Q}(t+1)$</th><th>Stan automatu</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>1</td><td>$Q(t)$</td><td>$\overline{Q}(t)$</td><td><strong>PAMIĘĆ (Stan spoczynkowy)</strong></td></tr>
+      <tr><td>0</td><td>1</td><td class="state-one">1</td><td class="state-zero">0</td><td><strong>USTAWIENIE (SET)</strong></td></tr>
+      <tr><td>1</td><td>0</td><td class="state-zero">0</td><td class="state-one">1</td><td><strong>KASOWANIE (RESET)</strong></td></tr>
+      <tr><td>0</td><td>0</td><td class="state-forbid">1*</td><td class="state-forbid">1*</td><td class="state-forbid">STAN ZABRONIONY (Hazard przy powrocie)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Schemat ideowy, wyprowadzenia i wykres czasowy:</h3>
+  <div class="schematic-box">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" width="100%" height="620" style="background:#ffffff; font-family: 'Segoe UI', -apple-system, Arial, sans-serif;">
+<defs>
+  <style>
+    .title { font-size: 16px; font-weight: bold; fill: #1d3557; }
+    .subtitle { font-size: 12px; fill: #457b9d; }
+    .sig-name { font-size: 13px; font-weight: bold; fill: #2b2d42; }
+    .pin-name { font-size: 11px; font-weight: bold; fill: #2b2d42; }
+    .note-hdr { font-size: 12px; font-weight: bold; fill: #1e293b; }
+    .note-txt { font-size: 10.5px; fill: #475569; }
+    .wire { stroke: #2b2d42; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .edge-line { stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 2,2; }
+    .sig-s { stroke: #e63946; stroke-width: 2.2; fill: none; }
+    .sig-r { stroke: #028090; stroke-width: 2.2; fill: none; }
+    .sig-q { stroke: #3a86ff; stroke-width: 2.5; fill: none; }
+    .sig-qn { stroke: #f77f00; stroke-width: 2.2; fill: none; }
+  </style>
+</defs>
+
+<!-- Naglowek -->
+<text x="30" y="32" class="title">Zadanie 5: Przerzutnik asynchroniczny RS na dw&#243;ch bramkach NAND (~S ~R Latch)</text>
+<text x="30" y="52" class="subtitle">Analiza poziomu aktywno&#347;ci wej&#347;&#263;, sprz&#281;&#380;enia zwrotnego, stanu pami&#281;ci oraz stanu zakazanego (~S = 0, ~R = 0)</text>
+
+<!-- SCHEMAT IDEOWY BRAMEK NAND PO LEWEJ (x od 20 do 220) -->
+<!-- Wejscie ~S -->
+<line x1="25" y1="115" x2="80" y2="115" class="wire" stroke="#e63946"/>
+<text x="25" y="108" font-size="11" font-weight="bold" fill="#e63946">~S (Set)</text>
+
+<!-- Wejscie sprzezenia do bramki 1 -->
+<line x1="55" y1="135" x2="80" y2="135" class="wire"/>
+
+<!-- Symbol NAND 1 -->
+<path d="M 80,100 L 105,100 A 25,25 0 0,1 105,150 L 80,150 Z" fill="#f8fafc" stroke="#1d3557" stroke-width="2"/>
+<circle cx="134" cy="125" r="4" fill="none" stroke="#1d3557" stroke-width="2"/>
+<text x="96" y="129" font-size="10" font-weight="bold" fill="#1d3557;">NAND</text>
+
+<!-- Wyjscie Q -->
+<line x1="138" y1="125" x2="200" y2="125" class="wire" stroke="#3a86ff"/>
+<circle cx="165" cy="125" r="3" fill="#3a86ff"/>
+<text x="205" y="129" font-size="13" font-weight="bold" fill="#3a86ff">Q</text>
+
+<!-- Wejscie sprzezenia do bramki 2 -->
+<line x1="55" y1="230" x2="80" y2="230" class="wire"/>
+
+<!-- Wejscie ~R -->
+<line x1="25" y1="250" x2="80" y2="250" class="wire" stroke="#028090"/>
+<text x="25" y="270" font-size="11" font-weight="bold" fill="#028090">~R (Reset)</text>
+
+<!-- Symbol NAND 2 -->
+<path d="M 80,215 L 105,215 A 25,25 0 0,1 105,265 L 80,265 Z" fill="#f8fafc" stroke="#1d3557" stroke-width="2"/>
+<circle cx="134" cy="240" r="4" fill="none" stroke="#1d3557" stroke-width="2"/>
+<text x="96" y="244" font-size="10" font-weight="bold" fill="#1d3557;">NAND</text>
+
+<!-- Wyjscie ~Q -->
+<line x1="138" y1="240" x2="200" y2="240" class="wire" stroke="#f77f00"/>
+<circle cx="165" cy="240" r="3" fill="#f77f00"/>
+<text x="205" y="244" font-size="13" font-weight="bold" fill="#f77f00">~Q</text>
+
+<!-- Sprzezenia krzyzowe (cross-coupling) -->
+<polyline points="165,125 165,185 55,185 55,230 80,230" class="wire"/>
+<polyline points="165,240 165,175 55,175 55,135 80,135" class="wire"/>
+
+<!-- KARTA LABORATORYJNA UKLADU 7400 NA DOLE PO LEWEJ -->
+<rect x="20" y="315" width="205" height="275" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="30" y="336" font-size="11" font-weight="bold" fill="#1d3557;">Realizacja TTL (uk&#322;ad 7400):</text>
+
+<g font-size="9" fill="#334155;">
+  <text x="30" y="358" font-weight="bold" fill="#e63946;">Bramka 1 (SET):</text>
+  <text x="35" y="372">&#8226; Pin 1: Wej&#347;cie ~S (klawisz K1)</text>
+  <text x="35" y="386">&#8226; Pin 2: Sprz&#281;&#380;enie z Pinem 6 (~Q)</text>
+  <text x="35" y="400">&#8226; Pin 3: Wyj&#347;cie Q (dioda LED)</text>
+
+  <text x="30" y="422" font-weight="bold" fill="#028090;">Bramka 2 (RESET):</text>
+  <text x="35" y="436">&#8226; Pin 4: Sprz&#281;&#380;enie z Pinem 3 (Q)</text>
+  <text x="35" y="450">&#8226; Pin 5: Wej&#347;cie ~R (klawisz K2)</text>
+  <text x="35" y="464">&#8226; Pin 6: Wyj&#347;cie ~Q (dioda LED)</text>
+
+  <text x="30" y="486" font-weight="bold" fill="#1e293b;">Zasilanie 7400:</text>
+  <text x="35" y="500">&#8226; Pin 7: GND (Masa 0 V)</text>
+  <text x="35" y="514">&#8226; Pin 14: VCC (+5 V)</text>
+</g>
+
+<rect x="26" y="528" width="193" height="52" rx="4" fill="#fef2f2" stroke="#fecaca"/>
+<text x="32" y="545" font-size="9" font-weight="bold" fill="#991b1b;">Uwaga laboratoryjna:</text>
+<text x="32" y="559" font-size="8.5" fill="#7f1d1d;">Stan spoczynku to <tspan font-weight="bold">~S = 1, ~R = 1</tspan>!</text>
+<text x="32" y="572" font-size="8.5" fill="#7f1d1d;">Aktywacja nast&#281;puje zwarciem do GND (0).</text>
+
+<!-- WYKRES CZASOWY W SRODKU -->
+<line x1="340" y1="85" x2="340" y2="580" class="edge-line"/>
+<text x="340" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t0</text>
+<line x1="390" y1="85" x2="390" y2="580" class="edge-line"/>
+<text x="390" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t1</text>
+<line x1="440" y1="85" x2="440" y2="580" class="edge-line"/>
+<text x="440" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t2</text>
+<line x1="490" y1="85" x2="490" y2="580" class="edge-line"/>
+<text x="490" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t3</text>
+<line x1="540" y1="85" x2="540" y2="580" class="edge-line"/>
+<text x="540" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t4</text>
+<line x1="590" y1="85" x2="590" y2="580" class="edge-line"/>
+<text x="590" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t5</text>
+<line x1="640" y1="85" x2="640" y2="580" class="edge-line"/>
+<text x="640" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t6</text>
+<line x1="690" y1="85" x2="690" y2="580" class="edge-line"/>
+<text x="690" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t7</text>
+<line x1="740" y1="85" x2="740" y2="580" class="edge-line"/>
+<text x="740" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t8</text>
+<text x="325" y="145" class="sig-name" text-anchor="end" style="fill:#e63946;">~S (Set)</text>
+<polyline points="340,130 390,130 390,155 440,155 440,130 590,130 590,155 640,155 640,130 740,130" class="sig-s"/>
+<text x="325" y="225" class="sig-name" text-anchor="end" style="fill:#028090;">~R (Reset)</text>
+<polyline points="340,210 490,210 490,235 540,235 540,210 590,210 590,235 640,235 640,210 740,210" class="sig-r"/>
+<text x="325" y="315" class="sig-name" text-anchor="end" style="fill:#3a86ff;">Wyj&#347;cie Q</text>
+<polyline points="340,325 390,325 390,300 490,300 490,325 590,325 590,300 740,300" class="sig-q"/>
+<text x="325" y="395" class="sig-name" text-anchor="end" style="fill:#f77f00;">Wyj&#347;cie ~Q</text>
+<polyline points="340,380 390,380 390,405 490,405 490,380 590,380 590,380 640,380 640,405 740,405" class="sig-qn"/>
+<rect x="590" y="85" width="50" height="495" fill="#fee2e2" opacity="0.35"/>
+<text x="615" y="102" font-size="9" font-weight="bold" fill="#dc2626" text-anchor="middle">~S=0, ~R=0</text>
+<text x="615" y="445" font-size="8.5" fill="#dc2626" text-anchor="middle">Q=1, ~Q=1</text>
+<text x="615" y="460" font-size="8" fill="#991b1b" text-anchor="middle">(Sprzeczno&#347;&#263;)</text>
+
+<rect x="760" y="85" width="320" height="505" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="775" y="112" class="note-hdr" style="fill:#1d3557;">Analiza przerzutnika RS-NAND:</text>
+
+<!-- Tabela stanow -->
+<g style="font-size:10px;">
+  <rect x="775" y="125" width="290" height="22" fill="#e2e8f0"/>
+  <text x="790" y="140" font-weight="bold" fill="#1e293b;">~S</text>
+  <text x="825" y="140" font-weight="bold" fill="#1e293b;">~R</text>
+  <text x="865" y="140" font-weight="bold" fill="#1e293b;">Q(t+1)</text>
+  <text x="925" y="140" font-weight="bold" fill="#1e293b;">Stan uk&#322;adu</text>
+
+  <text x="790" y="162">1</text><text x="825" y="162">1</text><text x="875" y="162" font-weight="bold">Q(t)</text><text x="925" y="162" fill="#028090;">PAMI&#280;&#262;</text>
+  <text x="790" y="182">0</text><text x="825" y="182">1</text><text x="875" y="182" font-weight="bold" fill="#e63946;">1</text><text x="925" y="182" fill="#e63946;">Ustawienie (SET)</text>
+  <text x="790" y="202">1</text><text x="825" y="202">0</text><text x="875" y="202" font-weight="bold" fill="#028090;">0</text><text x="925" y="202" fill="#028090;">Kasowanie (RESET)</text>
+  <rect x="775" y="208" width="290" height="18" fill="#fee2e2" opacity="0.6"/>
+  <text x="790" y="222" font-weight="bold">0</text><text x="825" y="222" font-weight="bold">0</text><text x="875" y="222" font-weight="bold" fill="#dc2626;">1 / 1*</text><text x="925" y="222" font-weight="bold" fill="#dc2626;">ZABRONIONY</text>
+</g>
+
+<line x1="775" y1="235" x2="1065" y2="235" stroke="#cbd5e1" stroke-width="1"/>
+
+<text x="775" y="255" class="note-hdr" style="font-size:11px; fill:#028090;">1. Poziom aktywno&#347;ci wej&#347;&#263;:</text>
+<text x="775" y="272" class="note-txt">&#8226; Wej&#347;cia s&#261; <tspan font-weight="bold" fill="#e63946;">aktywne poziomem niskim (0 V / masa)</tspan>.</text>
+<text x="775" y="288" class="note-txt">&#8226; Wynika to z logiki bramki NAND: zero na</text>
+<text x="785" y="302" class="note-txt">dowolnym wej&#347;ciu bezwarunkowo wymusza 1:</text>
+<text x="785" y="318" class="note-txt"><tspan font-weight="bold">NAND(0, x) = 1</tspan>.</text>
+
+<text x="775" y="344" class="note-hdr" style="font-size:11px; fill:#028090;">2. Charakter dominuj&#261;cy wej&#347;&#263;:</text>
+<text x="775" y="361" class="note-txt">&#8226; <tspan font-weight="bold">Zero (0) dominuje</tspan> nad sprz&#281;&#380;eniem zwrotnym!</text>
+<text x="775" y="377" class="note-txt">&#8226; Gdy <tspan font-weight="bold">~S = 0</tspan>, wyj&#347;cie bramki 1 natychmiast Q = 1.</text>
+<text x="775" y="393" class="note-txt">&#8226; Gdy <tspan font-weight="bold">~R = 0</tspan>, wyj&#347;cie bramki 2 natychmiast ~Q = 1,</text>
+<text x="785" y="407" class="note-txt">co po sprz&#281;&#380;eniu wymusza Q = 0.</text>
+
+<text x="775" y="433" class="note-hdr" style="font-size:11px; fill:#028090;">3. Stan zabroniony (~S = 0, ~R = 0):</text>
+<text x="775" y="450" class="note-txt">&#8226; Obydwie bramki otrzymuj&#261; 0, wi&#281;c wymuszaj&#261;</text>
+<text x="785" y="464" class="note-txt"><tspan font-weight="bold" fill="#dc2626;">Q = 1 oraz ~Q = 1</tspan> jednocze&#347;nie!</text>
+<text x="775" y="480" class="note-txt">&#8226; Zanika relacja komplementarno&#347;ci wyj&#347;&#263;.</text>
+<text x="775" y="496" class="note-txt">&#8226; Przy powrocie z 00 do 11 nast&#281;puje <tspan font-weight="bold">hazard</tspan></text>
+<text x="785" y="510" class="note-txt">(wy&#347;cig czasowy bramek) &#8594; stan ko&#324;cowy</text>
+<text x="785" y="524" class="note-txt">jest nieprzewidywalny lub metastabilny.</text>
+</svg>
+  </div>
+
+  <h3>Odpowiedzi na pytania z polecenia:</h3>
+  <ul>
+    <li><strong>Poziom aktywny wejść:</strong> Niski ($0\text{ V}$ / stan logiczny 0). Zero na wejściu bramki NAND bezwarunkowo wymusza jedynkę na wyjściu ($\text{NAND}(0, x) = 1$).</li>
+    <li><strong>Sygnał dominujący:</strong> <strong>Zero logiczne (0) dominuje</strong> nad sygnałem sprzężenia zwrotnego.</li>
+    <li><strong>Realizacja na bramkach 7400 (Quad 2-Input NAND):</strong>
+      <ul>
+        <li><strong>Bramka 1 (SET):</strong> Pin 1 = Wejście $\overline{S}$, Pin 2 = Sprzężenie z wyjścia $\overline{Q}$ (Pin 6), Pin 3 = Wyjście $Q$.</li>
+        <li><strong>Bramka 2 (RESET):</strong> Pin 4 = Sprzężenie z wyjścia $Q$ (Pin 3), Pin 5 = Wejście $\overline{R}$, Pin 6 = Wyjście $\overline{Q}$.</li>
+        <li><strong>Zasilanie:</strong> Pin 7 = GND ($0\text{ V}$), Pin 14 = VCC ($+5\text{ V}$).</li>
+      </ul>
+    </li>
+  </ul>
+</section>
+
+<!-- SEKCJA 7: ZADANIE 6 (RS-NOR) -->
+<section class="card" id="zad6">
+  <h2>Zadanie 6: Przerzutnik asynchroniczny RS na dwóch bramkach NOR</h2>
+  
+  <div class="alert-source">
+    <strong>Polecenie ze źródła (instrukcja laboratoryjna):</strong>
+    „6. Dla przerzutnika zbudowanego z połączenia dwóch bramek NOR narysuj wykres czasowy ilustrujący zachowanie układu. W oparciu o wykres określ poziom aktywności wejść, oraz które z nich ma charakter dominujący.”
+  </div>
+
+  <div class="alert-warning">
+    <strong>UWAGA ARCHITEKTONICZNA:</strong> W przerzutniku RS-NOR górna bramka generująca wyjście $Q$ jest bramką <strong>RESET (wejście R)</strong>, a dolna bramka generująca $\overline{Q}$ jest bramką <strong>SET (wejście S)</strong>!
+  </div>
+
+  <div class="formula-box">
+    <strong>Równania logiczne automatu:</strong>
+    $$Q = \overline{R + \overline{Q}} = \overline{R} \cdot Q$$
+    $$\overline{Q} = \overline{S + Q} = \overline{S} \cdot \overline{Q}$$
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr><th>Wejście $S$</th><th>Wejście $R$</th><th>Wyjście $Q(t+1)$</th><th>Wyjście $\overline{Q}(t+1)$</th><th>Stan automatu</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>0</td><td>0</td><td>$Q(t)$</td><td>$\overline{Q}(t)$</td><td><strong>PAMIĘĆ (Stan spoczynkowy)</strong></td></tr>
+      <tr><td>1</td><td>0</td><td class="state-one">1</td><td class="state-zero">0</td><td><strong>USTAWIENIE (SET)</strong></td></tr>
+      <tr><td>0</td><td>1</td><td class="state-zero">0</td><td class="state-one">1</td><td><strong>KASOWANIE (RESET)</strong></td></tr>
+      <tr><td>1</td><td>1</td><td class="state-forbid">0*</td><td class="state-forbid">0*</td><td class="state-forbid">STAN ZABRONIONY (Hazard przy powrocie)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Schemat ideowy, wyprowadzenia i wykres czasowy:</h3>
+  <div class="schematic-box">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" width="100%" height="620" style="background:#ffffff; font-family: 'Segoe UI', -apple-system, Arial, sans-serif;">
+<defs>
+  <style>
+    .title { font-size: 16px; font-weight: bold; fill: #1d3557; }
+    .subtitle { font-size: 12px; fill: #457b9d; }
+    .sig-name { font-size: 13px; font-weight: bold; fill: #2b2d42; }
+    .pin-name { font-size: 11px; font-weight: bold; fill: #2b2d42; }
+    .note-hdr { font-size: 12px; font-weight: bold; fill: #1e293b; }
+    .note-txt { font-size: 10.5px; fill: #475569; }
+    .wire { stroke: #2b2d42; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .edge-line { stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 2,2; }
+    .sig-s { stroke: #e63946; stroke-width: 2.2; fill: none; }
+    .sig-r { stroke: #028090; stroke-width: 2.2; fill: none; }
+    .sig-q { stroke: #3a86ff; stroke-width: 2.5; fill: none; }
+    .sig-qn { stroke: #f77f00; stroke-width: 2.2; fill: none; }
+  </style>
+</defs>
+
+<!-- Naglowek -->
+<text x="30" y="32" class="title">Zadanie 6: Przerzutnik asynchroniczny RS na dw&#243;ch bramkach NOR (SR Latch)</text>
+<text x="30" y="52" class="subtitle">Analiza poziomu aktywno&#347;ci w stanie wysokim (S, R), sprz&#281;&#380;enia zwrotnego, stanu pami&#281;ci oraz stanu zakazanego (S = 1, R = 1)</text>
+
+<!-- SCHEMAT IDEOWY BRAMEK NOR PO LEWEJ -->
+<!-- Wejscie R do gornej bramki -->
+<line x1="25" y1="115" x2="82" y2="115" class="wire" stroke="#028090"/>
+<text x="25" y="108" font-size="11" font-weight="bold" fill="#028090">R (Reset)</text>
+
+<!-- Wejscie sprzezenia do bramki 1 -->
+<line x1="55" y1="135" x2="82" y2="135" class="wire"/>
+
+<!-- Symbol NOR 1 -->
+<path d="M 75,100 Q 90,125 75,150 Q 110,150 130,125 Q 110,100 75,100 Z" fill="#f8fafc" stroke="#1d3557" stroke-width="2"/>
+<circle cx="134" cy="125" r="4" fill="none" stroke="#1d3557" stroke-width="2"/>
+<text x="96" y="129" font-size="10" font-weight="bold" fill="#1d3557;">NOR</text>
+
+<!-- Wyjscie Q -->
+<line x1="138" y1="125" x2="200" y2="125" class="wire" stroke="#3a86ff"/>
+<circle cx="165" cy="125" r="3" fill="#3a86ff"/>
+<text x="205" y="129" font-size="13" font-weight="bold" fill="#3a86ff">Q</text>
+
+<!-- Wejscie sprzezenia do bramki 2 -->
+<line x1="55" y1="230" x2="82" y2="230" class="wire"/>
+
+<!-- Wejscie S do dolnej bramki -->
+<line x1="25" y1="250" x2="82" y2="250" class="wire" stroke="#e63946"/>
+<text x="25" y="270" font-size="11" font-weight="bold" fill="#e63946">S (Set)</text>
+
+<!-- Symbol NOR 2 -->
+<path d="M 75,215 Q 90,240 75,265 Q 110,265 130,240 Q 110,215 75,215 Z" fill="#f8fafc" stroke="#1d3557" stroke-width="2"/>
+<circle cx="134" cy="240" r="4" fill="none" stroke="#1d3557" stroke-width="2"/>
+<text x="96" y="244" font-size="10" font-weight="bold" fill="#1d3557;">NOR</text>
+
+<!-- Wyjscie ~Q -->
+<line x1="138" y1="240" x2="200" y2="240" class="wire" stroke="#f77f00"/>
+<circle cx="165" cy="240" r="3" fill="#f77f00"/>
+<text x="205" y="244" font-size="13" font-weight="bold" fill="#f77f00">~Q</text>
+
+<!-- Sprzezenia krzyzowe (cross-coupling) -->
+<polyline points="165,125 165,185 55,185 55,230 82,230" class="wire"/>
+<polyline points="165,240 165,175 55,175 55,135 82,135" class="wire"/>
+
+<!-- KARTA LABORATORYJNA UKLADU 7402 NA DOLE PO LEWEJ -->
+<rect x="20" y="315" width="205" height="275" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="30" y="336" font-size="11" font-weight="bold" fill="#1d3557;">Realizacja TTL (uk&#322;ad 7402):</text>
+
+<g font-size="9" fill="#334155;">
+  <text x="30" y="358" font-weight="bold" fill="#028090;">Bramka 1 (RESET - g&#243;rna):</text>
+  <text x="35" y="372">&#8226; <tspan font-weight="bold" fill="#b91c1c;">Pin 1: Wyj&#347;cie Q</tspan> (dioda LED)</text>
+  <text x="35" y="386">&#8226; Pin 2: Wej&#347;cie R (klawisz)</text>
+  <text x="35" y="400">&#8226; Pin 3: Sprz&#281;&#380;enie z Pinem 4 (~Q)</text>
+
+  <text x="30" y="422" font-weight="bold" fill="#e63946;">Bramka 2 (SET - dolna):</text>
+  <text x="35" y="436">&#8226; <tspan font-weight="bold" fill="#b91c1c;">Pin 4: Wyj&#347;cie ~Q</tspan> (dioda LED)</text>
+  <text x="35" y="450">&#8226; Pin 5: Sprz&#281;&#380;enie z Pinem 1 (Q)</text>
+  <text x="35" y="464">&#8226; Pin 6: Wej&#347;cie S (klawisz)</text>
+
+  <text x="30" y="486" font-weight="bold" fill="#1e293b;">Zasilanie 7402:</text>
+  <text x="35" y="500">&#8226; Pin 7: GND (Masa 0 V)</text>
+  <text x="35" y="514">&#8226; Pin 14: VCC (+5 V)</text>
+</g>
+
+<rect x="26" y="528" width="193" height="52" rx="4" fill="#fef2f2" stroke="#fecaca"/>
+<text x="32" y="543" font-size="8.8" font-weight="bold" fill="#991b1b;">PU&#321;APKA PINOUTU 7402:</text>
+<text x="32" y="556" font-size="8" fill="#7f1d1d;">W 7402 wyj&#347;cia to PINY 1 i 4,</text>
+<text x="32" y="569" font-size="8" fill="#7f1d1d;">a wej&#347;cia to piny (2,3) oraz (5,6)!</text>
+
+<!-- WYKRES CZASOWY W SRODKU -->
+<line x1="340" y1="85" x2="340" y2="580" class="edge-line"/>
+<text x="340" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t0</text>
+<line x1="390" y1="85" x2="390" y2="580" class="edge-line"/>
+<text x="390" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t1</text>
+<line x1="440" y1="85" x2="440" y2="580" class="edge-line"/>
+<text x="440" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t2</text>
+<line x1="490" y1="85" x2="490" y2="580" class="edge-line"/>
+<text x="490" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t3</text>
+<line x1="540" y1="85" x2="540" y2="580" class="edge-line"/>
+<text x="540" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t4</text>
+<line x1="590" y1="85" x2="590" y2="580" class="edge-line"/>
+<text x="590" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t5</text>
+<line x1="640" y1="85" x2="640" y2="580" class="edge-line"/>
+<text x="640" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t6</text>
+<line x1="690" y1="85" x2="690" y2="580" class="edge-line"/>
+<text x="690" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t7</text>
+<line x1="740" y1="85" x2="740" y2="580" class="edge-line"/>
+<text x="740" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t8</text>
+<text x="325" y="145" class="sig-name" text-anchor="end" style="fill:#e63946;">Wej&#347;cie S (Set)</text>
+<polyline points="340,155 390,155 390,130 440,130 440,155 590,155 590,130 640,130 640,155 740,155" class="sig-s"/>
+<text x="325" y="225" class="sig-name" text-anchor="end" style="fill:#028090;">Wej&#347;cie R (Reset)</text>
+<polyline points="340,235 490,235 490,210 540,210 540,235 590,235 590,210 640,210 640,235 740,235" class="sig-r"/>
+<text x="325" y="315" class="sig-name" text-anchor="end" style="fill:#3a86ff;">Wyj&#347;cie Q</text>
+<polyline points="340,325 390,325 390,300 490,300 490,325 590,325 590,325 640,325 640,300 740,300" class="sig-q"/>
+<text x="325" y="395" class="sig-name" text-anchor="end" style="fill:#f77f00;">Wyj&#347;cie ~Q</text>
+<polyline points="340,380 390,380 390,405 490,405 490,380 590,380 590,405 640,405 640,405 740,405" class="sig-qn"/>
+<rect x="590" y="85" width="50" height="495" fill="#fee2e2" opacity="0.35"/>
+<text x="615" y="102" font-size="9" font-weight="bold" fill="#dc2626" text-anchor="middle">S=1, R=1</text>
+<text x="615" y="445" font-size="8.5" fill="#dc2626" text-anchor="middle">Q=0, ~Q=0</text>
+<text x="615" y="460" font-size="8" fill="#991b1b" text-anchor="middle">(Sprzeczno&#347;&#263;)</text>
+
+<rect x="760" y="85" width="320" height="505" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="775" y="112" class="note-hdr" style="fill:#1d3557;">Analiza przerzutnika RS-NOR:</text>
+
+<!-- Tabela stanow -->
+<g style="font-size:10px;">
+  <rect x="775" y="125" width="290" height="22" fill="#e2e8f0"/>
+  <text x="790" y="140" font-weight="bold" fill="#1e293b;">S</text>
+  <text x="825" y="140" font-weight="bold" fill="#1e293b;">R</text>
+  <text x="865" y="140" font-weight="bold" fill="#1e293b;">Q(t+1)</text>
+  <text x="925" y="140" font-weight="bold" fill="#1e293b;">Stan uk&#322;adu</text>
+
+  <text x="790" y="162">0</text><text x="825" y="162">0</text><text x="875" y="162" font-weight="bold">Q(t)</text><text x="925" y="162" fill="#028090;">PAMI&#280;&#262;</text>
+  <text x="790" y="182">1</text><text x="825" y="182">0</text><text x="875" y="182" font-weight="bold" fill="#e63946;">1</text><text x="925" y="182" fill="#e63946;">Ustawienie (SET)</text>
+  <text x="790" y="202">0</text><text x="825" y="202">1</text><text x="875" y="202" font-weight="bold" fill="#028090;">0</text><text x="925" y="202" fill="#028090;">Kasowanie (RESET)</text>
+  <rect x="775" y="208" width="290" height="18" fill="#fee2e2" opacity="0.6"/>
+  <text x="790" y="222" font-weight="bold">1</text><text x="825" y="222" font-weight="bold">1</text><text x="875" y="222" font-weight="bold" fill="#dc2626;">0 / 0*</text><text x="925" y="222" font-weight="bold" fill="#dc2626;">ZABRONIONY</text>
+</g>
+
+<line x1="775" y1="235" x2="1065" y2="235" stroke="#cbd5e1" stroke-width="1"/>
+
+<text x="775" y="255" class="note-hdr" style="font-size:11px; fill:#028090;">1. Poziom aktywno&#347;ci wej&#347;&#263;:</text>
+<text x="775" y="272" class="note-txt">&#8226; Wej&#347;cia s&#261; <tspan font-weight="bold" fill="#e63946;">aktywne poziomem wysokim (stanem 1 / +5 V)</tspan>.</text>
+<text x="775" y="288" class="note-txt">&#8226; Wynika to z w&#322;asno&#347;ci bramki NOR: jedynka na</text>
+<text x="785" y="302" class="note-txt">dowolnym wej&#347;ciu bezwarunkowo wymusza 0:</text>
+<text x="785" y="318" class="note-txt"><tspan font-weight="bold">NOR(1, x) = 0</tspan>.</text>
+
+<text x="775" y="344" class="note-hdr" style="font-size:11px; fill:#028090;">2. Charakter dominuj&#261;cy wej&#347;&#263;:</text>
+<text x="775" y="361" class="note-txt">&#8226; <tspan font-weight="bold">Jedynka (1) dominuje</tspan> nad sprz&#281;&#380;eniem zwrotnym!</text>
+<text x="775" y="377" class="note-txt">&#8226; Gdy <tspan font-weight="bold">R = 1</tspan>, wyj&#347;cie g&#243;rnej bramki to natychmiast Q = 0.</text>
+<text x="775" y="393" class="note-txt">&#8226; Gdy <tspan font-weight="bold">S = 1</tspan>, wyj&#347;cie dolnej bramki to natychmiast ~Q = 0,</text>
+<text x="785" y="407" class="note-txt">co po sprz&#281;&#380;eniu wymusza Q = 1.</text>
+
+<text x="775" y="433" class="note-hdr" style="font-size:11px; fill:#028090;">3. Stan zabroniony (S = 1, R = 1):</text>
+<text x="775" y="450" class="note-txt">&#8226; Obydwie bramki otrzymuj&#261; 1, wi&#281;c wymuszaj&#261;</text>
+<text x="785" y="464" class="note-txt"><tspan font-weight="bold" fill="#dc2626;">Q = 0 oraz ~Q = 0</tspan> jednocze&#347;nie!</text>
+<text x="775" y="480" class="note-txt">&#8226; Zanika relacja komplementarno&#347;ci wyj&#347;&#263;.</text>
+<text x="775" y="496" class="note-txt">&#8226; Przy powrocie z 11 do 00 nast&#281;puje <tspan font-weight="bold">hazard</tspan></text>
+<text x="785" y="510" class="note-txt">(wy&#347;cig czasowy bramek) &#8594; stan ko&#324;cowy</text>
+<text x="785" y="524" class="note-txt">jest nieprzewidywalny lub uk&#322;ad oscyluje.</text>
+</svg>
+  </div>
+
+  <h3>Odpowiedzi na pytania z polecenia:</h3>
+  <ul>
+    <li><strong>Poziom aktywny wejść:</strong> Wysoki ($+5\text{ V}$ / stan logiczny 1). Jedynka na wejściu bramki NOR bezwarunkowo wymusza zero na wyjściu ($\text{NOR}(1, x) = 0$).</li>
+    <li><strong>Sygnał dominujący:</strong> <strong>Jedynka logiczna (1) dominuje</strong> nad sygnałem sprzężenia zwrotnego.</li>
+    <li><strong>Nietypowy pinout układu scalonego TTL 7402:</strong>
+      <ul>
+        <li>W układzie 7402 <strong>WYJŚCIA TO PINY 1, 4, 10, 13</strong>, a wejściami są pary (2,3), (5,6), (8,9), (11,12)!</li>
+        <li><strong>Bramka 1 (Górna - RESET):</strong> Pin 1 = Wyjście $Q$, Pin 2 = Wejście $R$, Pin 3 = Sprzężenie z $\overline{Q}$ (Pin 4).</li>
+        <li><strong>Bramka 2 (Dolna - SET):</strong> Pin 4 = Wyjście $\overline{Q}$, Pin 5 = Sprzężenie z $Q$ (Pin 1), Pin 6 = Wejście $S$.</li>
+        <li><strong>Zasilanie:</strong> Pin 7 = GND ($0\text{ V}$), Pin 14 = VCC ($+5\text{ V}$).</li>
+      </ul>
+    </li>
+  </ul>
+</section>
+
+<!-- SEKCJA 8: ŚCIĄGAWKA TTL -->
+<section class="card" id="cheat_sheet">
+  <h2>8. Ściągawka laboratoryjna (Stanowisko i układy TTL)</h2>
+
+  <table class="data-table">
+    <thead>
+      <tr><th>Typ przerzutnika</th><th>Wejścia</th><th>Poziom aktywny</th><th>Typ wyzwalania</th><th>Stan pamięci</th><th>Stan zabroniony</th><th>Realizacja na stanowisku</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>RS-NAND</strong></td><td>$\overline{S}, \overline{R}$</td><td>Niski (0 V)</td><td>Asynchroniczny</td><td>$\overline{S}=1, \overline{R}=1$</td><td class="state-forbid">$\overline{S}=\overline{R}=0 \implies Q=\overline{Q}=1$</td><td>Bramki NAND (Panel 36 / 7400)</td></tr>
+      <tr><td><strong>RS-NOR</strong></td><td>$S, R$</td><td>Wysoki (+5 V)</td><td>Asynchroniczny</td><td>$S=0, R=0$</td><td class="state-forbid">$S=R=1 \implies Q=\overline{Q}=0$</td><td>Bramki NOR (Panel 36 / 7402)</td></tr>
+      <tr><td><strong>D Flip-Flop</strong></td><td>$D, C$</td><td>Zbocze $\uparrow$</td><td>Zboczem narastającym</td><td>Brak impulsu C</td><td>$\overline{S}=\overline{R}=0$ (asynchroniczny)</td><td><strong>Panel 38 (7474)</strong></td></tr>
+      <tr><td><strong>JK Flip-Flop</strong></td><td>$J, K, C$</td><td>Zbocze $\downarrow$</td><td>Dwustopniowe ($\downarrow$)</td><td>$J=0, K=0$</td><td>$\overline{S}=\overline{R}=0$ (asynchroniczny)</td><td><strong>Panel 37 (JK-MS / 7476)</strong></td></tr>
+    </tbody>
+  </table>
+
+  <h3>Rozkład pinów w obudowach DIP (układy laboratoryjne):</h3>
+  <pre class="ascii-pin">
+        UKŁAD 7400 (NAND)                     UKŁAD 7402 (NOR)
+          +---+-+---+                           +---+-+---+
+    1A -- | 1 +-+ 14| -- VCC              1Y -- | 1 +-+ 14| -- VCC  <-- WYJŚCIE!
+    1B -- | 2     13| -- 4B               1A -- | 2     13| -- 4Y   <-- WEJŚCIE!
+    1Y -- | 3     12| -- 4A               1B -- | 3     12| -- 4B   <-- WEJŚCIE!
+    2A -- | 4     11| -- 4Y               2Y -- | 4     11| -- 4A
+    2B -- | 5     10| -- 3B               2A -- | 5     10| -- 3Y
+    2Y -- | 6      9| -- 3A               2B -- | 6      9| -- 3B
+   GND -- | 7      8| -- 3Y              GND -- | 7      8| -- 3A
+          +---------+                           +---------+
+
+        UKŁAD 7474 (DUAL D EDGE)              UKŁAD 7476 (DUAL JK MS)
+          +---+-+---+                           +---+-+---+
+  1~CLR --| 1 +-+ 14| -- VCC             1CLK --| 1 +-+ 16| -- 1K
+     1D --| 2     13| -- 2~CLR          1~PRE --| 2     15| -- 1Q
+   1CLK --| 3     12| -- 2D             1~CLR --| 3     14| -- 1~Q
+  1~PRE --| 4     11| -- 2CLK              1J --| 4     13| -- GND
+     1Q --| 5     10| -- 2~PRE            VCC --| 5     12| -- 2K
+    1~Q --| 6      9| -- 2Q              2CLK --| 6     11| -- 2Q
+    GND --| 7      8| -- 2~Q            2~PRE --| 7     10| -- 2~Q
+          +---------+                   2~CLR --| 8      9| -- 2J
+                                                +---------+
+  </pre>
+</section>
+
+<footer>
+  Teoria Układów Cyfrowych (TUC) — Ćwiczenie 3: Elementarne automaty sekwencyjne
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,88 @@
+{
+  "title": "Lab 4 — Zadanie 1: Wieża ciśnień (czysto na bramkach NAND/NOR/NOT bez przerzutników SR)",
+  "description": "Klasyczna realizacja Huffmana w kodzie Graya ze sklejeniami redundantnymi przeciw hazardowi statycznemu. Pamięć na pętlach sprzężenia Y1->y1 oraz Y2->y2.",
+  "inputs": {
+    "x1": "Z1",
+    "x2": "Z2"
+  },
+  "outputs": {
+    "P1": "OUT_P1.Y",
+    "P2": "OUT_P2.Y"
+  },
+  "panels": [
+    {
+      "panel_type": "35",
+      "id": "35",
+      "title_badge": "35 Z/Z"
+    },
+    {
+      "panel_type": "36W",
+      "id": "36W#1",
+      "title_badge": "36W #1",
+      "footer_title": "BRAMKI DLA Y1 (#1)",
+      "slots": [
+        { "slot": 1, "id": "G1", "gate": "NAND2", "label": "!x2*y2" },
+        { "slot": 2, "id": "G2", "gate": "NAND2", "label": "y1*x2" },
+        { "slot": 3, "id": "G3", "gate": "NAND2", "label": "y1*y2" },
+        { "slot": 4, "id": "GY1", "gate": "NAND3", "label": "Y1" }
+      ]
+    },
+    {
+      "panel_type": "36W",
+      "id": "36W#2",
+      "title_badge": "36W #2",
+      "footer_title": "BRAMKI DLA Y2 (#2)",
+      "slots": [
+        { "slot": 1, "id": "INV_Y1", "gate": "NOT", "label": "!y1" },
+        { "slot": 2, "id": "G5", "gate": "NAND2", "label": "!y1*x1" },
+        { "slot": 3, "id": "G6", "gate": "NAND2", "label": "y2*!x1" },
+        { "slot": 4, "id": "G7", "gate": "NAND2", "label": "!y1*y2" }
+      ]
+    },
+    {
+      "panel_type": "36W",
+      "id": "36W#3",
+      "title_badge": "36W #3",
+      "footer_title": "SUMA Y2 I POMPY (#3)",
+      "slots": [
+        { "slot": 1, "id": "GY2", "gate": "NAND3", "label": "Y2" },
+        { "slot": 2, "id": "OUT_P1", "gate": "NOR2", "label": "P1" },
+        { "slot": 3, "id": "NAND_P2", "gate": "NAND2", "label": "!(y1*y2)" },
+        { "slot": 4, "id": "OUT_P2", "gate": "NOT", "label": "P2" }
+      ]
+    }
+  ],
+  "nets": [
+    { "name": "x1", "from": "Z1.Z", "to": ["G5.B"], "color": "#d94e3b", "stage": "wejscia" },
+    { "name": "x1_bar", "from": "Z1.Z_bar", "to": ["G6.B"], "color": "#e67e22", "stage": "wejscia" },
+    { "name": "x2", "from": "Z2.Z", "to": ["G2.B"], "color": "#2e86de", "stage": "wejscia" },
+    { "name": "x2_bar", "from": "Z2.Z_bar", "to": ["G1.A"], "color": "#2980b9", "stage": "wejscia" },
+
+    { "name": "t1_a", "from": "G1.Y", "to": ["GY1.A"], "color": "#d35400", "stage": "logika" },
+    { "name": "t1_b", "from": "G2.Y", "to": ["GY1.B"], "color": "#e07a24", "stage": "logika" },
+    { "name": "t1_c", "from": "G3.Y", "to": ["GY1.C"], "color": "#f39c12", "stage": "logika" },
+
+    { "name": "t2_a", "from": "G5.Y", "to": ["GY2.A"], "color": "#16a085", "stage": "logika" },
+    { "name": "t2_b", "from": "G6.Y", "to": ["GY2.B"], "color": "#1abc9c", "stage": "logika" },
+    { "name": "t2_c", "from": "G7.Y", "to": ["GY2.C"], "color": "#27ae60", "stage": "logika" },
+
+    { "name": "y1", "from": "GY1.Y", "to": ["G2.A", "G3.A", "INV_Y1.A", "OUT_P1.A", "NAND_P2.A"], "color": "#c0392b", "stage": "logika" },
+    { "name": "y1_bar", "from": "INV_Y1.Y", "to": ["G5.A", "G7.A"], "color": "#d4ac0d", "stage": "logika" },
+    { "name": "y2", "from": "GY2.Y", "to": ["G1.B", "G3.B", "G6.A", "G7.B", "OUT_P1.B", "NAND_P2.B"], "color": "#8e44ad", "stage": "logika" },
+
+    { "name": "p2_raw", "from": "NAND_P2.Y", "to": ["OUT_P2.A"], "color": "#f1f5f9", "stage": "wyjscia" }
+  ],
+  "initial_switches": { "Z1": 0, "Z2": 0 },
+  "initial_state": { "GY1.Y": 0, "GY2.Y": 0 },
+  "test_sequence": [
+    { "x1": 0, "x2": 0, "expect": { "P1": 1, "P2": 0 }, "label": "Pusty: start P1" },
+    { "x1": 0, "x2": 1, "expect": { "P1": 1, "P2": 0 }, "label": "Rośnie pow. x2: P1 pracuje" },
+    { "x1": 1, "x2": 1, "expect": { "P1": 0, "P2": 0 }, "label": "Pełny (x1=1): stop P1" },
+    { "x1": 0, "x2": 1, "expect": { "P1": 0, "P2": 0 }, "label": "Opadanie: obie wyłączone" },
+    { "x1": 0, "x2": 0, "expect": { "P1": 0, "P2": 1 }, "label": "Pusty (x2=0): start P2" },
+    { "x1": 0, "x2": 1, "expect": { "P1": 0, "P2": 1 }, "label": "Rośnie pow. x2: P2 pracuje" },
+    { "x1": 1, "x2": 1, "expect": { "P1": 0, "P2": 0 }, "label": "Pełny (x1=1): stop P2" },
+    { "x1": 0, "x2": 1, "expect": { "P1": 0, "P2": 0 }, "label": "Opadanie: obie wyłączone" },
+    { "x1": 0, "x2": 0, "expect": { "P1": 1, "P2": 0 }, "label": "Powrót do P1" }
+  ]
+}

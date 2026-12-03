@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" width="100%" height="620" style="background:#ffffff; font-family: 'Segoe UI', -apple-system, Arial, sans-serif;">
+<defs>
+  <style>
+    .title { font-size: 16px; font-weight: bold; fill: #1d3557; }
+    .subtitle { font-size: 12px; fill: #457b9d; }
+    .sig-name { font-size: 13px; font-weight: bold; fill: #2b2d42; }
+    .sig-clk { stroke: #028090; stroke-width: 2.2; fill: none; }
+    .sig-d { stroke: #3a86ff; stroke-width: 2.2; fill: none; }
+    .sig-q-pos { stroke: #e63946; stroke-width: 2.5; fill: none; }
+    .sig-q-neg { stroke: #8338ec; stroke-width: 2.5; fill: none; }
+    .sig-q-lvl { stroke: #2a9d8f; stroke-width: 2.5; fill: none; }
+    .edge-line { stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 2,2; }
+    .note-hdr { font-size: 12px; font-weight: bold; fill: #1e293b; }
+    .note-txt { font-size: 10.5px; fill: #475569; }
+  </style>
+</defs>
+
+<!-- Naglowek -->
+<text x="30" y="32" class="title">Zadanie 2: Przerzutnik synchroniczny D &#8212; Wykresy czasowe rozpoznawania trybu wyzwalania</text>
+<text x="30" y="52" class="subtitle">Weryfikacja tryb&#243;w: wyzwalanie zboczem narastaj&#261;cym (Panel 38), zboczem opadaj&#261;cym oraz wyzwalanie poziomem</text>
+
+<!-- Osie czasu t0..t9 -->
+<line x1="180" y1="85" x2="180" y2="570" class="edge-line"/>
+<text x="180" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t0</text>
+<line x1="245" y1="85" x2="245" y2="570" class="edge-line"/>
+<text x="245" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t1</text>
+<line x1="310" y1="85" x2="310" y2="570" class="edge-line"/>
+<text x="310" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t2</text>
+<line x1="375" y1="85" x2="375" y2="570" class="edge-line"/>
+<text x="375" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t3</text>
+<line x1="440" y1="85" x2="440" y2="570" class="edge-line"/>
+<text x="440" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t4</text>
+<line x1="505" y1="85" x2="505" y2="570" class="edge-line"/>
+<text x="505" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t5</text>
+<line x1="570" y1="85" x2="570" y2="570" class="edge-line"/>
+<text x="570" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t6</text>
+<line x1="635" y1="85" x2="635" y2="570" class="edge-line"/>
+<text x="635" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t7</text>
+<line x1="700" y1="85" x2="700" y2="570" class="edge-line"/>
+<text x="700" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t8</text>
+<line x1="765" y1="85" x2="765" y2="570" class="edge-line"/>
+<text x="765" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t9</text>
+<text x="160" y="125" class="sig-name" text-anchor="end" style="fill:#028090;">C (zegar)</text>
+<polyline points="180,135 245,135 245,110 310,110 310,135 375,135 375,110 440,110 440,135 505,135 505,110 570,110 570,135 635,135 635,110 700,110 700,135 765,135" class="sig-clk"/>
+<text x="160" y="210" class="sig-name" text-anchor="end" style="fill:#3a86ff;">Wej&#347;cie D</text>
+<polyline points="180,225 280,225 280,195 345,195 345,225 410,225 410,195 475,195 475,225 520,225 520,195 625,195 625,225 765,225" class="sig-d"/>
+<text x="160" y="315" class="sig-name" text-anchor="end" style="fill:#e63946;">Q (zboczem &#8593;)</text>
+<polyline points="180,335 375,335 375,305 505,305 505,335 635,335 635,305 765,305" class="sig-q-pos"/>
+<text x="160" y="415" class="sig-name" text-anchor="end" style="fill:#8338ec;">Q (zboczem &#8595;)</text>
+<polyline points="180,430 310,430 310,400 440,400 440,430 570,430 570,400 765,400" class="sig-q-neg"/>
+<text x="160" y="515" class="sig-name" text-anchor="end" style="fill:#2a9d8f;">Q (poziomem)</text>
+<polyline points="180,530 280,530 280,500 410,500 410,530 520,530 520,500 765,500" class="sig-q-lvl"/>
+
+<rect x="785" y="85" width="295" height="495" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="800" y="112" class="note-hdr" style="fill:#1d3557;">Procedura rozpoznawania:</text>
+
+<text x="800" y="135" class="note-hdr" style="font-size:11px; fill:#028090;">1. Wyzwalanie poziomem vs zboczem:</text>
+<text x="800" y="152" class="note-txt">1. Wymu&#347; na wej&#347;ciu zegara sta&#322;e C = 1.</text>
+<text x="800" y="167" class="note-txt">2. Prze&#322;&#261;czaj wej&#347;cie D (0 &#8596; 1).</text>
+<text x="800" y="182" class="note-txt" fill="#334155;">&#8594; Je&#347;li dioda Q zmienia si&#281; wraz z D:</text>
+<text x="810" y="196" class="note-txt"><tspan font-weight="bold">wyzwalanie poziomem</tspan>.</text>
+<text x="800" y="211" class="note-txt" fill="#334155;">&#8594; Je&#347;li dioda Q nie reaguje: uk&#322;ad realizuje</text>
+<text x="810" y="225" class="note-txt"><tspan font-weight="bold">wyzwalanie zboczem</tspan>.</text>
+
+<text x="800" y="255" class="note-hdr" style="font-size:11px; fill:#028090;">2. Polaryzacja zbocza:</text>
+<text x="800" y="272" class="note-txt">1. Ustaw D=1 (gdy Q=0).</text>
+<text x="800" y="287" class="note-txt">2. Naci&#347;nij przycisk zegara C (0 &#8594; 1):</text>
+<text x="800" y="302" class="note-txt" fill="#334155;">&#8594; Zapalenie Q w momencie wci&#347;ni&#281;cia:</text>
+<text x="810" y="316" class="note-txt" fill="#e63946;"><tspan font-weight="bold">wyzwalanie zboczem narastaj&#261;cym (&#8593;)</tspan></text>
+<text x="810" y="330" class="note-txt">(cecha uk&#322;adu na <tspan font-weight="bold">Panelu 38</tspan>).</text>
+<text x="800" y="348" class="note-txt">3. Je&#347;li Q zapala si&#281; przy puszczeniu:</text>
+<text x="810" y="362" class="note-txt" fill="#8338ec;"><tspan font-weight="bold">wyzwalanie zboczem opadaj&#261;cym (&#8595;)</tspan>.</text>
+
+<rect x="795" y="420" width="275" height="150" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+<text x="805" y="442" font-size="11" font-weight="bold" fill="#1e40af;">Brak problemu &#8222;&#322;apania 1&#8221;:</text>
+<text x="805" y="462" class="note-txt">W przerzutniku D wej&#347;cie D steruje</text>
+<text x="805" y="477" class="note-txt">symetrycznie obiema ga&#322;&#281;ziami uk&#322;adu.</text>
+<text x="805" y="492" class="note-txt">Dlatego nie wyst&#281;puje w nim asymetryczne</text>
+<text x="805" y="507" class="note-txt">zjawisko &#8222;&#322;apania 1&#8221; i &#8222;&#322;apania 0&#8221;.</text>
+</svg>

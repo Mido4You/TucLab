@@ -1,0 +1,204 @@
+Ćwiczenie 4 Asynchroniczne automaty sekwencyjne
+
+Wprowadzenie
+Projekt dowolnego układu sekwencyjnego zaczyna się od podania warunków działania,
+obejmujących wszystkie możliwe sekwencje zmian na wejściach w czasie, wraz
+z odpowiadającymi im odpowiedziami wyjść układu. Klasyczny proces syntezy zawiera
+rozwiązanie następujących zdań: określenie liczby sygnałów wejść i wyjść, oraz liczby
+sygnałów dla zmiennych stanu definiujących blok pamięci, uzyskanie funkcji logicznych dla
+elementów pamięci i wyjść, konstrukcja układu w oparciu o dostępne elementy, testowanie
+prawidłowości działania całego układu w oparciu o program pracy.
+Liczba sygnałów wejściowych i wyjściowych jest określana wprost na podstawie tych
+elementów zmiennych, które wpływają na zachowanie układu (wejścia), oraz zachowania
+układu w wyniku tego wpływu (wyjścia). Aby uzyskać te liczby projektant musi znać
+szczegółowo cały program pracy, wszystkie stany stabilne i niestabilne układu. Układ jest
+w stanie stabilnym, jeżeli dla danego stanu wejść następny stan wewnętrzny układu jest taki
+sam jak stan bieżący. Stany niestabilne występują w wyniku zmian wejść i opisują
+tymczasowy stan układu podczas przejścia pomiędzy stanami stabilnymi.
+Minimalna liczba zmiennych stanu określana jest na podstawie liczby stanów stabilnych
+układu. Proces przypisywania kombinacji binarnych do stanów (kodowanie) może być
+złożony, oraz może okazać się krytyczną częścią projektu, gdyż niewłaściwe zakodowanie
+może spowodować niepożądane opóźnienia i złe działanie całego układu. W prawidłowym
+doborze kodowania pomaga graf przejść odpowiadający siatce stanów po redukcji, gdzie
+można pokazać wszelkie przejścia wymagające sąsiedztwa logicznego w konfiguracjach
+binarnych przypisanych stanom.
+Układy asynchroniczne można podzielić na dwie grupy: statyczne i dynamiczne. W układach
+statycznych wejścia mogą przyjmować dany stan logicznie na okres czasu o niezdefiniowanie
+długim trwaniu, i wiele z wejść może przyjmować w danym momencie czasu taki sam stan.
+Wejścia oddziałują na zachowanie układu tylko poprzez swoje przyjęte poziomy logiczne.
+W układach asynchronicznych dynamicznych wejścia podają tylko sygnały o charakterze
+impulsowym, w danej chwili czasu aktywne może być tylko jedno. Oddziaływanie takich
+wejść oznacza obserwacje zmian poziomów logicznych sygnałów. Ta druga grupa układów
+charakteryzuje się dużą podatnością na przekłamania, dlatego statyczne automaty
+
+asynchroniczne dominują w zastosowaniach i do nich ograniczone zostaną rozpatrywane
+zagadnienia.
+W układzie asynchronicznym każda zmiana sygnału wejściowego powoduje przejście
+pomiędzy stanami, więc konieczne jest nałożenie pewnych ograniczeń w stosunku do tego jak
+takie zmiany mogą wyglądać, kiedy występować i oddziaływać na układ. Te ograniczenia
+można sprowadzić do następujących zasad:
+a) w danej chwili czasy tylko jedno z wejść może zmienić swój stan,
+b) pomiędzy występującymi po sobie zmianami na wejściach musi upłynąć wystarczająco
+dużo czasu, aby układ mógł wypracować i osiągnąć nowy stan stabilny.
+Jeżeli zasady te zostaną złamane, może to doprowadzić do błędnego zachowania układu.
+Przy projektowaniu układów asynchronicznych należy wziąć pod uwagę problem hazardów.
+Zjawisko o charakterze chwilowego przekłamania w układzie kombinacyjnym, w przypadku
+wykorzystania jako część układu sekwencyjnego, może spowodować błędną interpretację
+zmian na wejściach – gdy przekłamania zostaną potraktowane jako regularne zmiany
+sygnałów wejściowych. Może to spowodować niewłaściwe przejście pomiędzy stanami
+wewnętrznymi układu, więc błąd przestaje być chwilowy, zamiast tego ulega
+zwielokrotnieniu i podtrzymaniu w czasie. Aby uniknąć takich sytuacji do opisu zmiennych
+stanu układów asynchronicznych stosuje się wyrażenia wolne od hazardu.
+Układ asynchroniczny zaczyna swoją pracę od stanu stabilnego i w ramach programu może
+przechodzić przez jeden lub więcej stanów niestabilnych zanim osiągnie następny stan
+stabilny. Stany wewnętrzne opisane są poprzez kombinacje binarne zmiennych stanu i przy
+ich przypisywaniu do stanów należy zadbać o to, aby przejścia pomiędzy stanami były
+sąsiednie logicznie, aby przy przejściu tylko jedna zmienna stanu zmieniała swój poziom
+logiczny. W przeciwnym przypadku mogą wystąpić warunki do wyścigów. Wyróżnia się dwa
+rodzaje wyścigów. Wyścig niekrytyczny powoduje, że mimo niewłaściwej ścieżki sterowania
+układ jednak dociera do pożądanego stanu stabilnego. W przypadku wyścigu krytycznego
+układ może osiągnąć niewłaściwy stan stabilny. Unikanie wyścigów jest jednym
+z najważniejszych elementów decydujących o przyjętym kodowaniu stanów wewnętrznych.
+Ten cel ma wyższy priorytet niż redukowanie złożoności układu, a cały proces jest nazywany
+kodowaniem wolnym od wyścigów.
+
+Metody
+W projektowaniu układów asynchronicznych stosuje się dwie metody. Pierwsza bazuje na
+siatkach przejść (metoda Huffmana), a druga wykorzystuje sekwencję zmian zachodzących
+w układzie, która prowadzi do Tablicy Kolejności Łączeń (TKŁ). Obie metody odwołują się
+do przedstawienia programu pracy w postaci wykresu czasowego albo grafu przejść.
+
+Metoda Huffmana obejmuje następujące etapy:
+a) Uzyskanie pierwotnej tablicy programu odpowiadającej warunkom pracy automatu
+b) Wykrycie i ewentualna redukcja stanów równoważnych, dla wszystkich typów
+równoważności
+c) Znalezienie stanów zgodnych i wszystkich możliwości ich redukcji, przeprowadzenie
+redukcji do wybranej struktury automatu (Moore’a lub Mealy’ego)
+d) Określenie liczby potrzebnych zmiennych stanu i kodowanie stanów wewnętrznych wolne
+od wyścigów
+e) Uzyskanie wolnych od hazardu wyrażeń dla zmiennych stanu lub funkcji wzbudzeń dla
+przerzutników, oraz wyrażeń dla wyjść.
+Metoda TKŁ prowadzi przez następujące kroki:
+a) Zbudowanie TKŁ
+b) Sprawdzenie rozwiązalności tablicy
+c) Jeżeli TKŁ jest nierozwiązalna, należy uczynić ją rozwiązalną poprzez dołożenie
+dodatkowych zmiennych stanu. Dodatkowe zmienne zmieniają swój stan w taktach, dla
+których miejsce trzeba dobrać tak, aby podzieliły tablicę na pewne regiony, w ramach których
+znajdą się wykryte stany sprzeczne.
+d) Stany logiczne dodatkowych zmiennych stanu kodują utworzone obszary, więc liczba tych
+zmiennych powinna być minimalna, a przypisane kombinacje sąsiednie logiczne w
+sąsiadujących ze sobą sekcjach.
+e) Dla tablicy rozwiązalnej na podstawie warunków działania i niedziałania dla wszystkich
+zmiennych stanu uzyskuje się zapis kanoniczny funkcji, do wykorzystania podczas realizacji
+na zadanych elementach logicznych.
+Ogólny model układu sekwencyjnego obejmuje część kombinacyjną oraz blok pamięci. W
+ramach bloku kombinacyjnego do konstrukcji układu można wykorzystać wszystkie
+standardowe elementy kombinacyjne, zazwyczaj są to bramki logiczne. Blok pamięci może
+być zrealizowany dzięki wykorzystaniu pętli sprzężenia zwrotnego wciąż na elementach
+kombinacyjnych, lub za pomocą elementów pamięci takich jak przerzutniki. Oba typy
+realizacji wymagają uzyskania definicji programu w postaci siatek Karnaugha, poprzez
+zastosowaną metodę Huffmanna lub TKŁ.
+W przypadku uzyskiwania wyrażeń minimalnych dla funkcji zmiennych stanu do realizacji
+bloku pamięci należy pamiętać o otrzymaniu postaci wolnych od hazardu, aby zapobiec
+przekłamaniom, które mogłyby doprowadzić do nieprzewidzianego programem działania. Z
+drugiej strony, ze względu na własności przerzutników, funkcje wzbudzeń zazwyczaj nie
+muszą zapobiegać hazardom.
+
+Realizacja
+Elementy dostępne do realizacji układu:
+a) przyciski (zadajniki) dla wejść,
+b) bramki logiczne,
+c) okablowanie
+d) diody sygnalizujące znajdują się zarówno przy przyciskach jak i przy wyjściach elementów
+logicznych, nie stosuje się więc dodatkowych zestawów dla pokazania stanu wyjść z układu,
+e) przerzutniki synchroniczne typu D lub JK, których asynchroniczne wejścia ustawiające
+i zerujące umożliwiają wykorzystanie ich jako układów asynchronicznych.
+
+Zadania do realizacji podczas ćwiczenia
+1. Zaprojektuj układ sterujący pracą zbiornika wieży ciśnień. Pompy P1 oraz P2 powinny
+załączać się na przemian (w danej chwili pracować może tylko jedna z nich), gdy poziom
+wody w zbiorniku spadnie poniżej poziomu czujnika x2 (czyli kiedy x2 = 0). Aktualnie
+pracująca pompa powinna się wyłączyć gdy poziom wody przekroczy czujnik x1 (kiedy
+x1 = 1). Należy założyć, że gdy pomy są włączone poziom wody wzrasta, a gdy żadna z pom
+nie pracuje, poziom wody opada.
+
+P1
+
+P2
+
+x1
+
+x2
+
+2. Zaprojektuj układ sterujący pracą dwóch pomp. Pompy P1 oraz P2 powinny załączać się na
+przemian (w danej chwili pracować może tylko jedna z nich), gdy poziom wody w zbiorniku
+wzrośnie powyżej poziomu czujnika x1 (czyli kiedy x1 = 1). Aktualnie pracująca pompa
+powinna się wyłączyć gdy poziom wody spadnie poniżej czujnika x2 (kiedy x2 = 0). Należy
+założyć, że gdy pomy są włączone poziom wody spada, a gdy żadna z pom nie pracuje,
+poziom wody wzrasta.
+
+x1
+
+x2
+
+P1
+
+P2
+
+3. Zaprojektuj układ sterujący działaniem silnika. Układ elektroniczny umożliwia ruch silnika
+w prawo (P=1), w lewo (L=1), oraz hamowanie (H=1). Działanie silnika zależy od stanu
+niestabilizowanych przycisków wejściowych (podających tylko impuls), odpowiednio xP, xL,
+oraz xH. Algorytm sterowania jest następujący:
+- naciśnięcie przycisku xP (xL) przy zatrzymanym silniku (H=1) powinno spowodować
+uruchomienie silnika w prawo PLH=100 (odpowiednio ruch w lewo PLH=010),
+- naciśnięcie przycisku innego niż xH podczas trwającego ruchu silnika nie powoduje żadnych
+zmian w pracy, jest ignorowane,
+- naciśnięcie przycisku xH podczas ruchu silnika powinno spowodować jego zatrzymanie,
+a jeżeli silnik jest zatrzymany, nie zmienia to jego stanu.
+4. Zbiornik mieszalnika farb wyposażony jest w trzy czujniki poziomu, odpowiednio x1, x2,
+oraz x3. Czujnik x1 umieszczony jest najwyżej, x2 pośrodku, a x3 najniżej. Czujniki działają
+binarnie – jeżeli mieszanka w zbiorniku znajduje się poniżej danego czujnika, to pokazuje on
+0, jeżeli mieszanka jest powyżej czujnika, to przekazywana przez niego wartość logiczna to 1.
+Farba uzyskiwana jest poprzez zmieszanie dwóch składników, dostarczanych przez zawory Z1
+oraz Z2. Mieszanie dokonywane jest za pomocą mieszadła M. Zbiornik opróżniany jest za
+pomocą odpływu O.
+Zaprojektować układ sterowania pracą zaworami doprowadzającymi składniki do mieszania
+farb, mieszadłem, oraz odpływem zgodnie z następującymi założeniami:
+- gdy zbiornik jest pusty (poziom mieszanki poniżej dolnego czujnika) następuje załączenie
+zaworu Z1 co prowadzi do otwarcia dopływu dla pierwszego składnika,
+- gdy poziom mieszanki osiągnie poziom środkowego czujnika, należy zamknąć zawór Z1,
+uruchomić mieszadło M, oraz otworzyć zawór Z2 dla drugiego składnika mieszanki,
+- gdy mieszanka osiągnie poziom górnego czujnika, należy zamknąć zawór Z2, zatrzymać
+mieszadło, oraz uruchomić odpływ O,
+- gdy poziom mieszanki w zbiorniku spadnie poniżej dolnego czujnika należy zakończyć
+opróżnianie mieszalnika. Następnie cykl pracy powinien się powtórzyć.
+5 Zbiornik wieży ciśnień jest w dwa czujniki poziomu, x1 oraz x2, przy czym x1 umieszczony
+jest wyżej a x2 niżej. Czujniki działają binarnie – jeżeli woda w zbiorniku znajduje się poniżej
+danego czujnika, to pokazuje on 0, jeżeli woda jest powyżej czujnika, to przekazywana przez
+niego wartość logiczna to 1. Zbiornik napełniany jest przy pomocy dwóch pomp, P1 oraz P2.
+Odpływ ze zbiornika jest stały, nie podlega sterowaniu, jego wydajność jest mniejsza niż
+pomp (jeżeli którakolwiek z pomp pracuje, to poziom wody w zbiorniku wzrasta).
+Zaprojektować układ sterowania pracą pomp zgodnie z następującymi założeniami:
+- załączenie danej pompy może nastąpić tylko wtedy gdy poziom wody w zbiorniku znajduje
+się poniżej dolnego czujnika (zbiornik jest pusty),
+
+- aktualnie pracująca pompa powinna się wyłączyć w przypadku gdy poziom wody
+w zbiorniku przekroczy poziom górnego czujnika (zbiornik został napełniony),
+- gdy podczas napełniania poziom wody przekroczy poziom dolnego czujnika, aktualnie
+pracująca pompa powinna się wyłączyć, i jednocześnie powinna się załączyć druga pompa.
+Podczas następnej fazy napełniania kolejność załączania pomp powinna zostać odwrócona.
+6. System wentylacji wyposażony jest w dwa wentylatory, załączane i wyłączane dwoma
+przyciskami niestabilizowanymi, x1 oraz x2. x1 odpowiada za załączenie wentylacji na
+odpowiednim stopniu, za x2 wyłączenie.
+Zaprojektować układ sterowania wentylacją zgodnie z następującymi założeniami:
+- jednokrotne naciśnięcie przycisku x1 powoduje załączenie pierwszego wentylatora (pierwszy
+stopnień),
+- drugie naciśnięcie przycisku x1 powoduje załączenie drugiego wentylatora (drugi stopień),
+- po osiągnięciu drugiego stopnia działania wentylacji, kolejne naciśnięcia przycisku x1 są
+ignorowane,
+- jeżeli żaden wentylator nie pracuje, naciśnięcie przycisku x2 nie powoduje żadnych zmian
+w pracy układu,
+- jeżeli wentylacja została włączona, naciśnięcie przycisku x2 powoduje jej wyłączenie,
+niezależnie od tego czy pracowała na pierwszym czy drugim stopniu.
+
+

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TUC Ćwiczenie 6 — Zadanie 4 (Pełny 1-bitowy subtraktor)</title>
+  <style>
+    :root { --bg:#0b1120; --card:#1e293b; --border:#334155; --accent:#38bdf8; --green:#22c55e; --red:#ef4444; --amber:#f59e0b; --text:#f8fafc; --muted:#94a3b8; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:'Segoe UI',system-ui,sans-serif; }
+    body { background:var(--bg); color:var(--text); padding:20px; line-height:1.55; }
+    header { max-width:1380px; margin:0 auto 18px; border-bottom:2px solid var(--border); padding-bottom:14px; }
+    h1 { font-size:1.7rem; color:var(--accent); margin-bottom:6px; }
+    .subtitle { color:var(--muted); font-size:0.95rem; }
+    .variant-bar { max-width:1380px; margin:0 auto 18px; display:flex; gap:10px; flex-wrap:wrap; }
+    .v-btn { background:var(--card); color:var(--muted); border:1px solid var(--border); padding:10px 16px; border-radius:10px; cursor:pointer; font-weight:700; font-size:0.92rem; transition:0.16s; }
+    .v-btn:hover { background:#283549; color:var(--text); }
+    .v-btn.active { background:var(--accent); color:#0b1120; border-color:var(--accent); }
+    .main-wrap { max-width:1380px; margin:0 auto; display:flex; flex-direction:column; gap:20px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; box-shadow:0 8px 20px rgba(0,0,0,0.28); }
+    .card h2 { font-size:1.22rem; color:var(--accent); border-bottom:1px solid var(--border); padding-bottom:8px; margin-bottom:14px; }
+    .grid-board { display:grid; grid-template-columns:2.15fr 1fr; gap:18px; align-items:start; }
+    @media (max-width:1120px) { .grid-board { grid-template-columns:1fr; } }
+    .sim-bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; background:#0f172a; border:1px solid var(--border); padding:12px 14px; border-radius:10px; margin-bottom:12px; }
+    .sim-controls { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+    .btn { border:none; border-radius:7px; padding:8px 13px; font-weight:700; cursor:pointer; font-size:0.86rem; }
+    .btn-0 { background:#334155; color:#e2e8f0; }
+    .btn-1 { background:#22c55e; color:#052e16; }
+    .btn-step { background:#a855f7; color:white; }
+    .btn-ghost { background:#1e293b; color:#cbd5e1; border:1px solid #475569; }
+    .status-strip { display:flex; gap:18px; flex-wrap:wrap; align-items:center; font-size:0.92rem; background:#0f172a; padding:10px 14px; border-radius:8px; margin-bottom:12px; border-left:4px solid var(--accent); }
+    svg#boardSvg { width:100%; height:auto; display:block; background:#111827; border-radius:10px; border:1px solid #334155; user-select:none; }
+    .wire-list { max-height:530px; overflow-y:auto; display:flex; flex-direction:column; gap:6px; padding-right:4px; }
+    .wire-item { display:flex; align-items:flex-start; gap:10px; padding:8px 10px; border-radius:8px; background:#0f172a; border:1px solid #263244; cursor:pointer; font-size:0.83rem; }
+    .wire-item:hover { border-color:var(--accent); background:#162235; }
+    .wire-item.active { border-color:#facc15; background:rgba(250,204,21,0.12); }
+    .wire-dot { width:13px; height:13px; border-radius:50%; flex-shrink:0; margin-top:3px; border:2px solid rgba(255,255,255,0.4); }
+    .wire-num { font-weight:800; color:var(--accent); min-width:22px; }
+    .note-box { background:rgba(245,158,11,0.1); border-left:4px solid var(--amber); padding:10px 13px; border-radius:8px; font-size:0.86rem; color:#fde68a; margin-top:10px; }
+    table.tbl { width:100%; border-collapse:collapse; margin:10px 0; font-size:0.86rem; }
+    table.tbl th, table.tbl td { border:1px solid var(--border); padding:6px 8px; text-align:center; }
+    table.tbl th { background:#0f172a; color:var(--accent); }
+    table.tbl tr.active-row { background:rgba(56,189,248,0.22); font-weight:700; }
+    code { background:#0f172a; padding:1px 5px; border-radius:4px; color:#38bdf8; font-family:monospace; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Ćwiczenie 6 — Zadanie 4: Pełny 1-bitowy subtraktor (FS: A - B - Bin)</h1>
+  <p class="subtitle">Wybierz wariant: z Modułu 47A + 1x NOT (najszybszy), na 2 tablicach NAND (bez dodatkowego NOT) lub na 2 tablicach NOR.</p>
+</header>
+
+<div class="variant-bar">
+  <button class="v-btn active" onclick="setVar('47A', this)">4A: Moduł 47A + 1x NOT</button>
+  <button class="v-btn" onclick="setVar('NAND', this)">4B: Bramki NAND (2 tablice)</button>
+  <button class="v-btn" onclick="setVar('NOR', this)">4C: Bramki NOR (2 tablice)</button>
+</div>
+
+<div class="main-wrap">
+  <div class="card">
+    <h2 id="title-h2">4A: Pełny 1-bitowy subtraktor z Modułu 47A + NOT</h2>
+    <div class="sim-bar">
+      <div class="sim-controls">
+        <button id="btn-a" class="btn btn-0" onclick="tog('A')">Z1 (A) = 0</button>
+        <button id="btn-b" class="btn btn-0" onclick="tog('B')">Z2 (B) = 0</button>
+        <button id="btn-c" class="btn btn-0" onclick="tog('C')">Z3 (Bin) = 0</button>
+      </div>
+      <div class="sim-controls">
+        <button class="btn btn-step" onclick="stepWire(-1)">◀ Poprzedni</button>
+        <button class="btn btn-step" onclick="stepWire(1)">Następny kabelek ▶</button>
+        <button class="btn btn-ghost" onclick="clearFocus()">Pokaż wszystkie</button>
+      </div>
+    </div>
+
+    <div class="status-strip" id="status-strip"></div>
+
+    <div class="grid-board">
+      <div><svg id="boardSvg" viewBox="0 0 1120 600" xmlns="http://www.w3.org/2000/svg"></svg></div>
+      <div>
+        <h3 style="margin-top:0;">Kabelki krok po kroku (<span id="w-cnt">0</span> połączeń)</h3>
+        <div class="wire-list" id="wire-list"></div>
+        <div id="tip-box" class="note-box"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Tabela prawdy pełnego 1-bitowego subtraktora</h2>
+    <table class="tbl" id="tt-tbl"></table>
+  </div>
+</div>
+
+<script>
+let varKey = '47A';
+const inp = { A:0, B:0, C:0 };
+let focusWire = null;
+const SOCK = {};
+function reg(k,x,y){ SOCK[k]={x,y}; }
+function tog(k){ inp[k]=1-inp[k]; render(); }
+function setVar(k, btn){
+  varKey = k; focusWire = null;
+  document.querySelectorAll('.v-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+function stepWire(d){
+  const wires = getWires();
+  if(focusWire===null) focusWire = d>0 ? 1 : wires.length;
+  else { focusWire += d; if(focusWire<1) focusWire=wires.length; if(focusWire>wires.length) focusWire=1; }
+  render();
+}
+function clearFocus(){ focusWire=null; render(); }
+
+function getWires(){
+  if(varKey==='47A') return [
+    { id:1, color:'#38bdf8', from:'P35.Z1', to:'P47A.A0', desc:'Z1 (A) → 47A A0' },
+    { id:2, color:'#22c55e', from:'P35.Z2N', to:'P47A.B0', desc:'Z2̅ (zanegowane B!) → 47A B0' },
+    { id:3, color:'#f59e0b', from:'P35.Z3N', to:'P47A.C0', desc:'Z3̅ (zanegowane Bin!) → 47A C0' },
+    { id:4, color:'#64748b', from:'P47A.GND', to:'P47A.A1', desc:'Stałe 0 → A1..A3 oraz B1..B3' },
+    { id:5, color:'#ef4444', from:'P47A.S1', to:'P38.NOTI', desc:'47A S1 (B̅out) → wejście wolnej bramki NOT (na panelu 38 lub 37) → wyjście NOT to Bout! (D jest na S0)' }
+  ];
+  if(varKey==='NAND') return [
+    { id:1, color:'#38bdf8', from:'P35.Z1', to:'T1.G1.A', desc:'Z1 (A) → T1.B1 wejście A' },
+    { id:2, color:'#22c55e', from:'P35.Z2', to:'T1.G1.B', desc:'Z2 (B) → T1.B1 wejście B' },
+    { id:3, color:'#38bdf8', from:'P35.Z1', to:'T1.G2.A', desc:'Z1 (A) → T1.B2 wejście A' },
+    { id:4, color:'#a855f7', from:'T1.G1.Y', to:'T1.G2.B', desc:'T1.B1 → T1.B2 wejście B' },
+    { id:5, color:'#22c55e', from:'P35.Z2', to:'T1.G3.A', desc:'Z2 (B) → T1.B3 wejście A' },
+    { id:6, color:'#a855f7', from:'T1.G1.Y', to:'T1.G3.B', desc:'T1.B1 → T1.B3 wejście B' },
+    { id:7, color:'#06b6d4', from:'T1.G2.Y', to:'T1.G4.A', desc:'T1.B2 → T1.B4 wejście 1' },
+    { id:8, color:'#06b6d4', from:'T1.G3.Y', to:'T1.G4.B', desc:'T1.B3 → T1.B4 wejście 2 (wolne 3,4 na +5V)' },
+    { id:9, color:'#eab308', from:'T1.G4.Y', to:'T1.G5.A', desc:'T1.B4 → T1.B5 wejście 1' },
+    { id:10, color:'#f59e0b', from:'P35.Z3', to:'T1.G5.B', desc:'Z3 (Bin) → T1.B5 wejście 2 (wolne 3,4 na +5V)' },
+    { id:11, color:'#ec4899', from:'T1.G4.Y', to:'T2.G1.A', desc:'T1.B4 → T2.B1 wejście A' },
+    { id:12, color:'#ec4899', from:'T1.G5.Y', to:'T2.G1.B', desc:'T1.B5 → T2.B1 wejście B' },
+    { id:13, color:'#f59e0b', from:'P35.Z3', to:'T2.G2.A', desc:'Z3 (Bin) → T2.B2 wejście A' },
+    { id:14, color:'#ec4899', from:'T1.G5.Y', to:'T2.G2.B', desc:'T1.B5 → T2.B2 wejście B' },
+    { id:15, color:'#84cc16', from:'T2.G1.Y', to:'T2.G3.A', desc:'T2.B1 → T2.B3 wejście A' },
+    { id:16, color:'#84cc16', from:'T2.G2.Y', to:'T2.G3.B', desc:'T2.B2 → T2.B3 wejście B → WYJŚCIE D (różnica) na T2.B3!' },
+    { id:17, color:'#ef4444', from:'T1.G3.Y', to:'T2.G4.A', desc:'T1.B3 → T2.B4 wejście 1 (zmiana względem sumatora!)' },
+    { id:18, color:'#ef4444', from:'T2.G2.Y', to:'T2.G4.B', desc:'T2.B2 → T2.B4 wejście 2 (wolne 3,4 na +5V) → WYJŚCIE Bout na T2.B4!' }
+  ];
+  return [
+    { id:1, color:'#38bdf8', from:'P35.Z1N', to:'T1.G1.A', desc:'Z1̅ (A̅!) → T1.B1 wejście A (podajemy A̅ zamiast A!)' },
+    { id:2, color:'#22c55e', from:'P35.Z2', to:'T1.G1.B', desc:'Z2 (B) → T1.B1 wejście B' },
+    { id:3, color:'#38bdf8', from:'P35.Z1N', to:'T1.G2.A', desc:'Z1̅ (A̅) → T1.B2 wejście A' },
+    { id:4, color:'#a855f7', from:'T1.G1.Y', to:'T1.G2.B', desc:'T1.B1 → T1.B2 wejście B' },
+    { id:5, color:'#22c55e', from:'P35.Z2', to:'T1.G3.A', desc:'Z2 (B) → T1.B3 wejście A' },
+    { id:6, color:'#a855f7', from:'T1.G1.Y', to:'T1.G3.B', desc:'T1.B1 → T1.B3 wejście B' },
+    { id:7, color:'#06b6d4', from:'T1.G2.Y', to:'T1.G4.A', desc:'T1.B2 → T1.B4 wejście 1' },
+    { id:8, color:'#06b6d4', from:'T1.G3.Y', to:'T1.G4.B', desc:'T1.B3 → T1.B4 wejście 2 (wolne 3,4 na 0V)' },
+    { id:9, color:'#eab308', from:'T1.G4.Y', to:'T1.G5.A', desc:'T1.B4 → T1.B5 wejście 1' },
+    { id:10, color:'#f59e0b', from:'P35.Z3', to:'T1.G5.B', desc:'Z3 (Bin) → T1.B5 wejście 2 (wolne 3,4 na 0V)' },
+    { id:11, color:'#ec4899', from:'T1.G4.Y', to:'T2.G1.A', desc:'T1.B4 → T2.B1 wejście A' },
+    { id:12, color:'#ec4899', from:'T1.G5.Y', to:'T2.G1.B', desc:'T1.B5 → T2.B1 wejście B' },
+    { id:13, color:'#f59e0b', from:'P35.Z3', to:'T2.G2.A', desc:'Z3 (Bin) → T2.B2 wejście A' },
+    { id:14, color:'#ec4899', from:'T1.G5.Y', to:'T2.G2.B', desc:'T1.B5 → T2.B2 wejście B' },
+    { id:15, color:'#84cc16', from:'T2.G1.Y', to:'T2.G3.A', desc:'T2.B1 → T2.B3 wejście A' },
+    { id:16, color:'#84cc16', from:'T2.G2.Y', to:'T2.G3.B', desc:'T2.B2 → T2.B3 wejście B (daje D̅)' },
+    { id:17, color:'#84cc16', from:'T2.G3.Y', to:'T2.G5.A', desc:'T2.B3 (D̅) → T2.B5 (4-wej. NOR, wej. 1; pozostałe na 0V) → WYJŚCIE D na T2.B5!' },
+    { id:18, color:'#ef4444', from:'T1.G1.Y', to:'T2.G4.A', desc:'T1.B1 → T2.B4 wejście 1' },
+    { id:19, color:'#ef4444', from:'T1.G5.Y', to:'T2.G4.B', desc:'T1.B5 → T2.B4 wejście 2 (wolne 3,4 na 0V) → WYJŚCIE Bout na T2.B4!' }
+  ];
+}
+
+function render(){
+  ['A','B','C'].forEach((k,i)=>{
+    const id = ['btn-a','btn-b','btn-c'][i];
+    const lbl = ['Z1 (A)','Z2 (B)','Z3 (Bin)'][i];
+    const b = document.getElementById(id);
+    b.textContent = `${lbl} = ${inp[k]}`;
+    b.className = 'btn ' + (inp[k] ? 'btn-1' : 'btn-0');
+  });
+
+  const D = inp.A ^ inp.B ^ inp.C;
+  const Bout = ((1-inp.A) & inp.B) | (inp.C & (1-(inp.A ^ inp.B)));
+  document.getElementById('status-strip').innerHTML =
+    `<span>Wejścia: <code>A=${inp.A}</code>, <code>B=${inp.B}</code>, <code>Bin=${inp.C}</code></span>` +
+    `<span>Różnica: <strong style="color:#22c55e;">D = ${D}</strong></span>` +
+    `<span>Pożyczka: <strong style="color:#ef4444;">Bout = ${Bout}</strong></span>`;
+
+  const titles = {
+    '47A': '4A: Pełny 1-bitowy subtraktor z Modułu 47A + 1x NOT',
+    'NAND': '4B: Pełny 1-bitowy subtraktor na 9 bramkach NAND (2 tablice)',
+    'NOR': '4C: Pełny 1-bitowy subtraktor na 10 bramkach NOR (2 tablice)'
+  };
+  document.getElementById('title-h2').textContent = titles[varKey];
+  document.getElementById('tip-box').innerHTML = varKey==='47A'
+    ? '<strong>Wskazówka:</strong> Ponieważ <code>A + B̅ + B̅in = 2 + (A - B - Bin)</code>, na <code>S0</code> jest od razu <code>D</code>, a <code>S1</code> przez pojedynczy inwerter NOT daje <code>Bout</code>!'
+    : (varKey==='NAND'
+      ? '<strong>Wskazówka (NAND):</strong> Jedyna zmiana względem sumatora z Zad. 3 to wejścia ostatniej bramki <code>T2.B4</code>: zamiast (T1.B1, T1.B5) podpinasz (<strong>T1.B3, T2.B2</strong>).'
+      : '<strong>Wskazówka (NOR):</strong> Używamy tego samego układu co w Zad. 3, ale na wejście A podajemy <code>Z1̅ (A̅)</code>. Dzięki temu <code>T2.B4</code> daje od razu <code>Bout</code>, a 10. bramka <code>T2.B5</code> odwraca <code>D̅ → D</code>.');
+
+  const svg = document.getElementById('boardSvg');
+  Object.keys(SOCK).forEach(k=>delete SOCK[k]);
+  let out = '';
+  const sock=(k,x,y)=>{ reg(k,x,y); return `<circle cx="${x}" cy="${y}" r="6" fill="#334155" stroke="#94a3b8" stroke-width="2"/><circle cx="${x}" cy="${y}" r="2" fill="#0f172a"/>`; };
+  const led=(x,y,v)=>`<circle cx="${x}" cy="${y}" r="4.5" fill="${v?'#ef4444':'#22c55e'}" stroke="#0f172a" stroke-width="1.2"/>`;
+
+  // Panel 35
+  out += `<rect x="16" y="16" width="230" height="568" rx="8" fill="#e5e7eb" stroke="#94a3b8" stroke-width="2"/>`;
+  out += `<rect x="16" y="16" width="68" height="30" fill="#16a34a"/><text x="50" y="37" text-anchor="middle" fill="#fff" font-weight="800" font-size="16">35</text>`;
+  out += `<rect x="16" y="554" width="230" height="30" fill="#16a34a"/><text x="131" y="574" text-anchor="middle" fill="#fff" font-weight="800" font-size="11">ZADAJNIKI</text>`;
+  const zs = [{k:'Z1',v:inp.A,l:'Z1 (A)'},{k:'Z2',v:inp.B,l:'Z2 (B)'},{k:'Z3',v:inp.C,l:'Z3 (Bin)'}];
+  zs.forEach((z,i)=>{
+    const y = 110 + i*110;
+    out += `<rect x="38" y="${y-16}" width="34" height="38" rx="4" fill="#16a34a" stroke="#0f172a"/><text x="55" y="${y+8}" text-anchor="middle" fill="#fff" font-weight="800">Z</text>`;
+    out += `<text x="82" y="${y-4}" fill="#0f172a" font-size="11" font-weight="800">${z.l}</text>` + led(175,y-8,z.v) + sock('P35.'+z.k, 205, y-8);
+    out += `<text x="82" y="${y+18}" fill="#475569" font-size="11" font-weight="800">${z.k}̅</text>` + led(175,y+16,1-z.v) + sock('P35.'+z.k+'N', 205, y+16);
+  });
+
+  if(varKey==='47A'){
+    out += `<rect x="310" y="16" width="490" height="568" rx="8" fill="#e5e7eb" stroke="#94a3b8" stroke-width="2"/>`;
+    out += `<rect x="310" y="16" width="80" height="32" fill="#1e293b"/><text x="350" y="38" text-anchor="middle" fill="#fff" font-weight="800" font-size="16">47A</text>`;
+    out += sock('P47A.GND', 355, 440) + `<text x="369" y="444" fill="#15803d" font-weight="800" font-size="12">0</text>`;
+    out += `<rect x="525" y="120" width="110" height="320" rx="4" fill="#fde047" stroke="#0f172a" stroke-width="2.5"/>`;
+    out += `<text x="580" y="280" text-anchor="middle" fill="#0f172a" font-weight="800" font-size="14">SUMATOR 47A</text>`;
+    out += sock('P47A.A0', 460, 145) + `<text x="430" y="149" fill="#0f172a" font-weight="800" font-size="12">A0</text>` + led(508,145,inp.A);
+    out += sock('P47A.A1', 460, 180) + `<text x="410" y="184" fill="#475569" font-weight="700" font-size="10">A1..B3=0</text>`;
+    out += sock('P47A.B0', 460, 305) + `<text x="430" y="309" fill="#0f172a" font-weight="800" font-size="12">B0</text>` + led(508,305,1-inp.B);
+    out += led(580, 456, 1-inp.C) + sock('P47A.C0', 580, 488) + `<text x="596" y="492" fill="#0f172a" font-weight="800" font-size="12">C0</text>`;
+    out += led(652, 215, D) + sock('P47A.S0', 690, 215) + `<text x="706" y="219" fill="#0f172a" font-weight="800" font-size="13">S0 = D (${D})</text>`;
+    out += led(652, 265, 1-Bout) + sock('P47A.S1', 690, 265) + `<text x="706" y="269" fill="#0f172a" font-weight="800" font-size="12">S1 (B̅out)</text>`;
+
+    // NOT block from module 38
+    out += `<rect x="830" y="180" width="260" height="190" rx="8" fill="#e5e7eb" stroke="#94a3b8" stroke-width="2"/>`;
+    out += `<rect x="830" y="180" width="58" height="28" fill="#0f766e"/><text x="859" y="199" text-anchor="middle" fill="#fff" font-weight="800" font-size="13">38</text>`;
+    out += `<polygon points="935,245 935,295 980,270" fill="#fde047" stroke="#0f172a" stroke-width="2"/>`;
+    out += `<circle cx="986" cy="270" r="5" fill="#e5e7eb" stroke="#0f172a" stroke-width="2"/>`;
+    out += sock('P38.NOTI', 895, 270) + led(1005, 270, Bout) + sock('P38.NOTO', 1025, 270);
+    out += `<text x="960" y="325" text-anchor="middle" fill="#0f172a" font-weight="800" font-size="13">Bout = ${Bout}</text>`;
+  } else {
+    const fn = varKey==='NAND' ? ((...a)=>a.every(x=>x===1)?0:1) : ((...a)=>a.some(x=>x===1)?0:1);
+    const aIn = varKey==='NAND' ? inp.A : (1-inp.A);
+    const b1 = fn(aIn, inp.B), b2 = fn(aIn, b1), b3 = fn(inp.B, b1), b4 = fn(b2, b3), b5 = fn(b4, inp.C);
+    const t2b1 = fn(b4, b5), t2b2 = fn(inp.C, b5), t2b3 = fn(t2b1, t2b2);
+    const t2b4 = varKey==='NAND' ? fn(b3, t2b2) : fn(b1, b5);
+    const t2b5 = varKey==='NAND' ? 0 : fn(t2b3);
+    const vals = { T1:[b1,b2,b3,b4,b5], T2:[t2b1,t2b2,t2b3,t2b4,t2b5] };
+
+    ['T1','T2'].forEach((tKey, ti)=>{
+      const bx = 285 + ti*415;
+      out += `<rect x="${bx}" y="16" width="390" height="568" rx="8" fill="#e5e7eb" stroke="#94a3b8" stroke-width="2"/>`;
+      out += `<rect x="${bx}" y="554" width="390" height="30" fill="#1e3a8a"/><text x="${bx+195}" y="574" text-anchor="middle" fill="#fff" font-weight="800" font-size="12">TABLICA ${ti+1}: BRAMKI ${varKey}</text>`;
+      for(let g=1; g<=5; g++){
+        const gy = 70 + (g-1)*96;
+        const is4 = g>=4;
+        out += `<rect x="${bx+160}" y="${gy-22}" width="64" height="${is4?56:44}" rx="6" fill="#fde047" stroke="#0f172a" stroke-width="2"/>`;
+        out += `<circle cx="${bx+229}" cy="${gy+2}" r="4.5" fill="#e5e7eb" stroke="#0f172a" stroke-width="1.5"/>`;
+        out += `<text x="${bx+192}" y="${gy+6}" text-anchor="middle" fill="#0f172a" font-weight="800" font-size="11">B${g}</text>`;
+        out += sock(`${tKey}.G${g}.A`, bx+125, gy-10) + sock(`${tKey}.G${g}.B`, bx+125, gy+12);
+        out += led(bx+250, gy+2, vals[tKey][g-1]) + sock(`${tKey}.G${g}.Y`, bx+280, gy+2);
+        if(tKey==='T2' && g===3 && varKey==='NAND') out += `<text x="${bx+295}" y="${gy+6}" fill="#0f172a" font-weight="800" font-size="12">D = ${D}</text>`;
+        if(tKey==='T2' && g===4) out += `<text x="${bx+295}" y="${gy+6}" fill="#0f172a" font-weight="800" font-size="12">Bout = ${Bout}</text>`;
+        if(tKey==='T2' && g===5 && varKey==='NOR') out += `<text x="${bx+295}" y="${gy+6}" fill="#0f172a" font-weight="800" font-size="12">D = ${D}</text>`;
+      }
+    });
+  }
+
+  const wires = getWires();
+  wires.forEach((w, idx)=>{
+    const p1=SOCK[w.from], p2=SOCK[w.to];
+    if(!p1 || !p2) return;
+    const isFoc = focusWire===w.id;
+    const op = focusWire===null ? 0.85 : (isFoc ? 1 : 0.12);
+    const sw = isFoc ? 4.2 : 2.3;
+    const mx = (p1.x+p2.x)/2 + (idx%3 - 1)*14;
+    out += `<path d="M ${p1.x} ${p1.y} C ${mx} ${p1.y}, ${mx} ${p2.y}, ${p2.x} ${p2.y}" fill="none" stroke="${w.color}" stroke-width="${sw}" opacity="${op}" stroke-linecap="round"/>`;
+  });
+  svg.innerHTML = out;
+
+  document.getElementById('w-cnt').textContent = wires.length;
+  const wl = document.getElementById('wire-list');
+  wl.innerHTML = '';
+  wires.forEach(w=>{
+    const d = document.createElement('div');
+    d.className = 'wire-item' + (focusWire===w.id ? ' active' : '');
+    d.innerHTML = `<span class="wire-dot" style="background:${w.color};"></span><span class="wire-num">${w.id}.</span><span>${w.desc}</span>`;
+    d.onclick = () => { focusWire = (focusWire===w.id ? null : w.id); render(); };
+    wl.appendChild(d);
+  });
+
+  let rows = '<thead><tr><th>A</th><th>B</th><th>Bin</th><th>D</th><th>Bout</th></tr></thead><tbody>';
+  for(let a=0;a<2;a++) for(let b=0;b<2;b++) for(let c=0;c<2;c++){
+    const rd=a^b^c, rb=((1-a)&b)|(c&(1-(a^b)));
+    rows += `<tr class="${a===inp.A&&b===inp.B&&c===inp.C?'active-row':''}"><td>${a}</td><td>${b}</td><td>${c}</td><td>${rd}</td><td>${rb}</td></tr>`;
+  }
+  document.getElementById('tt-tbl').innerHTML = rows + '</tbody>';
+}
+render();
+</script>
+</body>
+</html>

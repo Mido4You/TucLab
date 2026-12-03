@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 420" width="100%" height="420" style="background:#ffffff; font-family: 'Segoe UI', -apple-system, Arial, sans-serif;">
+<defs>
+  <style>
+    .wire { stroke: #2b2d42; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-thin { stroke: #4a5568; stroke-width: 1.5; fill: none; }
+    .chip { stroke: #1d3557; stroke-width: 2.5; fill: #f8fafc; rx: 8; ry: 8; }
+    .chip-hdr { fill: #1d3557; font-size: 15px; font-weight: bold; text-anchor: middle; }
+    .chip-sub { fill: #64748b; font-size: 11px; text-anchor: middle; }
+    .pin-label { font-size: 11px; font-weight: 600; fill: #334155; }
+    .pin-label-r { font-size: 11px; font-weight: 600; fill: #334155; text-anchor: end; }
+    .gate { stroke: #1d3557; stroke-width: 2.2; fill: #f1faee; }
+    .gate-xor { stroke: #457b9d; stroke-width: 2.2; fill: #f1faee; }
+    .bubble { stroke: #1d3557; stroke-width: 2; fill: #ffffff; }
+    .gate-label { font-size: 10px; font-weight: bold; fill: #1d3557; }
+    .title { font-size: 16px; font-weight: bold; fill: #1d3557; }
+    .subtitle { font-size: 12px; fill: #64748b; }
+    .dot { fill: #1d3557; }
+    .out-label { font-size: 14px; font-weight: bold; fill: #e63946; }
+  </style>
+</defs>
+<text x="25" y="32" class="title">Zadanie 1: Wariant alternatywny na bramkach logicznych (1x XOR + NAND-2)</text>
+<text x="25" y="52" class="subtitle">Detekcja nierówności: Y = (A1 &#8800; B1) + (A0 &#8800; B0) = (A1 &#8853; B1) + (A0 &#8853; B0)</text>
+<text x="40" y="105" class="pin-label" style="font-size:13px;">A1</text>
+<text x="40" y="125" class="pin-label" style="font-size:13px;">B1</text>
+<line x1="70" y1="100" x2="140" y2="100" class="wire"/>
+<line x1="70" y1="120" x2="140" y2="120" class="wire"/>
+<circle cx="70" cy="100" r="3" class="dot"/>
+<circle cx="70" cy="120" r="3" class="dot"/>
+
+    <g>
+      <path d="M 133 85 Q 145 110 133 135" class="wire"/>
+      <path d="M 140 85 Q 152 110 140 135 Q 175 133 192 110 Q 175 87 140 85 Z" class="gate-xor"/>
+      <text x="158" y="114" class="gate-label">XOR1</text>
+    </g><line x1="196" y1="110" x2="380" y2="110" class="wire" style="stroke:#457b9d; stroke-width:2.2;"/>
+<text x="240" y="102" style="font-size:11px; fill:#457b9d; font-weight:bold;">u = A1 &#8853; B1</text>
+<text x="40" y="215" class="pin-label" style="font-size:13px;">A0</text>
+<text x="40" y="235" class="pin-label" style="font-size:13px;">~B0</text>
+<line x1="70" y1="215" x2="140" y2="215" class="wire"/>
+<line x1="70" y1="235" x2="140" y2="235" class="wire"/>
+<circle cx="70" cy="215" r="3" class="dot"/>
+<circle cx="70" cy="235" r="3" class="dot"/>
+
+    <g>
+      <path d="M 140 200 h 25 a 25 25 0 0 1 0 50 h -25 z" class="gate"/>
+      <circle cx="194" cy="225" r="3.5" class="bubble"/>
+      <text x="155" y="229" class="gate-label">U2</text>
+    </g><text x="40" y="275" class="pin-label" style="font-size:13px;">~A0</text>
+<text x="40" y="295" class="pin-label" style="font-size:13px;">B0</text>
+<line x1="70" y1="275" x2="140" y2="275" class="wire"/>
+<line x1="70" y1="295" x2="140" y2="295" class="wire"/>
+<circle cx="70" cy="275" r="3" class="dot"/>
+<circle cx="70" cy="295" r="3" class="dot"/>
+
+    <g>
+      <path d="M 140 260 h 25 a 25 25 0 0 1 0 50 h -25 z" class="gate"/>
+      <circle cx="194" cy="285" r="3.5" class="bubble"/>
+      <text x="155" y="289" class="gate-label">U3</text>
+    </g>
+    <g>
+      <path d="M 250 230 h 25 a 25 25 0 0 1 0 50 h -25 z" class="gate"/>
+      <circle cx="304" cy="255" r="3.5" class="bubble"/>
+      <text x="265" y="259" class="gate-label">U4</text>
+    </g><polyline points="198,225 220,225 220,245 250,245" class="wire"/>
+<polyline points="198,285 220,285 220,265 250,265" class="wire"/>
+<line x1="308" y1="255" x2="380" y2="255" class="wire" style="stroke:#2a9d8f; stroke-width:2.2;"/>
+<text x="315" y="248" style="font-size:11px; fill:#2a9d8f; font-weight:bold;">v = A0 &#8853; B0</text>
+
+    <g>
+      <path d="M 400 85 h 25 a 25 25 0 0 1 0 50 h -25 z" class="gate"/>
+      <circle cx="454" cy="110" r="3.5" class="bubble"/>
+      <text x="415" y="114" class="gate-label">U5</text>
+    </g><polyline points="380,110 390,110 390,100 400,100" class="wire"/>
+<polyline points="380,110 390,110 390,120 400,120" class="wire"/>
+
+    <g>
+      <path d="M 400 230 h 25 a 25 25 0 0 1 0 50 h -25 z" class="gate"/>
+      <circle cx="454" cy="255" r="3.5" class="bubble"/>
+      <text x="415" y="259" class="gate-label">U6</text>
+    </g><polyline points="380,255 390,255 390,245 400,245" class="wire"/>
+<polyline points="380,255 390,255 390,265 400,265" class="wire"/>
+
+    <g>
+      <path d="M 530 155 h 25 a 25 25 0 0 1 0 50 h -25 z" class="gate"/>
+      <circle cx="584" cy="180" r="3.5" class="bubble"/>
+      <text x="545" y="184" class="gate-label">U7</text>
+    </g><polyline points="458,110 490,110 490,170 530,170" class="wire"/>
+<polyline points="458,255 490,255 490,190 530,190" class="wire"/>
+<line x1="588" y1="180" x2="680" y2="180" class="wire" style="stroke:#e63946; stroke-width:2.5;"/>
+<circle cx="680" cy="180" r="4" style="fill:#e63946;"/>
+<text x="695" y="185" class="out-label">Y = u + v = (A &#8800; B)</text>
+<rect x="530" y="260" width="280" height="110" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="545" y="285" style="font-size:12px; font-weight:bold; fill:#1d3557;">Podsumowanie elementów:</text>
+<text x="545" y="308" style="font-size:11px; fill:#334155;">&#8226; 1x bramka XOR (dla bitu starszego A1 &#8853; B1)</text>
+<text x="545" y="328" style="font-size:11px; fill:#334155;">&#8226; 6x bramka NAND 2-wejściowa (7400)</text>
+<text x="545" y="348" style="font-size:11px; fill:#e63946; font-weight:bold;">&#8226; Dokładnie zgodne z ograniczeniami zestawu!</text>
+</svg>

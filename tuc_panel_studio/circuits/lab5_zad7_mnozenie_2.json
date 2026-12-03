@@ -1,0 +1,42 @@
+{
+  "title": "Lab 5 — Zadanie 7: Mnożenie przez 2 dla N-bitowej liczby szeregowej (od LSB)",
+  "description": "Przesunięcie bitowe w lewo realizowane 1 przerzutnikiem D (D=X, Y=Q) bez bramek dodatkowych. Po wyzerowaniu RST_bar=0 pierwszy wyjściowy bit LSB wynosi 0, kolejne powtarzają bity wejścia z opóźnieniem o 1 takt.",
+  "inputs": {
+    "X": "Z1",
+    "CLK": "Z2",
+    "RST_bar": "Z3"
+  },
+  "outputs": {
+    "Y": "FF1.Q"
+  },
+  "panels": [
+    { "panel_type": "35", "id": "35", "title_badge": "35 Z/Z" },
+    { "panel_type": "38", "id": "38#1", "title_badge": "38 #1", "footer_title": "PRZERZUTNIKI D (#1)" }
+  ],
+  "nets": [
+    { "name": "X", "from": "Z1.Z", "to": ["FF1.D"], "color": "#d94e3b", "stage": "wejscia" },
+    { "name": "CLK", "from": "Z2.Z", "to": ["FF1.C"], "color": "#2e86de", "stage": "wejscia" },
+    { "name": "RST_bar", "from": "Z3.Z", "to": ["FF1.R_bar"], "color": "#7f8c8d", "stage": "zasilanie" }
+  ],
+  "initial_switches": { "X": 0, "CLK": 0, "RST_bar": 0 },
+  "initial_state": { "FF1.Q": 0 },
+  "test_sequence": [
+    { "X": 0, "CLK": 0, "RST_bar": 0, "expect": { "Y": 0 }, "label": "Reset (start nowej liczby N-bitowej)" },
+    { "X": 1, "CLK": 0, "RST_bar": 1, "expect": { "Y": 0 }, "label": "5=(101)2 bit b0=1: wyjście LSB=0!" },
+    { "X": 1, "CLK": 1, "RST_bar": 1, "expect": { "Y": 1 }, "label": "Zbocze b0->wyjście Y=1 (bit b0)" },
+    { "X": 0, "CLK": 0, "RST_bar": 1, "expect": { "Y": 1 }, "label": "bit b1=0" },
+    { "X": 0, "CLK": 1, "RST_bar": 1, "expect": { "Y": 0 }, "label": "Zbocze b1->wyjście Y=0 (bit b1)" },
+    { "X": 1, "CLK": 0, "RST_bar": 1, "expect": { "Y": 0 }, "label": "bit b2=1" },
+    { "X": 1, "CLK": 1, "RST_bar": 1, "expect": { "Y": 1 }, "label": "Zbocze b2->wyjście Y=1 -> wynik (1010)2 = 10!" },
+
+    { "X": 0, "CLK": 0, "RST_bar": 0, "expect": { "Y": 0 }, "label": "Reset przed kolejną liczbą 11=(1011)2" },
+    { "X": 1, "CLK": 0, "RST_bar": 1, "expect": { "Y": 0 }, "label": "11=(1011)2 bit b0=1: wyjście LSB=0!" },
+    { "X": 1, "CLK": 1, "RST_bar": 1, "expect": { "Y": 1 }, "label": "Zbocze -> Y=1 (b0)" },
+    { "X": 1, "CLK": 0, "RST_bar": 1, "expect": { "Y": 1 }, "label": "bit b1=1" },
+    { "X": 1, "CLK": 1, "RST_bar": 1, "expect": { "Y": 1 }, "label": "Zbocze -> Y=1 (b1)" },
+    { "X": 0, "CLK": 0, "RST_bar": 1, "expect": { "Y": 1 }, "label": "bit b2=0" },
+    { "X": 0, "CLK": 1, "RST_bar": 1, "expect": { "Y": 0 }, "label": "Zbocze -> Y=0 (b2)" },
+    { "X": 1, "CLK": 0, "RST_bar": 1, "expect": { "Y": 0 }, "label": "bit b3=1" },
+    { "X": 1, "CLK": 1, "RST_bar": 1, "expect": { "Y": 1 }, "label": "Zbocze -> Y=1 -> wynik (10110)2 = 22!" }
+  ]
+}

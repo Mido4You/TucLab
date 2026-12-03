@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TUC Ćwiczenie 6 — Zadanie 7 (Szeregowy sumator)</title>
+  <style>
+    :root { --bg:#0b1120; --card:#1e293b; --border:#334155; --accent:#38bdf8; --green:#22c55e; --red:#ef4444; --amber:#f59e0b; --text:#f8fafc; --muted:#94a3b8; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:'Segoe UI',system-ui,sans-serif; }
+    body { background:var(--bg); color:var(--text); padding:20px; line-height:1.55; }
+    header { max-width:1380px; margin:0 auto 18px; border-bottom:2px solid var(--border); padding-bottom:14px; }
+    h1 { font-size:1.7rem; color:var(--accent); margin-bottom:6px; }
+    .subtitle { color:var(--muted); font-size:0.95rem; }
+    .variant-bar { max-width:1380px; margin:0 auto 18px; display:flex; gap:10px; flex-wrap:wrap; }
+    .v-btn { background:var(--card); color:var(--muted); border:1px solid var(--border); padding:10px 16px; border-radius:10px; cursor:pointer; font-weight:700; font-size:0.92rem; transition:0.16s; }
+    .v-btn:hover { background:#283549; color:var(--text); }
+    .v-btn.active { background:var(--accent); color:#0b1120; border-color:var(--accent); }
+    .main-wrap { max-width:1380px; margin:0 auto; display:flex; flex-direction:column; gap:20px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; box-shadow:0 8px 20px rgba(0,0,0,0.28); }
+    .card h2 { font-size:1.22rem; color:var(--accent); border-bottom:1px solid var(--border); padding-bottom:8px; margin-bottom:14px; }
+    .grid-board { display:grid; grid-template-columns:2.15fr 1fr; gap:18px; align-items:start; }
+    @media (max-width:1120px) { .grid-board { grid-template-columns:1fr; } }
+    .sim-bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; background:#0f172a; border:1px solid var(--border); padding:12px 14px; border-radius:10px; margin-bottom:12px; }
+    .sim-controls { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+    .btn { border:none; border-radius:7px; padding:8px 13px; font-weight:700; cursor:pointer; font-size:0.86rem; }
+    .btn-0 { background:#334155; color:#e2e8f0; }
+    .btn-1 { background:#22c55e; color:#052e16; }
+    .btn-clk { background:var(--accent); color:#0b1120; }
+    .btn-rst { background:#ef4444; color:white; }
+    .btn-step { background:#a855f7; color:white; }
+    .btn-ghost { background:#1e293b; color:#cbd5e1; border:1px solid #475569; }
+    .status-strip { display:flex; gap:18px; flex-wrap:wrap; align-items:center; font-size:0.92rem; background:#0f172a; padding:10px 14px; border-radius:8px; margin-bottom:12px; border-left:4px solid var(--accent); }
+    svg#boardSvg { width:100%; height:auto; display:block; background:#111827; border-radius:10px; border:1px solid #334155; user-select:none; }
+    .wire-list { max-height:530px; overflow-y:auto; display:flex; flex-direction:column; gap:6px; padding-right:4px; }
+    .wire-item { display:flex; align-items:flex-start; gap:10px; padding:8px 10px; border-radius:8px; background:#0f172a; border:1px solid #263244; cursor:pointer; font-size:0.83rem; }
+    .wire-item:hover { border-color:var(--accent); background:#162235; }
+    .wire-item.active { border-color:#facc15; background:rgba(250,204,21,0.12); }
+    .wire-dot { width:13px; height:13px; border-radius:50%; flex-shrink:0; margin-top:3px; border:2px solid rgba(255,255,255,0.4); }
+    .wire-num { font-weight:800; color:var(--accent); min-width:22px; }
+    .note-box { background:rgba(245,158,11,0.1); border-left:4px solid var(--amber); padding:10px 13px; border-radius:8px; font-size:0.86rem; color:#fde68a; margin-top:10px; }
+    .history-log { display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; font-family:monospace; font-size:0.83rem; }
+    .hist-chip { background:#0f172a; border:1px solid #334155; padding:4px 9px; border-radius:6px; }
+    code { background:#0f172a; padding:1px 5px; border-radius:4px; color:#38bdf8; font-family:monospace; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Ćwiczenie 6 — Zadanie 7: Szeregowy sumator (LSB → MSB)</h1>
+  <p class="subtitle">Pełny 1-bitowy sumator + 1 przerzutnik pamiętający przeniesienie. Przed dodawaniem kliknij Reset (R̅=0), a w każdym takcie najpierw odczytaj S, potem daj impuls zegara!</p>
+</header>
+
+<div class="variant-bar">
+  <button class="v-btn active" onclick="setVar('47A_D', this)">7A: Moduł 47A + Przerzutnik D (38)</button>
+  <button class="v-btn" onclick="setVar('47A_JK', this)">7B: Moduł 47A + Przerzutnik JK-MS (37)</button>
+  <button class="v-btn" onclick="setVar('NAND_D', this)">7C: Bramki NAND + Przerzutnik D (38)</button>
+  <button class="v-btn" onclick="setVar('NAND_JK', this)">7D: Bramki NAND + Przerzutnik JK-MS (37)</button>
+</div>
+
+<div class="main-wrap">
+  <div class="card">
+    <h2 id="title-h2">7A: Szeregowy sumator (47A + Przerzutnik D)</h2>
+    <div class="sim-bar">
+      <div class="sim-controls">
+        <button id="btn-a" class="btn btn-0" onclick="tog('A')">Z1 (Ai) = 0</button>
+        <button id="btn-b" class="btn btn-0" onclick="tog('B')">Z2 (Bi) = 0</button>
+        <button id="btn-clk" class="btn btn-clk" onclick="pulseClock()">Z3 (CLK): Impuls zegara</button>
+        <button class="btn btn-rst" onclick="resetSim()">Z4 (Reset R̅=0)</button>
+      </div>
+      <div class="sim-controls">
+        <button class="btn btn-step" onclick="stepWire(-1)">◀ Poprzedni</button>
+        <button class="btn btn-step" onclick="stepWire(1)">Następny kabelek ▶</button>
+        <button class="btn btn-ghost" onclick="clearFocus()">Pokaż wszystkie</button>
+      </div>
+    </div>
+
+    <div class="status-strip" id="status-strip"></div>
+
+    <div class="grid-board">
+      <div>
+        <svg id="boardSvg" viewBox="0 0 1120 600" xmlns="http://www.w3.org/2000/svg"></svg>
+        <div class="history-log" id="hist-log"></div>
+      </div>
+      <div>
+        <h3 style="margin-top:0;">Kabelki krok po kroku (<span id="w-cnt">0</span> połączeń)</h3>
+        <div class="wire-list" id="wire-list"></div>
+        <div id="tip-box" class="note-box"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let varKey = '47A_D';
+const sim = { A:0, B:0, Q:0, logs:[] };
+let focusWire = null;
+const SOCK = {};
+function reg(k,x,y){ SOCK[k]={x,y}; }
+function tog(k){ sim[k]=1-sim[k]; render(); }
+function resetSim(){ sim.Q=0; sim.logs=[]; render(); }
+function pulseClock(){
+  const S = sim.A ^ sim.B ^ sim.Q;
+  const Cout = (sim.A & sim.B) | (sim.Q & (sim.A ^ sim.B));
+  sim.logs.push(`T${sim.logs.length+1}: ${sim.A}+${sim.B} (Cin=${sim.Q}) ⇒ S=${S}, Q:=${Cout}`);
+  sim.Q = Cout;
+  render();
+}
+function setVar(k, btn){
+  varKey = k; focusWire = null;
+  document.querySelectorAll('.v-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+function stepWire(d){
+  const w = getWires();
+  if(focusWire===null) focusWire = d>0 ? 1 : w.length;
+  else { focusWire += d; if(focusWire<1) focusWire=w.length; if(focusWire>w.length) focusWire=1; }
+  render();
+}
+function clearFocus(){ focusWire=null; render(); }
+
+function getWires(){
+  const is47 = varKey.startsWith('47A');
+  const isD = varKey.endsWith('_D');
+  const ff = isD ? 'P38' : 'P37';
+  const clkDesc = isD ? 'FF1 >C (zbocze narastające ↑)' : 'FF1 o>C (zbocze opadające ↓)';
+
+  if(is47){
+    const w = [
+      { id:1, color:'#38bdf8', from:'P35.Z1', to:'P47A.A0', desc:'Z1 (Ai) → 47A A0' },
+      { id:2, color:'#22c55e', from:'P35.Z2', to:'P47A.B0', desc:'Z2 (Bi) → 47A B0' },
+      { id:3, color:'#64748b', from:'P47A.GND', to:'P47A.A1', desc:'Stałe 0 → A1..A3 oraz B1..B3' },
+      { id:4, color:'#ef4444', from:`${ff}.VCC`, to:`${ff}.S`, desc:`Stałe 1 (+5V) → FF1 S̅` },
+      { id:5, color:'#fb923c', from:'P35.Z4N', to:`${ff}.R`, desc:'Z4̅ (Reset) → FF1 R̅ (aktywne 0!)' },
+      { id:6, color:'#0ea5e9', from:'P35.Z3', to:`${ff}.C`, desc:`Z3 (CLK) → ${clkDesc}` },
+      { id:7, color:'#a855f7', from:`${ff}.Q`, to:'P47A.C0', desc:'FF1 Q (Cin) → 47A C0' }
+    ];
+    if(isD){
+      w.push({ id:8, color:'#84cc16', from:'P47A.S1', to:'P38.D', desc:'47A S1 (Cout) → FF1 D. Wynik sumy Si na S0!' });
+    } else {
+      w.push({ id:8, color:'#84cc16', from:'P47A.S1', to:'P37.J', desc:'47A S1 (Cout) → FF1 J' });
+      w.push({ id:9, color:'#84cc16', from:'P47A.S1', to:'P37.NOTI', desc:'47A S1 (Cout) → NOT wejście (na panelu 37)' });
+      w.push({ id:10, color:'#eab308', from:'P37.NOTO', to:'P37.K', desc:'NOT wyjście → FF1 K (K = C̅out). Wynik sumy Si na S0!' });
+    }
+    return w;
+  } else {
+    const w = [
+      { id:1, color:'#38bdf8', from:'P35.Z1', to:'T1.G1.A', desc:'Z1 (Ai) → układ 9x NAND z Zad. 3 (wejście A)' },
+      { id:2, color:'#22c55e', from:'P35.Z2', to:'T1.G1.B', desc:'Z2 (Bi) → układ 9x NAND z Zad. 3 (wejście B)' },
+      { id:3, color:'#ef4444', from:`${ff}.VCC`, to:`${ff}.S`, desc:'Stałe 1 (+5V) → FF1 S̅' },
+      { id:4, color:'#fb923c', from:'P35.Z4N', to:`${ff}.R`, desc:'Z4̅ (Reset) → FF1 R̅' },
+      { id:5, color:'#0ea5e9', from:'P35.Z3', to:`${ff}.C`, desc:`Z3 (CLK) → ${clkDesc}` },
+      { id:6, color:'#a855f7', from:`${ff}.Q`, to:'T1.G5.B', desc:'FF1 Q (Cin) → wejście Cin sumatora NAND (T1.B5, T2.B2)' }
+    ];
+    if(isD){
+      w.push({ id:7, color:'#84cc16', from:'T2.G4.Y', to:'P38.D', desc:'Wyjście Cout (T2.B4) → FF1 D. Suma Si na T2.B3!' });
+    } else {
+      w.push({ id:7, color:'#84cc16', from:'T2.G4.Y', to:'P37.J', desc:'Wyjście Cout (T2.B4) → FF1 J' });
+      w.push({ id:8, color:'#84cc16', from:'T2.G4.Y', to:'P37.NOTI', desc:'Wyjście Cout (T2.B4) → NOT (na panelu 37)' });
+      w.push({ id:9, color:'#eab308', from:'P37.NOTO', to:'P37.K', desc:'NOT wyjście → FF1 K. Suma Si na T2.B3!' });
+    }
+    return w;
+  }
+}
+
+function render(){
+  document.getElementById('btn-a').textContent = `Z1 (Ai) = ${sim.A}`;
+  document.getElementById('btn-a').className = 'btn ' + (sim.A?'btn-1':'btn-0');
+  document.getElementById('btn-b').textContent = `Z2 (Bi) = ${sim.B}`;
+  document.getElementById('btn-b').className = 'btn ' + (sim.B?'btn-1':'btn-0');
+
+  const S = sim.A ^ sim.B ^ sim.Q;
+  const Cout = (sim.A & sim.B) | (sim.Q & (sim.A ^ sim.B));
+  const isD = varKey.endsWith('_D');
+  const is47 = varKey.startsWith('47A');
+
+  document.getElementById('status-strip').innerHTML =
+    `<span>Przerzutnik (Cin): <code>Q = ${sim.Q}</code></span>` +
+    `<span>Aktualny bit sumy: <strong style="color:#22c55e;">S = ${S}</strong></span>` +
+    `<span>Przyszłe przeniesienie: <strong style="color:#ef4444;">Cout = ${Cout}</strong></span>` +
+    `<span>Zegar: <code>${isD?'zbocze narastające ↑ (Moduł 38)':'zbocze opadające ↓ (Moduł 37)'}</code></span>`;
+
+  const titles = {
+    '47A_D':'7A: Szeregowy sumator (Moduł 47A + Przerzutnik D z Modułu 38)',
+    '47A_JK':'7B: Szeregowy sumator (Moduł 47A + Przerzutnik JK-MS z Modułu 37)',
+    'NAND_D':'7C: Szeregowy sumator (9x NAND z Zad. 3 + Przerzutnik D z Modułu 38)',
+    'NAND_JK':'7D: Szeregowy sumator (9x NAND z Zad. 3 + Przerzutnik JK-MS z Modułu 37)'
+  };
+  document.getElementById('title-h2').textContent = titles[varKey];
+  document.getElementById('tip-box').innerHTML = isD
+    ? '<strong>Kolejność w takcie:</strong> 1) Reset <code>Z4</code> przed startem, 2) Ustaw <code>Ai, Bi</code> (od LSB!), 3) Odczytaj wynik <code>S</code>, 4) Kliknij zegar <code>Z3</code>.'
+    : '<strong>Przerzutnik JK-MS:</strong> Zbudowany z <code>J = Cout</code> i <code>K = C̅out</code> (przez bramkę NOT na środku Modułu 37) działa jak przerzutnik D na <strong>zboczu opadającym</strong>.';
+
+  const svg = document.getElementById('boardSvg');
+  Object.keys(SOCK).forEach(k=>delete SOCK[k]);
+  let out = '';
+  const sock=(k,x,y)=>{ reg(k,x,y); return `<circle cx="${x}" cy="${y}" r="6" fill="#334155" stroke="#94a3b8" stroke-width="2"/><circle cx="${x}" cy="${y}" r="2" fill="#0f172a"/>`; };
+  const led=(x,y,v)=>`<circle cx="${x}" cy="${y}" r="4.5" fill="${v?'#ef4444':'#22c55e'}" stroke="#0f172a" stroke-width="1.2"/>`;
+
+  // Panel 35
+  out += `<rect x="16" y="16" width="210" height="568" rx="8" fill="#e5e7eb" stroke="#94a3b8" stroke-width="2"/>`;
+  out += `<rect x="16" y="16" width="60" height="30" fill="#16a34a"/><text x="46" y="37" text-anchor="middle" fill="#fff" font-weight="800" font-size="16">35</text>`;
+  const zs = [{k:'Z1',v:sim.A,l:'Z1 (Ai)'},{k:'Z2',v:sim.B,l:'Z2 (Bi)'},{k:'Z3',v:0,l:'Z3 (CLK)'},{k:'Z4N',v:1,l:'Z4̅ (RST)'}];
+  zs.forEach((z,i)=>{
+    const y = 95 + i*110;
+    out += `<rect x="34" y="${y-16}" width="32" height="32" rx="4" fill="#16a34a" stroke="#0f172a"/><text x="50" y="${y+5}" text-anchor="middle" fill="#fff" font-weight="800">Z</text>`;
+    out += `<text x="74" y="${y+4}" fill="#0f172a" font-size="11" font-weight="800">${z.l}</text>` + led(158,y,z.v) + sock('P35.'+z.k, 190, y);
+  });
+
+  // Middle block: 47A or NAND
+  if(is47){
+    out += `<rect x="260" y="16" width="420" height="568" rx="8" fill="#e5e7eb" stroke="#94a3b8" stroke-width="2"/>`;
+    out += `<rect x="260" y="16" width="76" height="32" fill="#1e293b"/><text x="298" y="38" text-anchor="middle" fill="#fff" font-weight="800" font-size="16">47A</text>`;
+    out += sock('P47A.GND', 300, 440) + `<text x="312" y="444" fill="#15803d" font-weight="800" font-size="12">0</text>`;
+    out += `<rect x="425" y="120" width="110" height="320" rx="4" fill="#fde047" stroke="#0f172a" stroke-width="2.5"/>`;
+    out += `<text x="480" y="280" text-anchor="middle" fill="#0f172a" font-weight="800" font-size="13">SUMATOR 47A</text>`;
+    out += sock('P47A.A0', 365, 145) + `<text x="338" y="149" fill="#0f172a" font-weight="800" font-size="12">A0</text>` + led(408,145,sim.A);
+    out += sock('P47A.A1', 365, 185) + `<text x="315" y="189" fill="#475569" font-weight="700" font-size="10">A1..B3=0</text>`;
+    out += sock('P47A.B0', 365, 305) + `<text x="338" y="309" fill="#0f172a" font-weight="800" font-size="12">B0</text>` + led(408,305,sim.B);
+    out += led(480,456,sim.Q) + sock('P47A.C0', 480, 490) + `<text x="496" y="494" fill="#0f172a" font-weight="800" font-size="12">C0 (Q=${sim.Q})</text>`;
+    out += led(552,215,S) + `<text x="568" y="219" fill="#0f172a" font-weight="800" font-size="13">S0 = S (${S})</text>`;
+    out += led(552,265,Cout) + sock('P47A.S1', 595, 265) + `<text x="612" y="269" fill="#0f172a" font-weight="800" font-size="12">S1 (Cout=${Cout})</text>`;
+  } else {
+    out += `<rect x="260" y="16" width="420" height="568" rx="8" fill="#e5e7eb" stroke="#94a3b8" stroke-width="2"/>`;
+    out += `<rect x="260" y="554" width="420" height="30" fill="#1e3a8a"/><text x="470" y="574" text-anchor="middle" fill="#fff" font-weight="800" font-size="12">UKŁAD FA 1-BIT (9x NAND z Zad. 3)</text>`;
+    out += `<rect x="360" y="130" width="210" height="310" rx="8" fill="#fde047" stroke="#0f172a" stroke-width="2.5"/>`;
+    out += `<text x="465" y="275" text-anchor="middle" fill="#0f172a" font-weight="800" font-size="14">PEŁNY SUMATOR</text>`;
+    out += `<text x="465" y="295" text-anchor="middle" fill="#0f172a" font-weight="700" font-size="12">(9x NAND, 2 tablice)</text>`;
+    out += sock('T1.G1.A', 325, 175) + `<text x="295" y="179" fill="#0f172a" font-weight="800" font-size="12">A</text>` + led(346,175,sim.A);
+    out += sock('T1.G1.B', 325, 235) + `<text x="295" y="239" fill="#0f172a" font-weight="800" font-size="12">B</text>` + led(346,235,sim.B);
+    out += sock('T1.G5.B', 325, 360) + `<text x="288" y="364" fill="#0f172a" font-weight="800" font-size="12">Cin</text>` + led(346,360,sim.Q);
+    out += led(586, 220, S) + `<text x="600" y="224" fill="#0f172a" font-weight="800" font-size="13">T2.B3 = S (${S})</text>`;
+    out += led(586, 320, Cout) + sock('T2.G4.Y', 615, 320) + `<text x="630" y="324" fill="#0f172a" font-weight="800" font-size="12">Cout=${Cout}</text>`;
+  }
+
+  // Flip-flop panel (38 or 37)
+  const fx = 720, ffKey = isD ? 'P38' : 'P37';
+  out += `<rect x="${fx}" y="16" width="380" height="568" rx="8" fill="#e5e7eb" stroke="#94a3b8" stroke-width="2"/>`;
+  out += `<rect x="${fx}" y="16" width="70" height="32" fill="${isD?'#0f766e':'#0284c7'}"/><text x="${fx+35}" y="38" text-anchor="middle" fill="#fff" font-weight="800" font-size="16">${isD?'38':'37'}</text>`;
+  out += `<rect x="${fx}" y="554" width="380" height="30" fill="${isD?'#0f766e':'#0284c7'}"/><text x="${fx+190}" y="574" text-anchor="middle" fill="#fff" font-weight="800" font-size="12">${isD?'PRZERZUTNIKI D':'PRZERZUTNIKI JK-MS'}</text>`;
+
+  out += sock(`${ffKey}.VCC`, fx+45, 140) + `<text x="${fx+56}" y="144" fill="#b91c1c" font-weight="800" font-size="12">1</text>`;
+  out += `<rect x="${fx+150}" y="110" width="120" height="170" rx="4" fill="#fde047" stroke="#0f172a" stroke-width="2.5"/>`;
+  out += sock(`${ffKey}.S`, fx+210, 82) + `<text x="${fx+225}" y="86" fill="#0f172a" font-weight="800" font-size="12">S̅=1</text>`;
+  out += sock(`${ffKey}.R`, fx+210, 310) + `<text x="${fx+225}" y="314" fill="#0f172a" font-weight="800" font-size="12">R̅ (RST)</text>`;
+  out += led(fx+288, 155, sim.Q) + sock(`${ffKey}.Q`, fx+320, 155) + `<text x="${fx+334}" y="159" fill="#0f172a" font-weight="800" font-size="13">Q=${sim.Q}</text>`;
+
+  if(isD){
+    out += sock('P38.D', fx+110, 155) + `<text x="${fx+86}" y="159" fill="#0f172a" font-weight="800" font-size="12">D</text>`;
+    out += sock('P38.C', fx+110, 215) + `<text x="${fx+78}" y="219" fill="#0f172a" font-weight="800" font-size="12">&gt;C</text>`;
+  } else {
+    out += sock('P37.J', fx+110, 145) + `<text x="${fx+86}" y="149" fill="#0f172a" font-weight="800" font-size="12">J</text>`;
+    out += sock('P37.C', fx+110, 195) + `<text x="${fx+76}" y="199" fill="#0f172a" font-weight="800" font-size="12">o&gt;C</text>`;
+    out += sock('P37.K', fx+110, 245) + `<text x="${fx+86}" y="249" fill="#0f172a" font-weight="800" font-size="12">K</text>`;
+    out += `<polygon points="${fx+185},375 ${fx+185},425 ${fx+230},400" fill="#fde047" stroke="#0f172a" stroke-width="2"/>`;
+    out += `<circle cx="${fx+236}" cy="400" r="5" fill="#e5e7eb" stroke="#0f172a" stroke-width="2"/>`;
+    out += sock('P37.NOTI', fx+145, 400) + sock('P37.NOTO', fx+270, 400);
+    out += `<text x="${fx+210}" y="448" text-anchor="middle" fill="#0f172a" font-weight="800" font-size="11">NOT (na 37)</text>`;
+  }
+
+  const wires = getWires();
+  wires.forEach((w, idx)=>{
+    const p1=SOCK[w.from], p2=SOCK[w.to];
+    if(!p1 || !p2) return;
+    const isFoc = focusWire===w.id;
+    const op = focusWire===null ? 0.85 : (isFoc ? 1 : 0.12);
+    const sw = isFoc ? 4.2 : 2.3;
+    const mx = (p1.x+p2.x)/2 + (idx%3 - 1)*16;
+    out += `<path d="M ${p1.x} ${p1.y} C ${mx} ${p1.y}, ${mx} ${p2.y}, ${p2.x} ${p2.y}" fill="none" stroke="${w.color}" stroke-width="${sw}" opacity="${op}" stroke-linecap="round"/>`;
+  });
+  svg.innerHTML = out;
+
+  document.getElementById('w-cnt').textContent = wires.length;
+  const wl = document.getElementById('wire-list');
+  wl.innerHTML = '';
+  wires.forEach(w=>{
+    const d = document.createElement('div');
+    d.className = 'wire-item' + (focusWire===w.id ? ' active' : '');
+    d.innerHTML = `<span class="wire-dot" style="background:${w.color};"></span><span class="wire-num">${w.id}.</span><span>${w.desc}</span>`;
+    d.onclick = () => { focusWire = (focusWire===w.id ? null : w.id); render(); };
+    wl.appendChild(d);
+  });
+
+  document.getElementById('hist-log').innerHTML = sim.logs.map(l=>`<span class="hist-chip">${l}</span>`).join('');
+}
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+{
+  "title": "Lab 6 - Zadanie 7: Szeregowy sumator (Full Adder + przerzutnik D)",
+  "description": "Szeregowy sumator binarny (dane A, B podawane od LSB do MSB): pełny sumator 1-bitowy (36W#1 + 36W#2) połączony z przerzutnikiem D (38#1 FF1) zapamiętującym przeniesienie.",
+  "inputs": {
+    "A": "Z1",
+    "B": "Z2",
+    "CLK": "Z3",
+    "RST_bar": "Z4"
+  },
+  "outputs": {
+    "S": "XOR2.Y",
+    "C": "FF1.Q",
+    "Cout": "OR1.Y"
+  },
+  "panels": [
+    { "panel_type": "35", "id": "35", "title_badge": "35 Z/Z" },
+    { "panel_type": "38", "id": "38#1", "title_badge": "38 #1", "footer_title": "PRZERZUTNIK PRZENIESIENIA C" },
+    {
+      "panel_type": "36W",
+      "id": "36W#1",
+      "title_badge": "36W #1",
+      "footer_title": "SUMATOR: XOR + AND",
+      "slots": [
+        { "slot": 1, "gate": "XOR2", "id": "XOR1", "label": "P=A^B" },
+        { "slot": 2, "gate": "XOR2", "id": "XOR2", "label": "S=P^C" },
+        { "slot": 3, "gate": "AND2", "id": "AND1", "label": "A*B" },
+        { "slot": 4, "gate": "AND2", "id": "AND2", "label": "P*C" }
+      ]
+    },
+    {
+      "panel_type": "36W",
+      "id": "36W#2",
+      "title_badge": "36W #2",
+      "footer_title": "PRZENIESIENIE NASTEPNE",
+      "slots": [
+        { "slot": 1, "gate": "OR2", "id": "OR1", "label": "Cout" }
+      ]
+    }
+  ],
+  "nets": [
+    { "name": "S_bar_V5", "from": "38#1.V5.OUT", "to": ["FF1.S_bar"], "color": "#b91c1c", "stage": "zasilanie" },
+    { "name": "RST_bar", "from": "Z4.Z", "to": ["FF1.R_bar"], "color": "#7f8c8d", "stage": "zasilanie" },
+    { "name": "A", "from": "Z1.Z", "to": ["XOR1.A", "AND1.A"], "color": "#d94e3b", "stage": "wejscia" },
+    { "name": "B", "from": "Z2.Z", "to": ["XOR1.B", "AND1.B"], "color": "#16a085", "stage": "wejscia" },
+    { "name": "CLK", "from": "Z3.Z", "to": ["FF1.C"], "color": "#2e86de", "stage": "wejscia" },
+    { "name": "P_prop", "from": "XOR1.Y", "to": ["XOR2.A", "AND2.A"], "color": "#e07a24", "stage": "logika" },
+    { "name": "Cin_Q", "from": "FF1.Q", "to": ["XOR2.B", "AND2.B"], "color": "#27ae60", "stage": "logika" },
+    { "name": "A_B", "from": "AND1.Y", "to": ["OR1.A"], "color": "#8e44ad", "stage": "logika" },
+    { "name": "P_C", "from": "AND2.Y", "to": ["OR1.B"], "color": "#d4ac0d", "stage": "logika" },
+    { "name": "D_carry", "from": "OR1.Y", "to": ["FF1.D"], "color": "#f1f5f9", "stage": "wyjscia" }
+  ],
+  "initial_switches": { "A": 0, "B": 0, "CLK": 0, "RST_bar": 0 },
+  "initial_state": { "FF1.Q": 0 },
+  "test_sequence": [
+    { "A": 0, "B": 0, "CLK": 0, "RST_bar": 0, "expect": { "C": 0, "S": 0, "Cout": 0 }, "label": "Reset przeniesienia C=0" },
+    { "A": 1, "B": 0, "CLK": 0, "RST_bar": 1, "expect": { "S": 1, "Cout": 0, "C": 0 }, "label": "1011+0110 bit0 (LSB): 1+0+0 -> S0=1, Cout=0" },
+    { "A": 1, "B": 0, "CLK": 1, "RST_bar": 1, "expect": { "C": 0 }, "label": "CLK1^: zapamietano C=0" },
+    { "A": 1, "B": 1, "CLK": 0, "RST_bar": 1, "expect": { "S": 0, "Cout": 1, "C": 0 }, "label": "bit1: 1+1+0 -> S1=0, Cout=1" },
+    { "A": 1, "B": 1, "CLK": 1, "RST_bar": 1, "expect": { "C": 1 }, "label": "CLK2^: zapamietano C=1" },
+    { "A": 0, "B": 1, "CLK": 0, "RST_bar": 1, "expect": { "S": 0, "Cout": 1, "C": 1 }, "label": "bit2: 0+1+1 -> S2=0, Cout=1" },
+    { "A": 0, "B": 1, "CLK": 1, "RST_bar": 1, "expect": { "C": 1 }, "label": "CLK3^: zapamietano C=1" },
+    { "A": 1, "B": 0, "CLK": 0, "RST_bar": 1, "expect": { "S": 0, "Cout": 1, "C": 1 }, "label": "bit3 (MSB): 1+0+1 -> S3=0, Cout=1" },
+    { "A": 1, "B": 0, "CLK": 1, "RST_bar": 1, "expect": { "C": 1 }, "label": "CLK4^: końcowe C4=1 (11+6=17=10001)" },
+    { "A": 0, "B": 0, "CLK": 0, "RST_bar": 1, "expect": { "S": 1, "Cout": 0 }, "label": "dodatkowy takt 0+0+1 -> S4=1" }
+  ]
+}

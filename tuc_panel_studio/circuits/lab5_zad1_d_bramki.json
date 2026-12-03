@@ -1,0 +1,54 @@
+{
+  "title": "Lab 5 — Zadanie 1 (Wariant D + bramki NAND): Nieparzysta liczba jedynek (2-bit)",
+  "description": "Realizacja na przerzutnikach typu D (Panel 38) oraz wyłącznie bramkach NAND (Panel 36B): D1=!Q1, D2=X, Y = Q1*(Q2*!X + !Q2*X) = NAND2(NAND4(Q1,Q2,!X,1), NAND4(Q1,!Q2,X,1)).",
+  "inputs": {
+    "X": "Z1",
+    "CLK": "Z2",
+    "RST_bar": "Z3"
+  },
+  "outputs": {
+    "Q1": "FF1.Q",
+    "Q2": "FF2.Q",
+    "Y": "NAND1.Y"
+  },
+  "panels": [
+    { "panel_type": "35", "id": "35", "title_badge": "35 Z/Z" },
+    { "panel_type": "38", "id": "38#1", "title_badge": "38 #1", "footer_title": "PRZERZUTNIKI D (#1)" },
+    { "panel_type": "36B", "id": "36B#1", "title_badge": "36B", "footer_title": "BRAMKI NAND WYJŚCIA Y" }
+  ],
+  "nets": [
+    { "name": "V5_en", "from": "36B#1.V5.OUT", "to": ["NAND4.D", "NAND5.D"], "color": "#b91c1c", "stage": "zasilanie" },
+    { "name": "RST_bar", "from": "Z3.Z", "to": ["FF1.R_bar", "FF2.R_bar"], "color": "#7f8c8d", "stage": "zasilanie" },
+    { "name": "X", "from": "Z1.Z", "to": ["FF2.D", "NAND5.C"], "color": "#d94e3b", "stage": "wejscia" },
+    { "name": "X_bar", "from": "Z1.Z_bar", "to": ["NAND4.C"], "color": "#e67e22", "stage": "wejscia" },
+    { "name": "CLK", "from": "Z2.Z", "to": ["FF1.C", "FF2.C"], "color": "#2e86de", "stage": "wejscia" },
+    { "name": "D1_loop", "from": "FF1.Q_bar", "to": ["FF1.D"], "color": "#e07a24", "stage": "logika" },
+    { "name": "Q1", "from": "FF1.Q", "to": ["NAND4.A", "NAND5.A"], "color": "#27ae60", "stage": "logika" },
+    { "name": "Q2", "from": "FF2.Q", "to": ["NAND4.B"], "color": "#8e44ad", "stage": "logika" },
+    { "name": "Q2_bar", "from": "FF2.Q_bar", "to": ["NAND5.B"], "color": "#16a085", "stage": "logika" },
+    { "name": "n4_y", "from": "NAND4.Y", "to": ["NAND1.A"], "color": "#f1f5f9", "stage": "wyjscia" },
+    { "name": "n5_y", "from": "NAND5.Y", "to": ["NAND1.B"], "color": "#f1f5f9", "stage": "wyjscia" }
+  ],
+  "initial_switches": { "X": 0, "CLK": 0, "RST_bar": 0 },
+  "initial_state": { "FF1.Q": 0, "FF2.Q": 0 },
+  "test_sequence": [
+    { "X": 0, "CLK": 0, "RST_bar": 0, "expect": { "Q1": 0, "Q2": 0, "Y": 0 }, "label": "Reset Q1=0, Q2=0" },
+    { "X": 0, "CLK": 0, "RST_bar": 1, "expect": { "Y": 0 }, "label": "Słowo 00: 1. bit=0" },
+    { "X": 0, "CLK": 1, "RST_bar": 1, "expect": { "Q1": 1, "Q2": 0, "Y": 0 }, "label": "Słowo 00: 2. bit=0 -> Y=0" },
+    { "X": 0, "CLK": 0, "RST_bar": 1, "expect": { "Y": 0 }, "label": "CLK->0" },
+    { "X": 0, "CLK": 1, "RST_bar": 1, "expect": { "Q1": 0, "Y": 0 }, "label": "Koniec 00" },
+
+    { "X": 0, "CLK": 0, "RST_bar": 1, "expect": { "Y": 0 }, "label": "Słowo 01: 1. bit=0" },
+    { "X": 0, "CLK": 1, "RST_bar": 1, "expect": { "Q1": 1, "Q2": 0, "Y": 0 }, "label": "Zapamiętano Q2=0" },
+    { "X": 1, "CLK": 0, "RST_bar": 1, "expect": { "Q1": 1, "Q2": 0, "Y": 1 }, "label": "Słowo 01: 2. bit=1 -> WYKRYTO Y=1!" },
+    { "X": 1, "CLK": 1, "RST_bar": 1, "expect": { "Q1": 0, "Y": 0 }, "label": "Koniec 01 -> Y=0" },
+
+    { "X": 1, "CLK": 0, "RST_bar": 1, "expect": { "Y": 0 }, "label": "Słowo 10: 1. bit=1" },
+    { "X": 1, "CLK": 1, "RST_bar": 1, "expect": { "Q1": 1, "Q2": 1, "Y": 0 }, "label": "Zapamiętano Q2=1" },
+    { "X": 0, "CLK": 0, "RST_bar": 1, "expect": { "Q1": 1, "Q2": 1, "Y": 1 }, "label": "Słowo 10: 2. bit=0 -> WYKRYTO Y=1!" },
+    { "X": 0, "CLK": 1, "RST_bar": 1, "expect": { "Q1": 0, "Y": 0 }, "label": "Koniec 10 -> Y=0" },
+
+    { "X": 1, "CLK": 0, "RST_bar": 1, "expect": { "Y": 0 }, "label": "Słowo 11: 1. bit=1" },
+    { "X": 1, "CLK": 1, "RST_bar": 1, "expect": { "Q1": 1, "Q2": 1, "Y": 0 }, "label": "Słowo 11: 2. bit=1 -> parzyste Y=0" }
+  ]
+}

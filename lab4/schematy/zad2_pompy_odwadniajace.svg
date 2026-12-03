@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740" width="100%" height="740" style="background:#ffffff; font-family: 'Segoe UI', -apple-system, Arial, sans-serif;">
+<defs>
+  <style>
+    .title { font-size: 16px; font-weight: bold; fill: #1d3557; }
+    .subtitle { font-size: 12px; fill: #457b9d; }
+    .section-title { font-size: 13px; font-weight: bold; fill: #1d3557; }
+    .node-circ { fill: #f8fafc; stroke: #1d3557; stroke-width: 2.2; }
+    .node-txt-main { font-size: 12px; font-weight: bold; fill: #0f172a; text-anchor: middle; }
+    .node-txt-sub { font-size: 10px; fill: #475569; text-anchor: middle; }
+    .node-code { font-size: 10px; font-weight: bold; fill: #0284c7; text-anchor: middle; }
+    .trans-line { stroke: #334155; stroke-width: 1.8; fill: none; marker-end: url(#arrow2); }
+    .trans-txt { font-size: 10px; font-weight: bold; fill: #0369a1; }
+    .gate-and { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; }
+    .gate-or { fill: #fdf2f8; stroke: #db2777; stroke-width: 1.6; }
+    .gate-txt { font-size: 11px; font-weight: bold; fill: #1e293b; text-anchor: middle; }
+    .wire { stroke: #0f172a; stroke-width: 1.4; fill: none; }
+    .wire-p1 { stroke: #2563eb; stroke-width: 2.2; fill: none; }
+    .wire-p2 { stroke: #d97706; stroke-width: 2.2; fill: none; }
+    .wire-fb { stroke: #7c3aed; stroke-width: 1.4; stroke-dasharray: 3,3; fill: none; }
+    .sig-name { font-size: 12px; font-weight: bold; fill: #1e293b; text-anchor: end; }
+    .sig-h2o { stroke: #0284c7; stroke-width: 2.2; fill: none; }
+    .sig-x { stroke: #0d9488; stroke-width: 1.8; fill: none; }
+    .sig-y { stroke: #7c3aed; stroke-width: 1.8; fill: none; }
+    .grid-line { stroke: #e2e8f0; stroke-width: 1.2; stroke-dasharray: 2,2; }
+    .phase-label { font-size: 9.5px; font-weight: bold; fill: #64748b; text-anchor: middle; }
+    .pin-lbl { font-size: 9.5px; fill: #475569; }
+  </style>
+  <marker id="arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+  </marker>
+</defs>
+
+<!-- NAGLOWEK -->
+<rect x="15" y="10" width="1170" height="46" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="35" y="32" class="title">Zadanie 2: Układ sterowania dwiema pompami odwadniającymi (przepompownia)</text>
+<text x="35" y="47" class="subtitle">Pełny schemat ideowy na bramkach logicznych &#8226; Załączanie przy x1=1, wyłączanie przy x2=0 &#8226; Wykresy czasowe</text>
+
+<!-- PANEL LEWY: GRAF PRZEJSC -->
+<rect x="15" y="64" width="410" height="345" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="30" y="86" class="section-title">1. Graf przejść automatu (kod Graya)</text>
+
+<!-- Wezel A: 00 (woda naplywa, pompy off) -->
+<circle cx="100" cy="160" r="36" class="node-circ"/>
+<text x="100" y="152" class="node-txt-main">Stan A</text>
+<text x="100" y="166" class="node-code">y1y2 = 00</text>
+<text x="100" y="180" class="node-txt-sub">P1=0, P2=0</text>
+
+<!-- Wezel B: 01 (odwadnianie P1) -->
+<circle cx="320" cy="160" r="36" class="node-circ"/>
+<text x="320" y="152" class="node-txt-main">Stan B</text>
+<text x="320" y="166" class="node-code">y1y2 = 01</text>
+<text x="320" y="180" class="node-txt-sub" fill="#2563eb" font-weight="bold">P1=1, P2=0</text>
+
+<!-- Wezel C: 11 (woda naplywa powtornie) -->
+<circle cx="320" cy="295" r="36" class="node-circ"/>
+<text x="320" y="287" class="node-txt-main">Stan C</text>
+<text x="320" y="301" class="node-code">y1y2 = 11</text>
+<text x="320" y="315" class="node-txt-sub">P1=0, P2=0</text>
+
+<!-- Wezel D: 10 (odwadnianie P2) -->
+<circle cx="100" cy="295" r="36" class="node-circ"/>
+<text x="100" y="287" class="node-txt-main">Stan D</text>
+<text x="100" y="301" class="node-code">y1y2 = 10</text>
+<text x="100" y="315" class="node-txt-sub" fill="#d97706" font-weight="bold">P1=0, P2=1</text>
+
+<!-- Przejscia -->
+<path d="M 136 160 L 284 160" class="trans-line"/>
+<text x="210" y="152" class="trans-txt" text-anchor="middle">x1=1</text>
+
+<path d="M 320 196 L 320 259" class="trans-line"/>
+<text x="328" y="230" class="trans-txt">x2=0</text>
+
+<path d="M 284 295 L 136 295" class="trans-line"/>
+<text x="210" y="287" class="trans-txt" text-anchor="middle">x1=1</text>
+
+<path d="M 100 259 L 100 196" class="trans-line"/>
+<text x="65" y="230" class="trans-txt">x2=0</text>
+
+<!-- PANEL PRAWY: DEDYKOWANY SCHEMAT BRAMKOWY -->
+<rect x="435" y="64" width="750" height="345" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="450" y="86" class="section-title">2. Schemat ideowy układu na bramkach logicznych (Panel 36)</text>
+
+<!-- Generowanie Y1, Y2 w skroconej formie logicznej -->
+<rect x="450" y="105" width="270" height="135" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="465" y="125" font-size="11" font-weight="bold" fill="#7c3aed">Układ zmiennych stanu (Y1, Y2):</text>
+<text x="465" y="145" font-size="10.5" fill="#1e293b">&#8226; Y1 = x2&#773;&#183;y2 + y1&#183;x2 + y1&#183;y2</text>
+<text x="465" y="165" font-size="10.5" fill="#1e293b">&#8226; Y2 = y1&#773;&#183;x1 + y2&#183;x1&#773; + y1&#773;&#183;y2</text>
+<text x="465" y="190" font-size="10" fill="#64748b">Zrealizowany na 6 bramkach AND,</text>
+<text x="465" y="205" font-size="10" fill="#64748b">2 bramkach OR i pętlach sprzężeń.</text>
+<text x="465" y="225" font-size="10" font-weight="bold" fill="#166534">&#10004; Zmienne stanu y1, y2 podane na wyjścia</text>
+
+<!-- Sekcja Wyjsc P1 i P2 dla Odwadniania -->
+<rect x="740" y="105" width="430" height="235" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="755" y="128" font-size="11.5" font-weight="bold" fill="#0f172a">Bramki logiczne pomp odwadniających:</text>
+
+<!-- Wyjscie P1: bramka AND na y1_bar, y2 -->
+<text x="755" y="155" font-size="10.5" fill="#334155">&#8226; Pompa P1 = y1&#773; &#183; y2 (Bramka AND, aktywna w stanie B):</text>
+<rect x="770" y="165" width="55" height="34" rx="4" class="gate-and"/>
+<text x="797" y="186" class="gate-txt">&amp;</text>
+<line x1="825" y1="182" x2="890" y2="182" class="wire-p1"/>
+<polygon points="890,177 905,182 890,187" fill="#2563eb"/>
+<text x="915" y="186" font-size="11" font-weight="bold" fill="#2563eb">Pompa P1 (LED)</text>
+<text x="752" y="175" class="pin-lbl">y1&#773;</text>
+<text x="752" y="190" class="pin-lbl">y2</text>
+
+<!-- Wyjscie P2: bramka AND na y1, y2_bar -->
+<text x="755" y="235" font-size="10.5" fill="#334155">&#8226; Pompa P2 = y1 &#183; y2&#773; (Bramka AND, aktywna w stanie D):</text>
+<rect x="770" y="245" width="55" height="34" rx="4" class="gate-and"/>
+<text x="797" y="266" class="gate-txt">&amp;</text>
+<line x1="825" y1="262" x2="890" y2="262" class="wire-p2"/>
+<polygon points="890,257 905,262 890,267" fill="#d97706"/>
+<text x="915" y="266" font-size="11" font-weight="bold" fill="#d97706">Pompa P2 (LED)</text>
+<text x="752" y="255" class="pin-lbl">y1</text>
+<text x="752" y="270" class="pin-lbl">y2&#773;</text>
+
+<text x="755" y="315" font-size="10" font-weight="bold" fill="#166534">&#10004; Pompy P1 i P2 włączają się w fazach opróżniania!</text>
+
+<!-- DOL: PRZEBIEGI CZASOWE -->
+<rect x="15" y="420" width="1170" height="305" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="35" y="440" class="section-title">3. Wykres czasowy pracy pomp odwadniających (woda rośnie -> P1 wypompowuje -> rośnie -> P2 wypompowuje)</text>
+
+<line x1="150" y1="450" x2="150" y2="710" class="grid-line"/>
+<line x1="270" y1="450" x2="270" y2="710" class="grid-line"/>
+<line x1="390" y1="450" x2="390" y2="710" class="grid-line"/>
+<line x1="510" y1="450" x2="510" y2="710" class="grid-line"/>
+<line x1="630" y1="450" x2="630" y2="710" class="grid-line"/>
+<line x1="750" y1="450" x2="750" y2="710" class="grid-line"/>
+<line x1="870" y1="450" x2="870" y2="710" class="grid-line"/>
+<line x1="990" y1="450" x2="990" y2="710" class="grid-line"/>
+
+<text x="210" y="455" class="phase-label">1. Woda rośnie</text>
+<text x="330" y="455" class="phase-label">2. P1 odwadnia</text>
+<text x="450" y="455" class="phase-label">3. Woda rośnie</text>
+<text x="570" y="455" class="phase-label">4. P2 odwadnia</text>
+<text x="690" y="455" class="phase-label">5. Woda rośnie</text>
+<text x="810" y="455" class="phase-label">6. P1 odwadnia</text>
+<text x="930" y="455" class="phase-label">7. Woda rośnie</text>
+<text x="1050" y="455" class="phase-label">8. P2 odwadnia</text>
+
+
+<!-- Poziom H2O (odwadnianie) -->
+<text x="140" y="480" class="sig-name">Poziom H2O</text>
+<polyline points="150,490 270,460 390,490 510,460 630,490 750,460 870,490 990,460 1110,490" class="sig-h2o"/>
+
+<!-- x1 -->
+<text x="140" y="520" class="sig-name">x1 (górny)</text>
+<polyline points="150,530 270,530 270,505 300,505 300,530 510,530 510,505 540,505 540,530 750,530 750,505 780,505 780,530 990,530 990,505 1020,505 1020,530 1110,530" class="sig-x"/>
+
+<!-- x2 -->
+<text x="140" y="555" class="sig-name">x2 (dolny)</text>
+<polyline points="150,565 210,565 210,540 390,540 390,565 450,565 450,540 630,540 630,565 690,565 690,540 870,540 870,565 930,565 930,540 1110,540" class="sig-x"/>
+
+<!-- y1 -->
+<text x="140" y="590" class="sig-name">y1 (stan)</text>
+<polyline points="150,600 390,600 390,575 870,575 870,600 1110,600" class="sig-y"/>
+
+<!-- y2 -->
+<text x="140" y="625" class="sig-name">y2 (stan)</text>
+<polyline points="150,635 270,635 270,610 630,610 630,635 750,635 750,610 1110,610" class="sig-y"/>
+
+<!-- P1 -->
+<text x="140" y="660" class="sig-name" style="fill:#2563eb;">Pompa P1</text>
+<polyline points="150,670 270,670 270,650 390,650 390,670 750,670 750,650 870,650 870,670 1110,670" class="wire-p1"/>
+
+<!-- P2 -->
+<text x="140" y="695" class="sig-name" style="fill:#d97706;">Pompa P2</text>
+<polyline points="150,705 510,705 510,685 630,685 630,705 990,705 990,685 1110,685" class="wire-p2"/>
+
+</svg>

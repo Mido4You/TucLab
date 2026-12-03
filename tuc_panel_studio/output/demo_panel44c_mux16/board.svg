@@ -1,0 +1,607 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 426" width="740" height="426" style="background:#151016; font-family: Segoe UI, Arial, sans-serif;">
+<defs>
+  <radialGradient id="screwGrad" cx="35%" cy="35%" r="65%">
+    <stop offset="0%" stop-color="#f5f5f4"/>
+    <stop offset="55%" stop-color="#a8a29e"/>
+    <stop offset="100%" stop-color="#57534e"/>
+  </radialGradient>
+  <radialGradient id="ledRedGlow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#ef4444" stop-opacity="0.95"/>
+    <stop offset="55%" stop-color="#ef4444" stop-opacity="0.35"/>
+    <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="ledGreenGlow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#22c55e" stop-opacity="0.95"/>
+    <stop offset="55%" stop-color="#22c55e" stop-opacity="0.35"/>
+    <stop offset="100%" stop-color="#22c55e" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<rect x="0" y="0" width="740" height="426" fill="#151016"/>
+<g class="tuc-panels-layer">
+<g class="tuc-panel" data-panel-id="35" data-panel-type="35">
+  <rect x="14.0" y="14.0" width="220.0" height="360.0" rx="3" fill="#dbd9d4" stroke="#262128" stroke-width="1.5"/>
+  <rect x="15.0" y="15.0" width="218.0" height="26" fill="#ebe9e4" stroke="#b9b6ae" stroke-width="0.6"/>
+  <rect x="14.0" y="14.0" width="84" height="25" fill="#155734"/>
+  <text x="24.0" y="31.0" fill="#ffffff" font-size="14" font-weight="800" font-family="Segoe UI, Arial, sans-serif">35 Z/Z</text>
+  <g><circle cx="124.0" cy="27.0" r="6.5" fill="url(#screwGrad)" stroke="#64625d" stroke-width="0.8"/><line x1="120.8" y1="27.0" x2="127.2" y2="27.0" stroke="#4b4945" stroke-width="1.1"/><line x1="124.0" y1="24.6" x2="124.0" y2="29.4" stroke="#4b4945" stroke-width="0.9"/></g>
+  <rect x="14.0" y="354.0" width="220.0" height="20" fill="#155734"/>
+  <text x="124.0" y="368.0" text-anchor="middle" fill="#f1f5f9" font-size="8.5" font-weight="700" letter-spacing="0.4" font-family="Segoe UI, Arial, sans-serif">ZADAJNIKI STANÓW LOGICZNYCH</text>
+  <rect x="24.0" y="96.0" width="26" height="24" rx="2" fill="#9ca3af" stroke="#4b5563" stroke-width="1"/>
+  <rect x="26.0" y="108.0" width="22" height="10" rx="1" fill="#d1d5db"/>
+  <line x1="50.0" y1="109.0" x2="90.0" y2="109.0" stroke="#27272a" stroke-width="1.2"/>
+  <path d="M52.0,130.0 h5 v-6 h5 v6 h5 v-6 h5 v6 h5 v-6 h4" fill="none" stroke="#18181b" stroke-width="1.2"/>
+  <text x="66.0" y="141.0" text-anchor="middle" fill="#18181b" font-size="8" font-weight="700">f = 1Hz</text>
+  <rect x="24.0" y="192.0" width="84" height="72" rx="4" fill="#b43b38" stroke="#7f1d1d" stroke-width="1.2"/>
+  <text x="66.0" y="222.0" text-anchor="middle" fill="#fecaca" font-size="6.4" font-weight="700">ZASILACZ PANELI</text>
+  <text x="66.0" y="230.0" text-anchor="middle" fill="#fecaca" font-size="6.4" font-weight="700">CYFROWYCH</text>
+  <text x="66.0" y="238.0" text-anchor="middle" fill="#fecaca" font-size="6.4" font-weight="700">5VDC/6A</text>
+  <text x="100.0" y="208.0" text-anchor="middle" fill="#ffffff" font-size="6.8" font-weight="800">+5V</text>
+  <text x="100.0" y="256.0" text-anchor="middle" fill="#ffffff" font-size="6.8" font-weight="800">0V</text>
+  <text x="116.0" y="62.0" text-anchor="end" fill="#18181b" font-size="11" font-weight="700">1</text>
+  <g class="tuc-switch" data-switch="Z1" style="cursor:pointer;">
+    <rect x="121.0" y="47.0" width="22" height="22" rx="2" fill="#165c33" stroke="#0f3d21" stroke-width="1.4"/>
+    <text x="132.0" y="63.0" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">Z</text>
+  </g>
+  <line x1="144.0" y1="53.0" x2="190.0" y2="53.0" stroke="#27272a" stroke-width="1.25"/>
+  <g class="tuc-socket" data-pin="35.Z1.Z" data-sock="0"><circle cx="172.0" cy="53.0" r="5.3" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="172.0" cy="53.0" r="3.6" fill="#a8a59e"/><circle cx="172.0" cy="53.0" r="2.2" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="35.Z1.Z" data-sock="1"><circle cx="190.0" cy="53.0" r="5.3" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="190.0" cy="53.0" r="3.6" fill="#a8a59e"/><circle cx="190.0" cy="53.0" r="2.2" fill="#18181b"/></g>
+  <g class="tuc-led-wrap" data-led-pin="35.Z1.Z"><circle class="tuc-led-glow" cx="156.0" cy="53.0" r="6.4" fill="url(#ledGreenGlow)" opacity="0.85"/><circle class="tuc-led" data-pin="35.Z1.Z" cx="156.0" cy="53.0" r="2.9" fill="#22c55e" stroke="#166534" stroke-width="0.7"/></g>
+  <text x="204.0" y="56.0" text-anchor="start" fill="#18181b" font-size="9" font-weight="700" font-family="Segoe UI, Arial, sans-serif">Z</text>
+  <line x1="144.0" y1="65.0" x2="190.0" y2="65.0" stroke="#27272a" stroke-width="1.25"/>
+  <g class="tuc-socket" data-pin="35.Z1.Z_bar" data-sock="0"><circle cx="172.0" cy="65.0" r="5.3" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="172.0" cy="65.0" r="3.6" fill="#a8a59e"/><circle cx="172.0" cy="65.0" r="2.2" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="35.Z1.Z_bar" data-sock="1"><circle cx="190.0" cy="65.0" r="5.3" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="190.0" cy="65.0" r="3.6" fill="#a8a59e"/><circle cx="190.0" cy="65.0" r="2.2" fill="#18181b"/></g>
+  <g class="tuc-led-wrap" data-led-pin="35.Z1.Z_bar"><circle class="tuc-led-glow" cx="156.0" cy="65.0" r="6.4" fill="url(#ledRedGlow)" opacity="0.85"/><circle class="tuc-led" data-pin="35.Z1.Z_bar" cx="156.0" cy="65.0" r="2.9" fill="#ef4444" stroke="#991b1b" stroke-width="0.7"/></g>
+  <text x="204.0" y="68.0" text-anchor="start" fill="#18181b" font-size="9" font-weight="700" font-family="Segoe UI, Arial, sans-serif">Z</text><line x1="204.0" y1="60.1" x2="210.0" y2="60.1" stroke="#18181b" stroke-width="1.2"/>
+  <text x="116.0" y="97.0" text-anchor="end" fill="#18181b" font-size="11" font-weight="700">2</text>
+  <g class="tuc-switch" data-switch="Z2" style="cursor:pointer;">
+    <rect x="121.0" y="82.0" width="22" height="22" rx="2" fill="#165c33" stroke="#0f3d21" stroke-width="1.4"/>
+    <text x="132.0" y="98.0" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">Z</text>
+  </g>
+  <line x1="144.0" y1="88.0" x2="190.0" y2="88.0" stroke="#27272a" stroke-width="1.25"/>
+  <g class="tuc-socket" data-pin="35.Z2.Z" data-sock="0"><circle cx="172.0" cy="88.0" r="5.3" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="172.0" cy="88.0" r="3.6" fill="#a8a59e"/><circle cx="172.0" cy="88.0" r="2.2" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="35.Z2.Z" data-sock="1"><circle cx="190.0" cy="88.0" r="5.3" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="190.0" cy="88.0" r="3.6" fill="#a8a59e"/><circle cx="190.0" cy="88.0" r="2.2" fill="#18181b"/></g>
+  <g class="tuc-led-wrap" data-led-pin="35.Z2.Z"><circle class="tuc-led-glow" cx="156.0" cy="88.0" r="6.4" fill="url(#ledGreenGlow)" opacity="0.85"/><circle class="tuc-led" data-pin="35.Z2.Z" cx="156.0" cy="88.0" r="2.9" fill="#22c55e" stroke="#166534" stroke-width="0.7"/></g>
+  <text x="204.0" y="91.0" text-anchor="start" fill="#18181b" font-size="9" font-weight="700" font-family="Segoe UI, Arial, sans-serif">Z</text>
+  <line x1="144.0" y1="100.0" x2="190.0" y2="100.0" stroke="#27272a" stroke-width="1.25"/>
+  <g class="tuc-socket" data-pin="35.Z2.Z_bar" data-sock="0"><circle cx="172.0" cy="100.0" r="5.3" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="172.0" cy="100.0" r="3.6" fill="#a8a59e"/><circle cx="172.0" cy="100.0" r="2.2" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="35.Z2.Z_bar" data-sock="1"><circle cx="190.0" cy="100.0" r="5.3" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="190.0" cy="100.0" r="3.6" fill="#a8a59e"/><circle cx="190.0" cy="100.0" r="2.2" fill="#18181b"/></g>
+  <g class="tuc-led-wrap" data-led-pin="35.Z2.Z_bar"><circle class="tuc-led-glow" cx="156.0" cy="100.0" r="6.4" fill="url(#ledRedGlow)" opacity="0.85"/><circle class="tuc-led" data-pin="35.Z2.Z_bar" cx="156.0" cy="100.0" r="2.9" fill="#ef4444" stroke="#991b1b" stroke-width="0.7"/></g>
+  <text x="204.0" y="103.0" text-anchor="start" fill="#18181b" font-size="9" font-weight="700" font-family="Segoe UI, Arial, sans-serif">Z</text><line x1="204.0" y1="95.1" x2="210.0" y2="95.1" stroke="#18181b" stroke-width="1.2"/>
+  <text x="116.0" y="132.0" text-anchor="end" fill="#18181b" font-size="11" font-weight="700">3</text>
+  <g class="tuc-switch" data-switch="Z3" style="cursor:pointer;">
+    <rect x="121.0" y="117.0" width="22" height="22" rx="2" fill="#165c33" stroke="#0f3d21" stroke-width="1.4"/>
+    <text x="132.0" y="133.0" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">Z</text>
+  </g>
+  <line x1="144.0" y1="123.0" x2="190.0" y2="123.0" stroke="#27272a" stroke-width="1.25"/>
+  <g class="tuc-socket" data-pin="35.Z3.Z" data-sock="0"><circle cx="172.0" cy="123.0" r="5.3" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="172.0" cy="123.0" r="3.6" fill="#a8a59e"/><circle cx="172.0" cy="123.0" r="2.2" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="35.Z3.Z" data-sock="1"><circle cx="190.0" cy="123.0" r="5.3" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="190.0" cy="123.0" r="3.6" fill="#a8a59e"/><circle cx="190.0" cy="123.0" r="2.2" fill="#18181b"/></g>
+  <g class="tuc-led-wrap" data-led-pin="35.Z3.Z"><circle class="tuc-led-glow" cx="156.0" cy="123.0" r="6.4" fill="url(#ledGreenGlow)" opacity="0.85"/><circle class="tuc-led" data-pin="35.Z3.Z" cx="156.0" cy="123.0" r="2.9" fill="#22c55e" stroke="#166534" stroke-width="0.7"/></g>
+  <text x="204.0" y="126.0" text-anchor="start" fill="#18181b" font-size="9" font-weight="700" font-family="Segoe UI, Arial, sans-serif">Z</text>
+  <line x1="144.0" y1="135.0" x2="190.0" y2="135.0" stroke="#27272a" stroke-width="1.25"/>
+  <g class="tuc-socket" data-pin="35.Z3.Z_bar" data-sock="0"><circle cx="172.0" cy="135.0" r="5.3" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="172.0" cy="135.0" r="3.6" fill="#a8a59e"/><circle cx="172.0" cy="135.0" r="2.2" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="35.Z3.Z_bar" data-sock="1"><circle cx="190.0" cy="135.0" r="5.3" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="190.0" cy="135.0" r="3.6" fill="#a8a59e"/><circle cx="190.0" cy="135.0" r="2.2" fill="#18181b"/></g>
+  <g class="tuc-led-wrap" data-led-pin="35.Z3.Z_bar"><circle class="tuc-led-glow" cx="156.0" cy="135.0" r="6.4" fill="url(#ledRedGlow)" opacity="0.85"/><circle class="tuc-led" data-pin="35.Z3.Z_bar" cx="156.0" cy="135.0" r="2.9" fill="#ef4444" stroke="#991b1b" stroke-width="0.7"/></g>
+  <text x="204.0" y="138.0" text-anchor="start" fill="#18181b" font-size="9" font-weight="700" font-family="Segoe UI, Arial, sans-serif">Z</text><line x1="204.0" y1="130.1" x2="210.0" y2="130.1" stroke="#18181b" stroke-width="1.2"/>
+  <text x="116.0" y="167.0" text-anchor="end" fill="#18181b" font-size="11" font-weight="700">4</text>
+  <g class="tuc-switch" data-switch="Z4" style="cursor:pointer;">
+    <rect x="121.0" y="152.0" width="22" height="22" rx="2" fill="#165c33" stroke="#0f3d21" stroke-width="1.4"/>
+    <text x="132.0" y="168.0" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">Z</text>
+  </g>
+  <line x1="144.0" y1="158.0" x2="190.0" y2="158.0" stroke="#27272a" stroke-width="1.25"/>
+  <g class="tuc-socket" data-pin="35.Z4.Z" data-sock="0"><circle cx="172.0" cy="158.0" r="5.3" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="172.0" cy="158.0" r="3.6" fill="#a8a59e"/><circle cx="172.0" cy="158.0" r="2.2" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="35.Z4.Z" data-sock="1"><circle cx="190.0" cy="158.0" r="5.3" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="190.0" cy="158.0" r="3.6" fill="#a8a59e"/><circle cx="190.0" cy="158.0" r="2.2" fill="#18181b"/></g>
+  <g class="tuc-led-wrap" data-led-pin="35.Z4.Z"><circle class="tuc-led-glow" cx="156.0" cy="158.0" r="6.4" fill="url(#ledGreenGlow)" opacity="0.85"/><circle class="tuc-led" data-pin="35.Z4.Z" cx="156.0" cy="158.0" r="2.9" fill="#22c55e" stroke="#166534" stroke-width="0.7"/></g>
+  <text x="204.0" y="161.0" text-anchor="start" fill="#18181b" font-size="9" font-weight="700" font-family="Segoe UI, Arial, sans-serif">Z</text>
+  <line x1="144.0" y1="170.0" x2="190.0" y2="170.0" stroke="#27272a" stroke-width="1.25"/>
+  <g class="tuc-socket" data-pin="35.Z4.Z_bar" data-sock="0"><circle cx="172.0" cy="170.0" r="5.3" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="172.0" cy="170.0" r="3.6" fill="#a8a59e"/><circle cx="172.0" cy="170.0" r="2.2" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="35.Z4.Z_bar" data-sock="1"><circle cx="190.0" cy="170.0" r="5.3" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="190.0" cy="170.0" r="3.6" fill="#a8a59e"/><circle cx="190.0" cy="170.0" r="2.2" fill="#18181b"/></g>
+  <g class="tuc-led-wrap" data-led-pin="35.Z4.Z_bar"><circle class="tuc-led-glow" cx="156.0" cy="170.0" r="6.4" fill="url(#ledRedGlow)" opacity="0.85"/><circle class="tuc-led" data-pin="35.Z4.Z_bar" cx="156.0" cy="170.0" r="2.9" fill="#ef4444" stroke="#991b1b" stroke-width="0.7"/></g>
+  <text x="204.0" y="173.0" text-anchor="start" fill="#18181b" font-size="9" font-weight="700" font-family="Segoe UI, Arial, sans-serif">Z</text><line x1="204.0" y1="165.1" x2="210.0" y2="165.1" stroke="#18181b" stroke-width="1.2"/>
+  <text x="116.0" y="202.0" text-anchor="end" fill="#18181b" font-size="11" font-weight="700">5</text>
+  <g class="tuc-switch" data-switch="Z5" style="cursor:pointer;">
+    <rect x="121.0" y="187.0" width="22" height="22" rx="2" fill="#165c33" stroke="#0f3d21" stroke-width="1.4"/>
+    <text x="132.0" y="203.0" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">Z</text>
+  </g>
+  <line x1="144.0" y1="193.0" x2="190.0" y2="193.0" stroke="#27272a" stroke-width="1.25"/>
+  <g class="tuc-socket" data-pin="35.Z5.Z" data-sock="0"><circle cx="172.0" cy="193.0" r="5.3" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="172.0" cy="193.0" r="3.6" fill="#a8a59e"/><circle cx="172.0" cy="193.0" r="2.2" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="35.Z5.Z" data-sock="1"><circle cx="190.0" cy="193.0" r="5.3" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="190.0" cy="193.0" r="3.6" fill="#a8a59e"/><circle cx="190.0" cy="193.0" r="2.2" fill="#18181b"/></g>
+  <g class="tuc-led-wrap" data-led-pin="35.Z5.Z"><circle class="tuc-led-glow" cx="156.0" cy="193.0" r="6.4" fill="url(#ledGreenGlow)" opacity="0.85"/><circle class="tuc-led" data-pin="35.Z5.Z" cx="156.0" cy="193.0" r="2.9" fill="#22c55e" stroke="#166534" stroke-width="0.7"/></g>
+  <text x="204.0" y="196.0" text-anchor="start" fill="#18181b" font-size="9" font-weight="700" font-family="Segoe UI, Arial, sans-serif">Z</text>
+  <line x1="144.0" y1="205.0" x2="190.0" y2="205.0" stroke="#27272a" stroke-width="1.25"/>
+  <g class="tuc-socket" data-pin="35.Z5.Z_bar" data-sock="0"><circle cx="172.0" cy="205.0" r="5.3" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="172.0" cy="205.0" r="3.6" fill="#a8a59e"/><circle cx="172.0" cy="205.0" r="2.2" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="35.Z5.Z_bar" data-sock="1"><circle cx="190.0" cy="205.0" r="5.3" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="190.0" cy="205.0" r="3.6" fill="#a8a59e"/><circle cx="190.0" cy="205.0" r="2.2" fill="#18181b"/></g>
+  <g class="tuc-led-wrap" data-led-pin="35.Z5.Z_bar"><circle class="tuc-led-glow" cx="156.0" cy="205.0" r="6.4" fill="url(#ledRedGlow)" opacity="0.85"/><circle class="tuc-led" data-pin="35.Z5.Z_bar" cx="156.0" cy="205.0" r="2.9" fill="#ef4444" stroke="#991b1b" stroke-width="0.7"/></g>
+  <text x="204.0" y="208.0" text-anchor="start" fill="#18181b" font-size="9" font-weight="700" font-family="Segoe UI, Arial, sans-serif">Z</text><line x1="204.0" y1="200.1" x2="210.0" y2="200.1" stroke="#18181b" stroke-width="1.2"/>
+  <text x="116.0" y="237.0" text-anchor="end" fill="#18181b" font-size="11" font-weight="700">6</text>
+  <g class="tuc-switch" data-switch="Z6" style="cursor:pointer;">
+    <rect x="121.0" y="222.0" width="22" height="22" rx="2" fill="#165c33" stroke="#0f3d21" stroke-width="1.4"/>
+    <text x="132.0" y="238.0" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">Z</text>
+  </g>
+  <line x1="144.0" y1="228.0" x2="190.0" y2="228.0" stroke="#27272a" stroke-width="1.25"/>
+  <g class="tuc-socket" data-pin="35.Z6.Z" data-sock="0"><circle cx="172.0" cy="228.0" r="5.3" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="172.0" cy="228.0" r="3.6" fill="#a8a59e"/><circle cx="172.0" cy="228.0" r="2.2" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="35.Z6.Z" data-sock="1"><circle cx="190.0" cy="228.0" r="5.3" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="190.0" cy="228.0" r="3.6" fill="#a8a59e"/><circle cx="190.0" cy="228.0" r="2.2" fill="#18181b"/></g>
+  <g class="tuc-led-wrap" data-led-pin="35.Z6.Z"><circle class="tuc-led-glow" cx="156.0" cy="228.0" r="6.4" fill="url(#ledGreenGlow)" opacity="0.85"/><circle class="tuc-led" data-pin="35.Z6.Z" cx="156.0" cy="228.0" r="2.9" fill="#22c55e" stroke="#166534" stroke-width="0.7"/></g>
+  <text x="204.0" y="231.0" text-anchor="start" fill="#18181b" font-size="9" font-weight="700" font-family="Segoe UI, Arial, sans-serif">Z</text>
+  <line x1="144.0" y1="240.0" x2="190.0" y2="240.0" stroke="#27272a" stroke-width="1.25"/>
+  <g class="tuc-socket" data-pin="35.Z6.Z_bar" data-sock="0"><circle cx="172.0" cy="240.0" r="5.3" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="172.0" cy="240.0" r="3.6" fill="#a8a59e"/><circle cx="172.0" cy="240.0" r="2.2" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="35.Z6.Z_bar" data-sock="1"><circle cx="190.0" cy="240.0" r="5.3" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="190.0" cy="240.0" r="3.6" fill="#a8a59e"/><circle cx="190.0" cy="240.0" r="2.2" fill="#18181b"/></g>
+  <g class="tuc-led-wrap" data-led-pin="35.Z6.Z_bar"><circle class="tuc-led-glow" cx="156.0" cy="240.0" r="6.4" fill="url(#ledRedGlow)" opacity="0.85"/><circle class="tuc-led" data-pin="35.Z6.Z_bar" cx="156.0" cy="240.0" r="2.9" fill="#ef4444" stroke="#991b1b" stroke-width="0.7"/></g>
+  <text x="204.0" y="243.0" text-anchor="start" fill="#18181b" font-size="9" font-weight="700" font-family="Segoe UI, Arial, sans-serif">Z</text><line x1="204.0" y1="235.1" x2="210.0" y2="235.1" stroke="#18181b" stroke-width="1.2"/>
+  <text x="116.0" y="272.0" text-anchor="end" fill="#18181b" font-size="11" font-weight="700">7</text>
+  <g class="tuc-switch" data-switch="Z7" style="cursor:pointer;">
+    <rect x="121.0" y="257.0" width="22" height="22" rx="2" fill="#165c33" stroke="#0f3d21" stroke-width="1.4"/>
+    <text x="132.0" y="273.0" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">Z</text>
+  </g>
+  <line x1="144.0" y1="263.0" x2="190.0" y2="263.0" stroke="#27272a" stroke-width="1.25"/>
+  <g class="tuc-socket" data-pin="35.Z7.Z" data-sock="0"><circle cx="172.0" cy="263.0" r="5.3" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="172.0" cy="263.0" r="3.6" fill="#a8a59e"/><circle cx="172.0" cy="263.0" r="2.2" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="35.Z7.Z" data-sock="1"><circle cx="190.0" cy="263.0" r="5.3" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="190.0" cy="263.0" r="3.6" fill="#a8a59e"/><circle cx="190.0" cy="263.0" r="2.2" fill="#18181b"/></g>
+  <g class="tuc-led-wrap" data-led-pin="35.Z7.Z"><circle class="tuc-led-glow" cx="156.0" cy="263.0" r="6.4" fill="url(#ledGreenGlow)" opacity="0.85"/><circle class="tuc-led" data-pin="35.Z7.Z" cx="156.0" cy="263.0" r="2.9" fill="#22c55e" stroke="#166534" stroke-width="0.7"/></g>
+  <text x="204.0" y="266.0" text-anchor="start" fill="#18181b" font-size="9" font-weight="700" font-family="Segoe UI, Arial, sans-serif">Z</text>
+  <line x1="144.0" y1="275.0" x2="190.0" y2="275.0" stroke="#27272a" stroke-width="1.25"/>
+  <g class="tuc-socket" data-pin="35.Z7.Z_bar" data-sock="0"><circle cx="172.0" cy="275.0" r="5.3" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="172.0" cy="275.0" r="3.6" fill="#a8a59e"/><circle cx="172.0" cy="275.0" r="2.2" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="35.Z7.Z_bar" data-sock="1"><circle cx="190.0" cy="275.0" r="5.3" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="190.0" cy="275.0" r="3.6" fill="#a8a59e"/><circle cx="190.0" cy="275.0" r="2.2" fill="#18181b"/></g>
+  <g class="tuc-led-wrap" data-led-pin="35.Z7.Z_bar"><circle class="tuc-led-glow" cx="156.0" cy="275.0" r="6.4" fill="url(#ledRedGlow)" opacity="0.85"/><circle class="tuc-led" data-pin="35.Z7.Z_bar" cx="156.0" cy="275.0" r="2.9" fill="#ef4444" stroke="#991b1b" stroke-width="0.7"/></g>
+  <text x="204.0" y="278.0" text-anchor="start" fill="#18181b" font-size="9" font-weight="700" font-family="Segoe UI, Arial, sans-serif">Z</text><line x1="204.0" y1="270.1" x2="210.0" y2="270.1" stroke="#18181b" stroke-width="1.2"/>
+  <text x="116.0" y="307.0" text-anchor="end" fill="#18181b" font-size="11" font-weight="700">8</text>
+  <g class="tuc-switch" data-switch="Z8" style="cursor:pointer;">
+    <rect x="121.0" y="292.0" width="22" height="22" rx="2" fill="#165c33" stroke="#0f3d21" stroke-width="1.4"/>
+    <text x="132.0" y="308.0" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">Z</text>
+  </g>
+  <line x1="144.0" y1="298.0" x2="190.0" y2="298.0" stroke="#27272a" stroke-width="1.25"/>
+  <g class="tuc-socket" data-pin="35.Z8.Z" data-sock="0"><circle cx="172.0" cy="298.0" r="5.3" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="172.0" cy="298.0" r="3.6" fill="#a8a59e"/><circle cx="172.0" cy="298.0" r="2.2" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="35.Z8.Z" data-sock="1"><circle cx="190.0" cy="298.0" r="5.3" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="190.0" cy="298.0" r="3.6" fill="#a8a59e"/><circle cx="190.0" cy="298.0" r="2.2" fill="#18181b"/></g>
+  <g class="tuc-led-wrap" data-led-pin="35.Z8.Z"><circle class="tuc-led-glow" cx="156.0" cy="298.0" r="6.4" fill="url(#ledGreenGlow)" opacity="0.85"/><circle class="tuc-led" data-pin="35.Z8.Z" cx="156.0" cy="298.0" r="2.9" fill="#22c55e" stroke="#166534" stroke-width="0.7"/></g>
+  <text x="204.0" y="301.0" text-anchor="start" fill="#18181b" font-size="9" font-weight="700" font-family="Segoe UI, Arial, sans-serif">Z</text>
+  <line x1="144.0" y1="310.0" x2="190.0" y2="310.0" stroke="#27272a" stroke-width="1.25"/>
+  <g class="tuc-socket" data-pin="35.Z8.Z_bar" data-sock="0"><circle cx="172.0" cy="310.0" r="5.3" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="172.0" cy="310.0" r="3.6" fill="#a8a59e"/><circle cx="172.0" cy="310.0" r="2.2" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="35.Z8.Z_bar" data-sock="1"><circle cx="190.0" cy="310.0" r="5.3" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="190.0" cy="310.0" r="3.6" fill="#a8a59e"/><circle cx="190.0" cy="310.0" r="2.2" fill="#18181b"/></g>
+  <g class="tuc-led-wrap" data-led-pin="35.Z8.Z_bar"><circle class="tuc-led-glow" cx="156.0" cy="310.0" r="6.4" fill="url(#ledRedGlow)" opacity="0.85"/><circle class="tuc-led" data-pin="35.Z8.Z_bar" cx="156.0" cy="310.0" r="2.9" fill="#ef4444" stroke="#991b1b" stroke-width="0.7"/></g>
+  <text x="204.0" y="313.0" text-anchor="start" fill="#18181b" font-size="9" font-weight="700" font-family="Segoe UI, Arial, sans-serif">Z</text><line x1="204.0" y1="305.1" x2="210.0" y2="305.1" stroke="#18181b" stroke-width="1.2"/>
+  <g class="tuc-socket" data-pin="35.CLK.Y" data-sock="0"><circle cx="68.0" cy="109.0" r="5.3" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="68.0" cy="109.0" r="3.6" fill="#a8a59e"/><circle cx="68.0" cy="109.0" r="2.2" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="35.CLK.Y" data-sock="1"><circle cx="84.0" cy="109.0" r="5.3" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="84.0" cy="109.0" r="3.6" fill="#a8a59e"/><circle cx="84.0" cy="109.0" r="2.2" fill="#18181b"/></g>
+  <g class="tuc-led-wrap" data-led-pin="35.CLK.Y"><circle class="tuc-led-glow" cx="56.0" cy="120.0" r="6.4" fill="url(#ledGreenGlow)" opacity="0.85"/><circle class="tuc-led" data-pin="35.CLK.Y" cx="56.0" cy="120.0" r="2.9" fill="#22c55e" stroke="#166534" stroke-width="0.7"/></g>
+  <g class="tuc-socket" data-pin="35.V5.OUT" data-sock="0"><circle cx="52.0" cy="205.0" r="5.3" fill="#dc2626" stroke="#1c1917" stroke-width="0.85"/><circle cx="52.0" cy="205.0" r="3.6" fill="#fca5a5"/><circle cx="52.0" cy="205.0" r="2.2" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="35.V5.OUT" data-sock="1"><circle cx="68.0" cy="205.0" r="5.3" fill="#dc2626" stroke="#1c1917" stroke-width="0.85"/><circle cx="68.0" cy="205.0" r="3.6" fill="#fca5a5"/><circle cx="68.0" cy="205.0" r="2.2" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="35.V5.OUT" data-sock="2"><circle cx="84.0" cy="205.0" r="5.3" fill="#dc2626" stroke="#1c1917" stroke-width="0.85"/><circle cx="84.0" cy="205.0" r="3.6" fill="#fca5a5"/><circle cx="84.0" cy="205.0" r="2.2" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="35.GND.OUT" data-sock="0"><circle cx="52.0" cy="253.0" r="5.3" fill="#16a34a" stroke="#1c1917" stroke-width="0.85"/><circle cx="52.0" cy="253.0" r="3.6" fill="#86efac"/><circle cx="52.0" cy="253.0" r="2.2" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="35.GND.OUT" data-sock="1"><circle cx="68.0" cy="253.0" r="5.3" fill="#16a34a" stroke="#1c1917" stroke-width="0.85"/><circle cx="68.0" cy="253.0" r="3.6" fill="#86efac"/><circle cx="68.0" cy="253.0" r="2.2" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="35.GND.OUT" data-sock="2"><circle cx="84.0" cy="253.0" r="5.3" fill="#16a34a" stroke="#1c1917" stroke-width="0.85"/><circle cx="84.0" cy="253.0" r="3.6" fill="#86efac"/><circle cx="84.0" cy="253.0" r="2.2" fill="#18181b"/></g>
+</g>
+<g class="tuc-panel" data-panel-id="44C#1" data-panel-type="44C">
+  <rect x="246.0" y="14.0" width="248.0" height="360.0" rx="3" fill="#dbd9d4" stroke="#262128" stroke-width="1.5"/>
+  <rect x="247.0" y="15.0" width="246.0" height="26" fill="#ebe9e4" stroke="#b9b6ae" stroke-width="0.6"/>
+  <rect x="246.0" y="14.0" width="84" height="25" fill="#21534a"/>
+  <text x="256.0" y="31.0" fill="#ffffff" font-size="14" font-weight="800" font-family="Segoe UI, Arial, sans-serif">44C</text>
+  <g><circle cx="370.0" cy="27.0" r="6.5" fill="url(#screwGrad)" stroke="#64625d" stroke-width="0.8"/><line x1="366.8" y1="27.0" x2="373.2" y2="27.0" stroke="#4b4945" stroke-width="1.1"/><line x1="370.0" y1="24.6" x2="370.0" y2="29.4" stroke="#4b4945" stroke-width="0.9"/></g>
+  <g><rect x="473.0" y="19.0" width="15" height="15" rx="2" fill="#b43b38" stroke="#7f1d1d" stroke-width="0.8"/><path d="M477.0,23.0 L484.0,30.0 M484.0,23.0 L477.0,30.0" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/></g>
+  <rect x="246.0" y="354.0" width="248.0" height="20" fill="#21534a"/>
+  <text x="370.0" y="368.0" text-anchor="middle" fill="#f1f5f9" font-size="8.5" font-weight="700" letter-spacing="0.4" font-family="Segoe UI, Arial, sans-serif">MULTIPLEKSER</text>
+  <line x1="266.0" y1="80.0" x2="266.0" y2="196.0" stroke="#3f3f46" stroke-width="1.3"/>
+  <line x1="266.0" y1="216.0" x2="266.0" y2="338.0" stroke="#3f3f46" stroke-width="1.3"/>
+  <line x1="261.0" y1="338.0" x2="271.0" y2="338.0" stroke="#3f3f46" stroke-width="1.4"/>
+  <rect x="254.0" y="188.0" width="44" height="34" rx="3" fill="#c7c5bf" stroke="#57534e" stroke-width="1"/>
+  <polygon points="254.0,195.0 260.0,205.0 254.0,215.0" fill="#b91c1c"/>
+  <circle cx="266.0" cy="197.5" r="3.1" fill="#262626" stroke="#78716c" stroke-width="0.8"/>
+  <circle cx="266.0" cy="212.5" r="3.1" fill="#262626" stroke="#78716c" stroke-width="0.8"/>
+  <text x="284.0" y="200.5" text-anchor="middle" fill="#b91c1c" font-size="6.6" font-weight="800">+5V</text>
+  <text x="279.0" y="208.0" text-anchor="middle" fill="#27272a" font-size="4.8" font-weight="700">ZASILANIE</text>
+  <text x="284.0" y="216.0" text-anchor="middle" fill="#15803d" font-size="6.6" font-weight="800">0V</text>
+  <g class="tuc-socket" data-pin="44C#1.V5.OUT" data-sock="0"><circle cx="266.0" cy="80.0" r="3.9" fill="#dc2626" stroke="#1c1917" stroke-width="0.85"/><circle cx="266.0" cy="80.0" r="2.7" fill="#fca5a5"/><circle cx="266.0" cy="80.0" r="1.6" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="44C#1.V5.OUT" data-sock="1"><circle cx="266.0" cy="96.0" r="3.9" fill="#dc2626" stroke="#1c1917" stroke-width="0.85"/><circle cx="266.0" cy="96.0" r="2.7" fill="#fca5a5"/><circle cx="266.0" cy="96.0" r="1.6" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="44C#1.V5.OUT" data-sock="2"><circle cx="266.0" cy="112.0" r="3.9" fill="#dc2626" stroke="#1c1917" stroke-width="0.85"/><circle cx="266.0" cy="112.0" r="2.7" fill="#fca5a5"/><circle cx="266.0" cy="112.0" r="1.6" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="44C#1.V5.OUT" data-sock="3"><circle cx="266.0" cy="128.0" r="3.9" fill="#dc2626" stroke="#1c1917" stroke-width="0.85"/><circle cx="266.0" cy="128.0" r="2.7" fill="#fca5a5"/><circle cx="266.0" cy="128.0" r="1.6" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="44C#1.V5.OUT" data-sock="4"><circle cx="266.0" cy="144.0" r="3.9" fill="#dc2626" stroke="#1c1917" stroke-width="0.85"/><circle cx="266.0" cy="144.0" r="2.7" fill="#fca5a5"/><circle cx="266.0" cy="144.0" r="1.6" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="44C#1.V5.OUT" data-sock="5"><circle cx="266.0" cy="160.0" r="3.9" fill="#dc2626" stroke="#1c1917" stroke-width="0.85"/><circle cx="266.0" cy="160.0" r="2.7" fill="#fca5a5"/><circle cx="266.0" cy="160.0" r="1.6" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="44C#1.V5.OUT" data-sock="6"><circle cx="266.0" cy="176.0" r="3.9" fill="#dc2626" stroke="#1c1917" stroke-width="0.85"/><circle cx="266.0" cy="176.0" r="2.7" fill="#fca5a5"/><circle cx="266.0" cy="176.0" r="1.6" fill="#18181b"/></g>
+  <g class="tuc-led-wrap" data-led-pin="44C#1.V5.OUT"><circle class="tuc-led-glow" cx="277.0" cy="112.0" r="5.1" fill="url(#ledRedGlow)" opacity="0.85"/><circle class="tuc-led" data-pin="44C#1.V5.OUT" cx="277.0" cy="112.0" r="2.3" fill="#ef4444" stroke="#991b1b" stroke-width="0.7"/></g>
+  <text x="282.5" y="115.0" fill="#18181b" font-size="8" font-weight="700">1</text>
+  <g class="tuc-socket" data-pin="44C#1.GND.OUT" data-sock="0"><circle cx="266.0" cy="234.0" r="3.9" fill="#16a34a" stroke="#1c1917" stroke-width="0.85"/><circle cx="266.0" cy="234.0" r="2.7" fill="#86efac"/><circle cx="266.0" cy="234.0" r="1.6" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="44C#1.GND.OUT" data-sock="1"><circle cx="266.0" cy="250.0" r="3.9" fill="#16a34a" stroke="#1c1917" stroke-width="0.85"/><circle cx="266.0" cy="250.0" r="2.7" fill="#86efac"/><circle cx="266.0" cy="250.0" r="1.6" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="44C#1.GND.OUT" data-sock="2"><circle cx="266.0" cy="266.0" r="3.9" fill="#16a34a" stroke="#1c1917" stroke-width="0.85"/><circle cx="266.0" cy="266.0" r="2.7" fill="#86efac"/><circle cx="266.0" cy="266.0" r="1.6" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="44C#1.GND.OUT" data-sock="3"><circle cx="266.0" cy="282.0" r="3.9" fill="#16a34a" stroke="#1c1917" stroke-width="0.85"/><circle cx="266.0" cy="282.0" r="2.7" fill="#86efac"/><circle cx="266.0" cy="282.0" r="1.6" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="44C#1.GND.OUT" data-sock="4"><circle cx="266.0" cy="298.0" r="3.9" fill="#16a34a" stroke="#1c1917" stroke-width="0.85"/><circle cx="266.0" cy="298.0" r="2.7" fill="#86efac"/><circle cx="266.0" cy="298.0" r="1.6" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="44C#1.GND.OUT" data-sock="5"><circle cx="266.0" cy="314.0" r="3.9" fill="#16a34a" stroke="#1c1917" stroke-width="0.85"/><circle cx="266.0" cy="314.0" r="2.7" fill="#86efac"/><circle cx="266.0" cy="314.0" r="1.6" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="44C#1.GND.OUT" data-sock="6"><circle cx="266.0" cy="330.0" r="3.9" fill="#16a34a" stroke="#1c1917" stroke-width="0.85"/><circle cx="266.0" cy="330.0" r="2.7" fill="#86efac"/><circle cx="266.0" cy="330.0" r="1.6" fill="#18181b"/></g>
+  <g class="tuc-led-wrap" data-led-pin="44C#1.GND.OUT"><circle class="tuc-led-glow" cx="277.0" cy="282.0" r="5.1" fill="url(#ledGreenGlow)" opacity="0.85"/><circle class="tuc-led" data-pin="44C#1.GND.OUT" cx="277.0" cy="282.0" r="2.3" fill="#22c55e" stroke="#166534" stroke-width="0.7"/></g>
+  <text x="282.5" y="285.0" fill="#18181b" font-size="8" font-weight="700">0</text>
+  <path d="M346.0,58.0 H410.0 V78.0" fill="none" stroke="#27272a" stroke-width="1.2"/>
+  <text x="335.0" y="61.0" text-anchor="end" fill="#18181b" font-size="8.5" font-weight="700" font-family="Segoe UI, Arial, sans-serif">E</text><line x1="329.0" y1="53.5" x2="335.0" y2="53.5" stroke="#18181b" stroke-width="1.2"/>
+  <g class="tuc-socket" data-pin="44C#1.MUX1.E_bar" data-sock="0"><circle cx="346.0" cy="58.0" r="3.9" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="346.0" cy="58.0" r="2.7" fill="#a8a59e"/><circle cx="346.0" cy="58.0" r="1.6" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="44C#1.MUX1.E_bar" data-sock="1"><circle cx="360.0" cy="58.0" r="3.9" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="360.0" cy="58.0" r="2.7" fill="#a8a59e"/><circle cx="360.0" cy="58.0" r="1.6" fill="#18181b"/></g>
+  <g class="tuc-led-wrap" data-led-pin="44C#1.MUX1.E_bar"><circle class="tuc-led-glow" cx="372.0" cy="58.0" r="5.3" fill="url(#ledGreenGlow)" opacity="0.85"/><circle class="tuc-led" data-pin="44C#1.MUX1.E_bar" cx="372.0" cy="58.0" r="2.4" fill="#22c55e" stroke="#166534" stroke-width="0.7"/></g>
+  <line x1="342.0" y1="88.0" x2="382.0" y2="88.0" stroke="#27272a" stroke-width="1.05"/>
+  <text x="336.0" y="90.8" text-anchor="end" fill="#18181b" font-size="7.2" font-weight="700">I0</text>
+  <g class="tuc-socket" data-pin="44C#1.MUX1.I0" data-sock="0"><circle cx="342.0" cy="88.0" r="3.8" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="342.0" cy="88.0" r="2.6" fill="#a8a59e"/><circle cx="342.0" cy="88.0" r="1.6" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="44C#1.MUX1.I0" data-sock="1"><circle cx="356.0" cy="88.0" r="3.8" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="356.0" cy="88.0" r="2.6" fill="#a8a59e"/><circle cx="356.0" cy="88.0" r="1.6" fill="#18181b"/></g>
+  <line x1="322.0" y1="101.0" x2="382.0" y2="101.0" stroke="#27272a" stroke-width="1.05"/>
+  <text x="316.0" y="103.8" text-anchor="end" fill="#18181b" font-size="7.2" font-weight="700">I1</text>
+  <g class="tuc-socket" data-pin="44C#1.MUX1.I1" data-sock="0"><circle cx="322.0" cy="101.0" r="3.8" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="322.0" cy="101.0" r="2.6" fill="#a8a59e"/><circle cx="322.0" cy="101.0" r="1.6" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="44C#1.MUX1.I1" data-sock="1"><circle cx="336.0" cy="101.0" r="3.8" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="336.0" cy="101.0" r="2.6" fill="#a8a59e"/><circle cx="336.0" cy="101.0" r="1.6" fill="#18181b"/></g>
+  <line x1="342.0" y1="114.0" x2="382.0" y2="114.0" stroke="#27272a" stroke-width="1.05"/>
+  <text x="336.0" y="116.8" text-anchor="end" fill="#18181b" font-size="7.2" font-weight="700">I2</text>
+  <g class="tuc-socket" data-pin="44C#1.MUX1.I2" data-sock="0"><circle cx="342.0" cy="114.0" r="3.8" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="342.0" cy="114.0" r="2.6" fill="#a8a59e"/><circle cx="342.0" cy="114.0" r="1.6" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="44C#1.MUX1.I2" data-sock="1"><circle cx="356.0" cy="114.0" r="3.8" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="356.0" cy="114.0" r="2.6" fill="#a8a59e"/><circle cx="356.0" cy="114.0" r="1.6" fill="#18181b"/></g>
+  <line x1="322.0" y1="127.0" x2="382.0" y2="127.0" stroke="#27272a" stroke-width="1.05"/>
+  <text x="316.0" y="129.8" text-anchor="end" fill="#18181b" font-size="7.2" font-weight="700">I3</text>
+  <g class="tuc-socket" data-pin="44C#1.MUX1.I3" data-sock="0"><circle cx="322.0" cy="127.0" r="3.8" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="322.0" cy="127.0" r="2.6" fill="#a8a59e"/><circle cx="322.0" cy="127.0" r="1.6" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="44C#1.MUX1.I3" data-sock="1"><circle cx="336.0" cy="127.0" r="3.8" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="336.0" cy="127.0" r="2.6" fill="#a8a59e"/><circle cx="336.0" cy="127.0" r="1.6" fill="#18181b"/></g>
+  <line x1="342.0" y1="140.0" x2="382.0" y2="140.0" stroke="#27272a" stroke-width="1.05"/>
+  <text x="336.0" y="142.8" text-anchor="end" fill="#18181b" font-size="7.2" font-weight="700">I4</text>
+  <g class="tuc-socket" data-pin="44C#1.MUX1.I4" data-sock="0"><circle cx="342.0" cy="140.0" r="3.8" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="342.0" cy="140.0" r="2.6" fill="#a8a59e"/><circle cx="342.0" cy="140.0" r="1.6" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="44C#1.MUX1.I4" data-sock="1"><circle cx="356.0" cy="140.0" r="3.8" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="356.0" cy="140.0" r="2.6" fill="#a8a59e"/><circle cx="356.0" cy="140.0" r="1.6" fill="#18181b"/></g>
+  <line x1="322.0" y1="153.0" x2="382.0" y2="153.0" stroke="#27272a" stroke-width="1.05"/>
+  <text x="316.0" y="155.8" text-anchor="end" fill="#18181b" font-size="7.2" font-weight="700">I5</text>
+  <g class="tuc-socket" data-pin="44C#1.MUX1.I5" data-sock="0"><circle cx="322.0" cy="153.0" r="3.8" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="322.0" cy="153.0" r="2.6" fill="#a8a59e"/><circle cx="322.0" cy="153.0" r="1.6" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="44C#1.MUX1.I5" data-sock="1"><circle cx="336.0" cy="153.0" r="3.8" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="336.0" cy="153.0" r="2.6" fill="#a8a59e"/><circle cx="336.0" cy="153.0" r="1.6" fill="#18181b"/></g>
+  <line x1="342.0" y1="166.0" x2="382.0" y2="166.0" stroke="#27272a" stroke-width="1.05"/>
+  <text x="336.0" y="168.8" text-anchor="end" fill="#18181b" font-size="7.2" font-weight="700">I6</text>
+  <g class="tuc-socket" data-pin="44C#1.MUX1.I6" data-sock="0"><circle cx="342.0" cy="166.0" r="3.8" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="342.0" cy="166.0" r="2.6" fill="#a8a59e"/><circle cx="342.0" cy="166.0" r="1.6" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="44C#1.MUX1.I6" data-sock="1"><circle cx="356.0" cy="166.0" r="3.8" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="356.0" cy="166.0" r="2.6" fill="#a8a59e"/><circle cx="356.0" cy="166.0" r="1.6" fill="#18181b"/></g>
+  <line x1="322.0" y1="179.0" x2="382.0" y2="179.0" stroke="#27272a" stroke-width="1.05"/>
+  <text x="316.0" y="181.8" text-anchor="end" fill="#18181b" font-size="7.2" font-weight="700">I7</text>
+  <g class="tuc-socket" data-pin="44C#1.MUX1.I7" data-sock="0"><circle cx="322.0" cy="179.0" r="3.8" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="322.0" cy="179.0" r="2.6" fill="#a8a59e"/><circle cx="322.0" cy="179.0" r="1.6" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="44C#1.MUX1.I7" data-sock="1"><circle cx="336.0" cy="179.0" r="3.8" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="336.0" cy="179.0" r="2.6" fill="#a8a59e"/><circle cx="336.0" cy="179.0" r="1.6" fill="#18181b"/></g>
+  <line x1="342.0" y1="192.0" x2="382.0" y2="192.0" stroke="#27272a" stroke-width="1.05"/>
+  <text x="336.0" y="194.8" text-anchor="end" fill="#18181b" font-size="7.2" font-weight="700">I8</text>
+  <g class="tuc-socket" data-pin="44C#1.MUX1.I8" data-sock="0"><circle cx="342.0" cy="192.0" r="3.8" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="342.0" cy="192.0" r="2.6" fill="#a8a59e"/><circle cx="342.0" cy="192.0" r="1.6" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="44C#1.MUX1.I8" data-sock="1"><circle cx="356.0" cy="192.0" r="3.8" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="356.0" cy="192.0" r="2.6" fill="#a8a59e"/><circle cx="356.0" cy="192.0" r="1.6" fill="#18181b"/></g>
+  <line x1="322.0" y1="205.0" x2="382.0" y2="205.0" stroke="#27272a" stroke-width="1.05"/>
+  <text x="316.0" y="207.8" text-anchor="end" fill="#18181b" font-size="7.2" font-weight="700">I9</text>
+  <g class="tuc-socket" data-pin="44C#1.MUX1.I9" data-sock="0"><circle cx="322.0" cy="205.0" r="3.8" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="322.0" cy="205.0" r="2.6" fill="#a8a59e"/><circle cx="322.0" cy="205.0" r="1.6" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="44C#1.MUX1.I9" data-sock="1"><circle cx="336.0" cy="205.0" r="3.8" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="336.0" cy="205.0" r="2.6" fill="#a8a59e"/><circle cx="336.0" cy="205.0" r="1.6" fill="#18181b"/></g>
+  <line x1="342.0" y1="218.0" x2="382.0" y2="218.0" stroke="#27272a" stroke-width="1.05"/>
+  <text x="336.0" y="220.8" text-anchor="end" fill="#18181b" font-size="7.2" font-weight="700">I10</text>
+  <g class="tuc-socket" data-pin="44C#1.MUX1.I10" data-sock="0"><circle cx="342.0" cy="218.0" r="3.8" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="342.0" cy="218.0" r="2.6" fill="#a8a59e"/><circle cx="342.0" cy="218.0" r="1.6" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="44C#1.MUX1.I10" data-sock="1"><circle cx="356.0" cy="218.0" r="3.8" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="356.0" cy="218.0" r="2.6" fill="#a8a59e"/><circle cx="356.0" cy="218.0" r="1.6" fill="#18181b"/></g>
+  <line x1="322.0" y1="231.0" x2="382.0" y2="231.0" stroke="#27272a" stroke-width="1.05"/>
+  <text x="316.0" y="233.8" text-anchor="end" fill="#18181b" font-size="7.2" font-weight="700">I11</text>
+  <g class="tuc-socket" data-pin="44C#1.MUX1.I11" data-sock="0"><circle cx="322.0" cy="231.0" r="3.8" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="322.0" cy="231.0" r="2.6" fill="#a8a59e"/><circle cx="322.0" cy="231.0" r="1.6" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="44C#1.MUX1.I11" data-sock="1"><circle cx="336.0" cy="231.0" r="3.8" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="336.0" cy="231.0" r="2.6" fill="#a8a59e"/><circle cx="336.0" cy="231.0" r="1.6" fill="#18181b"/></g>
+  <line x1="342.0" y1="244.0" x2="382.0" y2="244.0" stroke="#27272a" stroke-width="1.05"/>
+  <text x="336.0" y="246.8" text-anchor="end" fill="#18181b" font-size="7.2" font-weight="700">I12</text>
+  <g class="tuc-socket" data-pin="44C#1.MUX1.I12" data-sock="0"><circle cx="342.0" cy="244.0" r="3.8" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="342.0" cy="244.0" r="2.6" fill="#a8a59e"/><circle cx="342.0" cy="244.0" r="1.6" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="44C#1.MUX1.I12" data-sock="1"><circle cx="356.0" cy="244.0" r="3.8" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="356.0" cy="244.0" r="2.6" fill="#a8a59e"/><circle cx="356.0" cy="244.0" r="1.6" fill="#18181b"/></g>
+  <line x1="322.0" y1="257.0" x2="382.0" y2="257.0" stroke="#27272a" stroke-width="1.05"/>
+  <text x="316.0" y="259.8" text-anchor="end" fill="#18181b" font-size="7.2" font-weight="700">I13</text>
+  <g class="tuc-socket" data-pin="44C#1.MUX1.I13" data-sock="0"><circle cx="322.0" cy="257.0" r="3.8" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="322.0" cy="257.0" r="2.6" fill="#a8a59e"/><circle cx="322.0" cy="257.0" r="1.6" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="44C#1.MUX1.I13" data-sock="1"><circle cx="336.0" cy="257.0" r="3.8" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="336.0" cy="257.0" r="2.6" fill="#a8a59e"/><circle cx="336.0" cy="257.0" r="1.6" fill="#18181b"/></g>
+  <line x1="342.0" y1="270.0" x2="382.0" y2="270.0" stroke="#27272a" stroke-width="1.05"/>
+  <text x="336.0" y="272.8" text-anchor="end" fill="#18181b" font-size="7.2" font-weight="700">I14</text>
+  <g class="tuc-socket" data-pin="44C#1.MUX1.I14" data-sock="0"><circle cx="342.0" cy="270.0" r="3.8" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="342.0" cy="270.0" r="2.6" fill="#a8a59e"/><circle cx="342.0" cy="270.0" r="1.6" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="44C#1.MUX1.I14" data-sock="1"><circle cx="356.0" cy="270.0" r="3.8" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="356.0" cy="270.0" r="2.6" fill="#a8a59e"/><circle cx="356.0" cy="270.0" r="1.6" fill="#18181b"/></g>
+  <line x1="322.0" y1="283.0" x2="382.0" y2="283.0" stroke="#27272a" stroke-width="1.05"/>
+  <text x="316.0" y="285.8" text-anchor="end" fill="#18181b" font-size="7.2" font-weight="700">I15</text>
+  <g class="tuc-socket" data-pin="44C#1.MUX1.I15" data-sock="0"><circle cx="322.0" cy="283.0" r="3.8" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="322.0" cy="283.0" r="2.6" fill="#a8a59e"/><circle cx="322.0" cy="283.0" r="1.6" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="44C#1.MUX1.I15" data-sock="1"><circle cx="336.0" cy="283.0" r="3.8" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="336.0" cy="283.0" r="2.6" fill="#a8a59e"/><circle cx="336.0" cy="283.0" r="1.6" fill="#18181b"/></g>
+  <line x1="388.0" y1="290.0" x2="388.0" y2="323.0" stroke="#27272a" stroke-width="1.15"/>
+  <polyline points="385.5,294.0 388.0,290.5 390.5,294.0" fill="none" stroke="#18181b" stroke-width="1.1"/>
+  <g class="tuc-led-wrap" data-led-pin="44C#1.MUX1.A"><circle class="tuc-led-glow" cx="388.0" cy="296.0" r="5.1" fill="url(#ledGreenGlow)" opacity="0.85"/><circle class="tuc-led" data-pin="44C#1.MUX1.A" cx="388.0" cy="296.0" r="2.3" fill="#22c55e" stroke="#166534" stroke-width="0.7"/></g>
+  <g class="tuc-socket" data-pin="44C#1.MUX1.A" data-sock="0"><circle cx="388.0" cy="308.0" r="3.8" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="388.0" cy="308.0" r="2.6" fill="#a8a59e"/><circle cx="388.0" cy="308.0" r="1.6" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="44C#1.MUX1.A" data-sock="1"><circle cx="388.0" cy="323.0" r="3.8" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="388.0" cy="323.0" r="2.6" fill="#a8a59e"/><circle cx="388.0" cy="323.0" r="1.6" fill="#18181b"/></g>
+  <text x="388.0" y="340.0" text-anchor="middle" fill="#18181b" font-size="8.2" font-weight="800">A</text>
+  <line x1="402.0" y1="290.0" x2="402.0" y2="323.0" stroke="#27272a" stroke-width="1.15"/>
+  <polyline points="399.5,294.0 402.0,290.5 404.5,294.0" fill="none" stroke="#18181b" stroke-width="1.1"/>
+  <g class="tuc-led-wrap" data-led-pin="44C#1.MUX1.B"><circle class="tuc-led-glow" cx="402.0" cy="296.0" r="5.1" fill="url(#ledGreenGlow)" opacity="0.85"/><circle class="tuc-led" data-pin="44C#1.MUX1.B" cx="402.0" cy="296.0" r="2.3" fill="#22c55e" stroke="#166534" stroke-width="0.7"/></g>
+  <g class="tuc-socket" data-pin="44C#1.MUX1.B" data-sock="0"><circle cx="402.0" cy="308.0" r="3.8" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="402.0" cy="308.0" r="2.6" fill="#a8a59e"/><circle cx="402.0" cy="308.0" r="1.6" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="44C#1.MUX1.B" data-sock="1"><circle cx="402.0" cy="323.0" r="3.8" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="402.0" cy="323.0" r="2.6" fill="#a8a59e"/><circle cx="402.0" cy="323.0" r="1.6" fill="#18181b"/></g>
+  <text x="402.0" y="340.0" text-anchor="middle" fill="#18181b" font-size="8.2" font-weight="800">B</text>
+  <line x1="416.0" y1="290.0" x2="416.0" y2="323.0" stroke="#27272a" stroke-width="1.15"/>
+  <polyline points="413.5,294.0 416.0,290.5 418.5,294.0" fill="none" stroke="#18181b" stroke-width="1.1"/>
+  <g class="tuc-led-wrap" data-led-pin="44C#1.MUX1.C"><circle class="tuc-led-glow" cx="416.0" cy="296.0" r="5.1" fill="url(#ledGreenGlow)" opacity="0.85"/><circle class="tuc-led" data-pin="44C#1.MUX1.C" cx="416.0" cy="296.0" r="2.3" fill="#22c55e" stroke="#166534" stroke-width="0.7"/></g>
+  <g class="tuc-socket" data-pin="44C#1.MUX1.C" data-sock="0"><circle cx="416.0" cy="308.0" r="3.8" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="416.0" cy="308.0" r="2.6" fill="#a8a59e"/><circle cx="416.0" cy="308.0" r="1.6" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="44C#1.MUX1.C" data-sock="1"><circle cx="416.0" cy="323.0" r="3.8" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="416.0" cy="323.0" r="2.6" fill="#a8a59e"/><circle cx="416.0" cy="323.0" r="1.6" fill="#18181b"/></g>
+  <text x="416.0" y="340.0" text-anchor="middle" fill="#18181b" font-size="8.2" font-weight="800">C</text>
+  <line x1="430.0" y1="290.0" x2="430.0" y2="323.0" stroke="#27272a" stroke-width="1.15"/>
+  <polyline points="427.5,294.0 430.0,290.5 432.5,294.0" fill="none" stroke="#18181b" stroke-width="1.1"/>
+  <g class="tuc-led-wrap" data-led-pin="44C#1.MUX1.D"><circle class="tuc-led-glow" cx="430.0" cy="296.0" r="5.1" fill="url(#ledGreenGlow)" opacity="0.85"/><circle class="tuc-led" data-pin="44C#1.MUX1.D" cx="430.0" cy="296.0" r="2.3" fill="#22c55e" stroke="#166534" stroke-width="0.7"/></g>
+  <g class="tuc-socket" data-pin="44C#1.MUX1.D" data-sock="0"><circle cx="430.0" cy="308.0" r="3.8" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="430.0" cy="308.0" r="2.6" fill="#a8a59e"/><circle cx="430.0" cy="308.0" r="1.6" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="44C#1.MUX1.D" data-sock="1"><circle cx="430.0" cy="323.0" r="3.8" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="430.0" cy="323.0" r="2.6" fill="#a8a59e"/><circle cx="430.0" cy="323.0" r="1.6" fill="#18181b"/></g>
+  <text x="430.0" y="340.0" text-anchor="middle" fill="#18181b" font-size="8.2" font-weight="800">D</text>
+  <line x1="438.0" y1="186.0" x2="475.0" y2="186.0" stroke="#27272a" stroke-width="1.25"/>
+  <g class="tuc-socket" data-pin="44C#1.MUX1.Y_bar" data-sock="0"><circle cx="460.0" cy="186.0" r="4.1" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="460.0" cy="186.0" r="2.8" fill="#a8a59e"/><circle cx="460.0" cy="186.0" r="1.7" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="44C#1.MUX1.Y_bar" data-sock="1"><circle cx="475.0" cy="186.0" r="4.1" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="475.0" cy="186.0" r="2.8" fill="#a8a59e"/><circle cx="475.0" cy="186.0" r="1.7" fill="#18181b"/></g>
+  <g class="tuc-led-wrap" data-led-pin="44C#1.MUX1.Y_bar"><circle class="tuc-led-glow" cx="447.0" cy="186.0" r="5.9" fill="url(#ledRedGlow)" opacity="0.85"/><circle class="tuc-led" data-pin="44C#1.MUX1.Y_bar" cx="447.0" cy="186.0" r="2.7" fill="#ef4444" stroke="#991b1b" stroke-width="0.7"/></g>
+  <text x="485.0" y="187.0" text-anchor="start" fill="#18181b" font-size="9" font-weight="700" font-family="Segoe UI, Arial, sans-serif">Y</text><line x1="485.0" y1="179.1" x2="491.0" y2="179.1" stroke="#18181b" stroke-width="1.2"/>
+  <rect x="382.0" y="78.0" width="56.0" height="212.0" fill="#d4c373" stroke="#18181b" stroke-width="1.4"/>
+  <line x1="382.0" y1="78.0" x2="438.0" y2="184.0" stroke="#18181b" stroke-width="1.05"/>
+  <line x1="438.0" y1="184.0" x2="382.0" y2="290.0" stroke="#18181b" stroke-width="1.05"/>
+  <circle cx="410.0" cy="75.2" r="2.7" fill="#f8fafc" stroke="#18181b" stroke-width="1.1"/>
+  <circle cx="440.8" cy="184.0" r="2.8" fill="#f8fafc" stroke="#18181b" stroke-width="1.1"/>
+</g>
+<g class="tuc-panel" data-panel-id="36B#1" data-panel-type="36B">
+  <rect x="506.0" y="14.0" width="220.0" height="360.0" rx="3" fill="#dbd9d4" stroke="#262128" stroke-width="1.5"/>
+  <rect x="507.0" y="15.0" width="218.0" height="26" fill="#ebe9e4" stroke="#b9b6ae" stroke-width="0.6"/>
+  <rect x="506.0" y="14.0" width="84" height="25" fill="#333a7b"/>
+  <text x="516.0" y="31.0" fill="#ffffff" font-size="14" font-weight="800" font-family="Segoe UI, Arial, sans-serif">36B</text>
+  <g><circle cx="616.0" cy="27.0" r="6.5" fill="url(#screwGrad)" stroke="#64625d" stroke-width="0.8"/><line x1="612.8" y1="27.0" x2="619.2" y2="27.0" stroke="#4b4945" stroke-width="1.1"/><line x1="616.0" y1="24.6" x2="616.0" y2="29.4" stroke="#4b4945" stroke-width="0.9"/></g>
+  <g><rect x="705.0" y="19.0" width="15" height="15" rx="2" fill="#b43b38" stroke="#7f1d1d" stroke-width="0.8"/><path d="M709.0,23.0 L716.0,30.0 M716.0,23.0 L709.0,30.0" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/></g>
+  <rect x="506.0" y="354.0" width="220.0" height="20" fill="#333a7b"/>
+  <text x="616.0" y="368.0" text-anchor="middle" fill="#f1f5f9" font-size="8.5" font-weight="700" letter-spacing="0.4" font-family="Segoe UI, Arial, sans-serif">BRAMKI LOGICZNE I</text>
+  <line x1="528.0" y1="116.0" x2="528.0" y2="204.0" stroke="#3f3f46" stroke-width="1.3"/>
+  <line x1="528.0" y1="224.0" x2="528.0" y2="318.0" stroke="#3f3f46" stroke-width="1.3"/>
+  <line x1="523.0" y1="318.0" x2="533.0" y2="318.0" stroke="#3f3f46" stroke-width="1.4"/>
+  <rect x="514.0" y="196.0" width="44" height="34" rx="3" fill="#c7c5bf" stroke="#57534e" stroke-width="1"/>
+  <polygon points="514.0,203.0 520.0,213.0 514.0,223.0" fill="#b91c1c"/>
+  <circle cx="526.0" cy="205.5" r="3.1" fill="#262626" stroke="#78716c" stroke-width="0.8"/>
+  <circle cx="526.0" cy="220.5" r="3.1" fill="#262626" stroke="#78716c" stroke-width="0.8"/>
+  <text x="544.0" y="208.5" text-anchor="middle" fill="#b91c1c" font-size="6.6" font-weight="800">+5V</text>
+  <text x="539.0" y="216.0" text-anchor="middle" fill="#27272a" font-size="4.8" font-weight="700">ZASILANIE</text>
+  <text x="544.0" y="224.0" text-anchor="middle" fill="#15803d" font-size="6.6" font-weight="800">0V</text>
+  <g class="tuc-socket" data-pin="36B#1.V5.OUT" data-sock="0"><circle cx="528.0" cy="116.0" r="4.1" fill="#dc2626" stroke="#1c1917" stroke-width="0.85"/><circle cx="528.0" cy="116.0" r="2.8" fill="#fca5a5"/><circle cx="528.0" cy="116.0" r="1.7" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="36B#1.V5.OUT" data-sock="1"><circle cx="528.0" cy="132.0" r="4.1" fill="#dc2626" stroke="#1c1917" stroke-width="0.85"/><circle cx="528.0" cy="132.0" r="2.8" fill="#fca5a5"/><circle cx="528.0" cy="132.0" r="1.7" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="36B#1.V5.OUT" data-sock="2"><circle cx="528.0" cy="148.0" r="4.1" fill="#dc2626" stroke="#1c1917" stroke-width="0.85"/><circle cx="528.0" cy="148.0" r="2.8" fill="#fca5a5"/><circle cx="528.0" cy="148.0" r="1.7" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="36B#1.V5.OUT" data-sock="3"><circle cx="528.0" cy="164.0" r="4.1" fill="#dc2626" stroke="#1c1917" stroke-width="0.85"/><circle cx="528.0" cy="164.0" r="2.8" fill="#fca5a5"/><circle cx="528.0" cy="164.0" r="1.7" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="36B#1.V5.OUT" data-sock="4"><circle cx="528.0" cy="180.0" r="4.1" fill="#dc2626" stroke="#1c1917" stroke-width="0.85"/><circle cx="528.0" cy="180.0" r="2.8" fill="#fca5a5"/><circle cx="528.0" cy="180.0" r="1.7" fill="#18181b"/></g>
+  <g class="tuc-led-wrap" data-led-pin="36B#1.V5.OUT"><circle class="tuc-led-glow" cx="539.0" cy="148.0" r="5.4" fill="url(#ledRedGlow)" opacity="0.85"/><circle class="tuc-led" data-pin="36B#1.V5.OUT" cx="539.0" cy="148.0" r="2.5" fill="#ef4444" stroke="#991b1b" stroke-width="0.7"/></g>
+  <text x="544.5" y="151.0" fill="#18181b" font-size="8" font-weight="700">1</text>
+  <g class="tuc-socket" data-pin="36B#1.GND.OUT" data-sock="0"><circle cx="528.0" cy="246.0" r="4.1" fill="#16a34a" stroke="#1c1917" stroke-width="0.85"/><circle cx="528.0" cy="246.0" r="2.8" fill="#86efac"/><circle cx="528.0" cy="246.0" r="1.7" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="36B#1.GND.OUT" data-sock="1"><circle cx="528.0" cy="262.0" r="4.1" fill="#16a34a" stroke="#1c1917" stroke-width="0.85"/><circle cx="528.0" cy="262.0" r="2.8" fill="#86efac"/><circle cx="528.0" cy="262.0" r="1.7" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="36B#1.GND.OUT" data-sock="2"><circle cx="528.0" cy="278.0" r="4.1" fill="#16a34a" stroke="#1c1917" stroke-width="0.85"/><circle cx="528.0" cy="278.0" r="2.8" fill="#86efac"/><circle cx="528.0" cy="278.0" r="1.7" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="36B#1.GND.OUT" data-sock="3"><circle cx="528.0" cy="294.0" r="4.1" fill="#16a34a" stroke="#1c1917" stroke-width="0.85"/><circle cx="528.0" cy="294.0" r="2.8" fill="#86efac"/><circle cx="528.0" cy="294.0" r="1.7" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="36B#1.GND.OUT" data-sock="4"><circle cx="528.0" cy="310.0" r="4.1" fill="#16a34a" stroke="#1c1917" stroke-width="0.85"/><circle cx="528.0" cy="310.0" r="2.8" fill="#86efac"/><circle cx="528.0" cy="310.0" r="1.7" fill="#18181b"/></g>
+  <g class="tuc-led-wrap" data-led-pin="36B#1.GND.OUT"><circle class="tuc-led-glow" cx="539.0" cy="278.0" r="5.4" fill="url(#ledGreenGlow)" opacity="0.85"/><circle class="tuc-led" data-pin="36B#1.GND.OUT" cx="539.0" cy="278.0" r="2.5" fill="#22c55e" stroke="#166534" stroke-width="0.7"/></g>
+  <text x="544.5" y="281.0" fill="#18181b" font-size="8" font-weight="700">0</text>
+  <line x1="578.0" y1="57.0" x2="620.0" y2="57.0" stroke="#27272a" stroke-width="1.25"/>
+  <g class="tuc-socket" data-pin="36B#1.NOT1.A" data-sock="0"><circle cx="578.0" cy="57.0" r="4.1" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="578.0" cy="57.0" r="2.8" fill="#a8a59e"/><circle cx="578.0" cy="57.0" r="1.7" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="36B#1.NOT1.A" data-sock="1"><circle cx="593.0" cy="57.0" r="4.1" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="593.0" cy="57.0" r="2.8" fill="#a8a59e"/><circle cx="593.0" cy="57.0" r="1.7" fill="#18181b"/></g>
+  <line x1="638.0" y1="57.0" x2="692.0" y2="57.0" stroke="#27272a" stroke-width="1.25"/>
+  <g class="tuc-socket" data-pin="36B#1.NOT1.Y" data-sock="0"><circle cx="675.0" cy="57.0" r="4.1" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="675.0" cy="57.0" r="2.8" fill="#a8a59e"/><circle cx="675.0" cy="57.0" r="1.7" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="36B#1.NOT1.Y" data-sock="1"><circle cx="692.0" cy="57.0" r="4.1" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="692.0" cy="57.0" r="2.8" fill="#a8a59e"/><circle cx="692.0" cy="57.0" r="1.7" fill="#18181b"/></g>
+  <g class="tuc-led-wrap" data-led-pin="36B#1.NOT1.Y"><circle class="tuc-led-glow" cx="660.0" cy="57.0" r="5.9" fill="url(#ledGreenGlow)" opacity="0.85"/><circle class="tuc-led" data-pin="36B#1.NOT1.Y" cx="660.0" cy="57.0" r="2.7" fill="#22c55e" stroke="#166534" stroke-width="0.7"/></g>
+  <g><polygon points="620.5,49.8 634.95,57.0 620.5,64.2" fill="#d4c373" stroke="#18181b" stroke-width="1.35"/><circle cx="638.1500000000001" cy="57.0" r="3.0" fill="#f8fafc" stroke="#18181b" stroke-width="1.15"/></g>
+  <line x1="578.0" y1="82.0" x2="620.0" y2="82.0" stroke="#27272a" stroke-width="1.25"/>
+  <g class="tuc-socket" data-pin="36B#1.NOT2.A" data-sock="0"><circle cx="578.0" cy="82.0" r="4.1" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="578.0" cy="82.0" r="2.8" fill="#a8a59e"/><circle cx="578.0" cy="82.0" r="1.7" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="36B#1.NOT2.A" data-sock="1"><circle cx="593.0" cy="82.0" r="4.1" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="593.0" cy="82.0" r="2.8" fill="#a8a59e"/><circle cx="593.0" cy="82.0" r="1.7" fill="#18181b"/></g>
+  <line x1="638.0" y1="82.0" x2="692.0" y2="82.0" stroke="#27272a" stroke-width="1.25"/>
+  <g class="tuc-socket" data-pin="36B#1.NOT2.Y" data-sock="0"><circle cx="675.0" cy="82.0" r="4.1" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="675.0" cy="82.0" r="2.8" fill="#a8a59e"/><circle cx="675.0" cy="82.0" r="1.7" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="36B#1.NOT2.Y" data-sock="1"><circle cx="692.0" cy="82.0" r="4.1" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="692.0" cy="82.0" r="2.8" fill="#a8a59e"/><circle cx="692.0" cy="82.0" r="1.7" fill="#18181b"/></g>
+  <g class="tuc-led-wrap" data-led-pin="36B#1.NOT2.Y"><circle class="tuc-led-glow" cx="660.0" cy="82.0" r="5.9" fill="url(#ledGreenGlow)" opacity="0"/><circle class="tuc-led" data-pin="36B#1.NOT2.Y" cx="660.0" cy="82.0" r="2.7" fill="#94a3b8" stroke="#475569" stroke-width="0.7"/></g>
+  <g><polygon points="620.5,74.8 634.95,82.0 620.5,89.2" fill="#d4c373" stroke="#18181b" stroke-width="1.35"/><circle cx="638.1500000000001" cy="82.0" r="3.0" fill="#f8fafc" stroke="#18181b" stroke-width="1.15"/></g>
+  <line x1="578.0" y1="108.0" x2="615.0" y2="108.0" stroke="#27272a" stroke-width="1.25"/>
+  <g class="tuc-socket" data-pin="36B#1.NAND1.A" data-sock="0"><circle cx="578.0" cy="108.0" r="4.1" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="578.0" cy="108.0" r="2.8" fill="#a8a59e"/><circle cx="578.0" cy="108.0" r="1.7" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="36B#1.NAND1.A" data-sock="1"><circle cx="593.0" cy="108.0" r="4.1" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="593.0" cy="108.0" r="2.8" fill="#a8a59e"/><circle cx="593.0" cy="108.0" r="1.7" fill="#18181b"/></g>
+  <line x1="578.0" y1="122.0" x2="615.0" y2="122.0" stroke="#27272a" stroke-width="1.25"/>
+  <g class="tuc-socket" data-pin="36B#1.NAND1.B" data-sock="0"><circle cx="578.0" cy="122.0" r="4.1" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="578.0" cy="122.0" r="2.8" fill="#a8a59e"/><circle cx="578.0" cy="122.0" r="1.7" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="36B#1.NAND1.B" data-sock="1"><circle cx="593.0" cy="122.0" r="4.1" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="593.0" cy="122.0" r="2.8" fill="#a8a59e"/><circle cx="593.0" cy="122.0" r="1.7" fill="#18181b"/></g>
+  <line x1="643.0" y1="115.0" x2="692.0" y2="115.0" stroke="#27272a" stroke-width="1.25"/>
+  <g class="tuc-socket" data-pin="36B#1.NAND1.Y" data-sock="0"><circle cx="675.0" cy="115.0" r="4.1" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="675.0" cy="115.0" r="2.8" fill="#a8a59e"/><circle cx="675.0" cy="115.0" r="1.7" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="36B#1.NAND1.Y" data-sock="1"><circle cx="692.0" cy="115.0" r="4.1" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="692.0" cy="115.0" r="2.8" fill="#a8a59e"/><circle cx="692.0" cy="115.0" r="1.7" fill="#18181b"/></g>
+  <g class="tuc-led-wrap" data-led-pin="36B#1.NAND1.Y"><circle class="tuc-led-glow" cx="660.0" cy="115.0" r="5.9" fill="url(#ledGreenGlow)" opacity="0"/><circle class="tuc-led" data-pin="36B#1.NAND1.Y" cx="660.0" cy="115.0" r="2.7" fill="#94a3b8" stroke="#475569" stroke-width="0.7"/></g>
+  <g><path d="M 616.0,104.0 L 629.52,104.0 A 12.48,11.0 0 0 1 629.52,126.0 L 616.0,126.0 Z" fill="#d4c373" stroke="#18181b" stroke-width="1.35"/><circle cx="645.1" cy="115.0" r="3.0" fill="#f8fafc" stroke="#18181b" stroke-width="1.15"/><text x="628.0" y="117.6" text-anchor="middle" fill="#18181b" font-size="6.6" font-weight="800" font-family="Segoe UI, Arial, sans-serif">NAND</text></g>
+  <line x1="578.0" y1="144.0" x2="615.0" y2="144.0" stroke="#27272a" stroke-width="1.25"/>
+  <g class="tuc-socket" data-pin="36B#1.NAND2.A" data-sock="0"><circle cx="578.0" cy="144.0" r="4.1" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="578.0" cy="144.0" r="2.8" fill="#a8a59e"/><circle cx="578.0" cy="144.0" r="1.7" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="36B#1.NAND2.A" data-sock="1"><circle cx="593.0" cy="144.0" r="4.1" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="593.0" cy="144.0" r="2.8" fill="#a8a59e"/><circle cx="593.0" cy="144.0" r="1.7" fill="#18181b"/></g>
+  <line x1="578.0" y1="158.0" x2="615.0" y2="158.0" stroke="#27272a" stroke-width="1.25"/>
+  <g class="tuc-socket" data-pin="36B#1.NAND2.B" data-sock="0"><circle cx="578.0" cy="158.0" r="4.1" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="578.0" cy="158.0" r="2.8" fill="#a8a59e"/><circle cx="578.0" cy="158.0" r="1.7" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="36B#1.NAND2.B" data-sock="1"><circle cx="593.0" cy="158.0" r="4.1" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="593.0" cy="158.0" r="2.8" fill="#a8a59e"/><circle cx="593.0" cy="158.0" r="1.7" fill="#18181b"/></g>
+  <line x1="643.0" y1="151.0" x2="692.0" y2="151.0" stroke="#27272a" stroke-width="1.25"/>
+  <g class="tuc-socket" data-pin="36B#1.NAND2.Y" data-sock="0"><circle cx="675.0" cy="151.0" r="4.1" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="675.0" cy="151.0" r="2.8" fill="#a8a59e"/><circle cx="675.0" cy="151.0" r="1.7" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="36B#1.NAND2.Y" data-sock="1"><circle cx="692.0" cy="151.0" r="4.1" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="692.0" cy="151.0" r="2.8" fill="#a8a59e"/><circle cx="692.0" cy="151.0" r="1.7" fill="#18181b"/></g>
+  <g class="tuc-led-wrap" data-led-pin="36B#1.NAND2.Y"><circle class="tuc-led-glow" cx="660.0" cy="151.0" r="5.9" fill="url(#ledGreenGlow)" opacity="0"/><circle class="tuc-led" data-pin="36B#1.NAND2.Y" cx="660.0" cy="151.0" r="2.7" fill="#94a3b8" stroke="#475569" stroke-width="0.7"/></g>
+  <g><path d="M 616.0,140.0 L 629.52,140.0 A 12.48,11.0 0 0 1 629.52,162.0 L 616.0,162.0 Z" fill="#d4c373" stroke="#18181b" stroke-width="1.35"/><circle cx="645.1" cy="151.0" r="3.0" fill="#f8fafc" stroke="#18181b" stroke-width="1.15"/><text x="628.0" y="153.6" text-anchor="middle" fill="#18181b" font-size="6.6" font-weight="800" font-family="Segoe UI, Arial, sans-serif">NAND</text></g>
+  <line x1="578.0" y1="180.0" x2="615.0" y2="180.0" stroke="#27272a" stroke-width="1.25"/>
+  <g class="tuc-socket" data-pin="36B#1.NAND3.A" data-sock="0"><circle cx="578.0" cy="180.0" r="4.1" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="578.0" cy="180.0" r="2.8" fill="#a8a59e"/><circle cx="578.0" cy="180.0" r="1.7" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="36B#1.NAND3.A" data-sock="1"><circle cx="593.0" cy="180.0" r="4.1" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="593.0" cy="180.0" r="2.8" fill="#a8a59e"/><circle cx="593.0" cy="180.0" r="1.7" fill="#18181b"/></g>
+  <line x1="578.0" y1="194.0" x2="615.0" y2="194.0" stroke="#27272a" stroke-width="1.25"/>
+  <g class="tuc-socket" data-pin="36B#1.NAND3.B" data-sock="0"><circle cx="578.0" cy="194.0" r="4.1" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="578.0" cy="194.0" r="2.8" fill="#a8a59e"/><circle cx="578.0" cy="194.0" r="1.7" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="36B#1.NAND3.B" data-sock="1"><circle cx="593.0" cy="194.0" r="4.1" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="593.0" cy="194.0" r="2.8" fill="#a8a59e"/><circle cx="593.0" cy="194.0" r="1.7" fill="#18181b"/></g>
+  <line x1="643.0" y1="187.0" x2="692.0" y2="187.0" stroke="#27272a" stroke-width="1.25"/>
+  <g class="tuc-socket" data-pin="36B#1.NAND3.Y" data-sock="0"><circle cx="675.0" cy="187.0" r="4.1" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="675.0" cy="187.0" r="2.8" fill="#a8a59e"/><circle cx="675.0" cy="187.0" r="1.7" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="36B#1.NAND3.Y" data-sock="1"><circle cx="692.0" cy="187.0" r="4.1" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="692.0" cy="187.0" r="2.8" fill="#a8a59e"/><circle cx="692.0" cy="187.0" r="1.7" fill="#18181b"/></g>
+  <g class="tuc-led-wrap" data-led-pin="36B#1.NAND3.Y"><circle class="tuc-led-glow" cx="660.0" cy="187.0" r="5.9" fill="url(#ledGreenGlow)" opacity="0"/><circle class="tuc-led" data-pin="36B#1.NAND3.Y" cx="660.0" cy="187.0" r="2.7" fill="#94a3b8" stroke="#475569" stroke-width="0.7"/></g>
+  <g><path d="M 616.0,176.0 L 629.52,176.0 A 12.48,11.0 0 0 1 629.52,198.0 L 616.0,198.0 Z" fill="#d4c373" stroke="#18181b" stroke-width="1.35"/><circle cx="645.1" cy="187.0" r="3.0" fill="#f8fafc" stroke="#18181b" stroke-width="1.15"/><text x="628.0" y="189.6" text-anchor="middle" fill="#18181b" font-size="6.6" font-weight="800" font-family="Segoe UI, Arial, sans-serif">NAND</text></g>
+  <path d="M578.0,218.0 H605.0 L615.0,229.5" fill="none" stroke="#27272a" stroke-width="1.15"/>
+  <g class="tuc-socket" data-pin="36B#1.NAND4.A" data-sock="0"><circle cx="578.0" cy="218.0" r="4.1" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="578.0" cy="218.0" r="2.8" fill="#a8a59e"/><circle cx="578.0" cy="218.0" r="1.7" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="36B#1.NAND4.A" data-sock="1"><circle cx="593.0" cy="218.0" r="4.1" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="593.0" cy="218.0" r="2.8" fill="#a8a59e"/><circle cx="593.0" cy="218.0" r="1.7" fill="#18181b"/></g>
+  <path d="M578.0,232.0 H605.0 L615.0,235.5" fill="none" stroke="#27272a" stroke-width="1.15"/>
+  <g class="tuc-socket" data-pin="36B#1.NAND4.B" data-sock="0"><circle cx="578.0" cy="232.0" r="4.1" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="578.0" cy="232.0" r="2.8" fill="#a8a59e"/><circle cx="578.0" cy="232.0" r="1.7" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="36B#1.NAND4.B" data-sock="1"><circle cx="593.0" cy="232.0" r="4.1" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="593.0" cy="232.0" r="2.8" fill="#a8a59e"/><circle cx="593.0" cy="232.0" r="1.7" fill="#18181b"/></g>
+  <path d="M578.0,246.0 H605.0 L615.0,242.5" fill="none" stroke="#27272a" stroke-width="1.15"/>
+  <g class="tuc-socket" data-pin="36B#1.NAND4.C" data-sock="0"><circle cx="578.0" cy="246.0" r="4.1" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="578.0" cy="246.0" r="2.8" fill="#a8a59e"/><circle cx="578.0" cy="246.0" r="1.7" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="36B#1.NAND4.C" data-sock="1"><circle cx="593.0" cy="246.0" r="4.1" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="593.0" cy="246.0" r="2.8" fill="#a8a59e"/><circle cx="593.0" cy="246.0" r="1.7" fill="#18181b"/></g>
+  <path d="M578.0,260.0 H605.0 L615.0,248.5" fill="none" stroke="#27272a" stroke-width="1.15"/>
+  <g class="tuc-socket" data-pin="36B#1.NAND4.D" data-sock="0"><circle cx="578.0" cy="260.0" r="4.1" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="578.0" cy="260.0" r="2.8" fill="#a8a59e"/><circle cx="578.0" cy="260.0" r="1.7" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="36B#1.NAND4.D" data-sock="1"><circle cx="593.0" cy="260.0" r="4.1" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="593.0" cy="260.0" r="2.8" fill="#a8a59e"/><circle cx="593.0" cy="260.0" r="1.7" fill="#18181b"/></g>
+  <line x1="643.0" y1="239.0" x2="692.0" y2="239.0" stroke="#27272a" stroke-width="1.25"/>
+  <g class="tuc-socket" data-pin="36B#1.NAND4.Y" data-sock="0"><circle cx="675.0" cy="239.0" r="4.1" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="675.0" cy="239.0" r="2.8" fill="#a8a59e"/><circle cx="675.0" cy="239.0" r="1.7" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="36B#1.NAND4.Y" data-sock="1"><circle cx="692.0" cy="239.0" r="4.1" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="692.0" cy="239.0" r="2.8" fill="#a8a59e"/><circle cx="692.0" cy="239.0" r="1.7" fill="#18181b"/></g>
+  <g class="tuc-led-wrap" data-led-pin="36B#1.NAND4.Y"><circle class="tuc-led-glow" cx="660.0" cy="239.0" r="5.9" fill="url(#ledGreenGlow)" opacity="0"/><circle class="tuc-led" data-pin="36B#1.NAND4.Y" cx="660.0" cy="239.0" r="2.7" fill="#94a3b8" stroke="#475569" stroke-width="0.7"/></g>
+  <g><path d="M 616.0,225.0 L 629.52,225.0 A 12.48,14.0 0 0 1 629.52,253.0 L 616.0,253.0 Z" fill="#d4c373" stroke="#18181b" stroke-width="1.35"/><circle cx="645.1" cy="239.0" r="3.0" fill="#f8fafc" stroke="#18181b" stroke-width="1.15"/><text x="628.0" y="241.6" text-anchor="middle" fill="#18181b" font-size="6.6" font-weight="800" font-family="Segoe UI, Arial, sans-serif">NAND</text></g>
+  <path d="M578.0,286.0 H605.0 L615.0,297.5" fill="none" stroke="#27272a" stroke-width="1.15"/>
+  <g class="tuc-socket" data-pin="36B#1.NAND5.A" data-sock="0"><circle cx="578.0" cy="286.0" r="4.1" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="578.0" cy="286.0" r="2.8" fill="#a8a59e"/><circle cx="578.0" cy="286.0" r="1.7" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="36B#1.NAND5.A" data-sock="1"><circle cx="593.0" cy="286.0" r="4.1" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="593.0" cy="286.0" r="2.8" fill="#a8a59e"/><circle cx="593.0" cy="286.0" r="1.7" fill="#18181b"/></g>
+  <path d="M578.0,300.0 H605.0 L615.0,303.5" fill="none" stroke="#27272a" stroke-width="1.15"/>
+  <g class="tuc-socket" data-pin="36B#1.NAND5.B" data-sock="0"><circle cx="578.0" cy="300.0" r="4.1" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="578.0" cy="300.0" r="2.8" fill="#a8a59e"/><circle cx="578.0" cy="300.0" r="1.7" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="36B#1.NAND5.B" data-sock="1"><circle cx="593.0" cy="300.0" r="4.1" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="593.0" cy="300.0" r="2.8" fill="#a8a59e"/><circle cx="593.0" cy="300.0" r="1.7" fill="#18181b"/></g>
+  <path d="M578.0,314.0 H605.0 L615.0,310.5" fill="none" stroke="#27272a" stroke-width="1.15"/>
+  <g class="tuc-socket" data-pin="36B#1.NAND5.C" data-sock="0"><circle cx="578.0" cy="314.0" r="4.1" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="578.0" cy="314.0" r="2.8" fill="#a8a59e"/><circle cx="578.0" cy="314.0" r="1.7" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="36B#1.NAND5.C" data-sock="1"><circle cx="593.0" cy="314.0" r="4.1" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="593.0" cy="314.0" r="2.8" fill="#a8a59e"/><circle cx="593.0" cy="314.0" r="1.7" fill="#18181b"/></g>
+  <path d="M578.0,328.0 H605.0 L615.0,316.5" fill="none" stroke="#27272a" stroke-width="1.15"/>
+  <g class="tuc-socket" data-pin="36B#1.NAND5.D" data-sock="0"><circle cx="578.0" cy="328.0" r="4.1" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="578.0" cy="328.0" r="2.8" fill="#a8a59e"/><circle cx="578.0" cy="328.0" r="1.7" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="36B#1.NAND5.D" data-sock="1"><circle cx="593.0" cy="328.0" r="4.1" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="593.0" cy="328.0" r="2.8" fill="#a8a59e"/><circle cx="593.0" cy="328.0" r="1.7" fill="#18181b"/></g>
+  <line x1="643.0" y1="307.0" x2="692.0" y2="307.0" stroke="#27272a" stroke-width="1.25"/>
+  <g class="tuc-socket" data-pin="36B#1.NAND5.Y" data-sock="0"><circle cx="675.0" cy="307.0" r="4.1" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="675.0" cy="307.0" r="2.8" fill="#a8a59e"/><circle cx="675.0" cy="307.0" r="1.7" fill="#18181b"/></g>
+  <g class="tuc-socket" data-pin="36B#1.NAND5.Y" data-sock="1"><circle cx="692.0" cy="307.0" r="4.1" fill="#474540" stroke="#1c1917" stroke-width="0.85"/><circle cx="692.0" cy="307.0" r="2.8" fill="#a8a59e"/><circle cx="692.0" cy="307.0" r="1.7" fill="#18181b"/></g>
+  <g class="tuc-led-wrap" data-led-pin="36B#1.NAND5.Y"><circle class="tuc-led-glow" cx="660.0" cy="307.0" r="5.9" fill="url(#ledGreenGlow)" opacity="0"/><circle class="tuc-led" data-pin="36B#1.NAND5.Y" cx="660.0" cy="307.0" r="2.7" fill="#94a3b8" stroke="#475569" stroke-width="0.7"/></g>
+  <g><path d="M 616.0,293.0 L 629.52,293.0 A 12.48,14.0 0 0 1 629.52,321.0 L 616.0,321.0 Z" fill="#d4c373" stroke="#18181b" stroke-width="1.35"/><circle cx="645.1" cy="307.0" r="3.0" fill="#f8fafc" stroke="#18181b" stroke-width="1.15"/><text x="628.0" y="309.6" text-anchor="middle" fill="#18181b" font-size="6.6" font-weight="800" font-family="Segoe UI, Arial, sans-serif">NAND</text></g>
+</g>
+</g>
+<g class="tuc-wires-layer">
+<g class="tuc-wire" data-wire-idx="1" data-net="data_1" data-from="44C#1.V5.OUT" data-to="44C#1.MUX1.I3" data-stage="zasilanie">
+  <path d="M 266.0,128.0 C 282.8,142.5 305.2,141.5 322.0,127.0" transform="translate(1.5, 3.5)" fill="none" stroke="rgba(0,0,0,0.34)" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M 266.0,128.0 C 282.8,142.5 305.2,141.5 322.0,127.0" fill="none" stroke="#18181b" stroke-width="5.2" stroke-linecap="round"/>
+  <path class="tuc-wire-core" d="M 266.0,128.0 C 282.8,142.5 305.2,141.5 322.0,127.0" fill="none" stroke="#b91c1c" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M 266.0,128.0 C 282.8,142.5 305.2,141.5 322.0,127.0" transform="translate(0, -0.9)" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.0" stroke-linecap="round"/>
+  <circle cx="266.0" cy="128.0" r="3.4" fill="#3f3f46" stroke="#b91c1c" stroke-width="1.3"/>
+  <circle cx="322.0" cy="127.0" r="3.4" fill="#3f3f46" stroke="#b91c1c" stroke-width="1.3"/>
+</g>
+<g class="tuc-wire" data-wire-idx="2" data-net="data_1" data-from="44C#1.MUX1.I3" data-to="44C#1.MUX1.I4" data-stage="zasilanie">
+  <path d="M 336.0,127.0 C 332.8,130.9 332.8,136.1 342.0,140.0" transform="translate(1.5, 3.5)" fill="none" stroke="rgba(0,0,0,0.34)" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M 336.0,127.0 C 332.8,130.9 332.8,136.1 342.0,140.0" fill="none" stroke="#18181b" stroke-width="5.2" stroke-linecap="round"/>
+  <path class="tuc-wire-core" d="M 336.0,127.0 C 332.8,130.9 332.8,136.1 342.0,140.0" fill="none" stroke="#b91c1c" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M 336.0,127.0 C 332.8,130.9 332.8,136.1 342.0,140.0" transform="translate(0, -0.9)" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.0" stroke-linecap="round"/>
+  <circle cx="336.0" cy="127.0" r="3.4" fill="#3f3f46" stroke="#b91c1c" stroke-width="1.3"/>
+  <circle cx="342.0" cy="140.0" r="3.4" fill="#3f3f46" stroke="#b91c1c" stroke-width="1.3"/>
+</g>
+<g class="tuc-wire" data-wire-idx="3" data-net="data_1" data-from="44C#1.MUX1.I4" data-to="44C#1.MUX1.I1" data-stage="zasilanie">
+  <path d="M 356.0,140.0 C 322.8,128.3 322.8,112.7 336.0,101.0" transform="translate(1.5, 3.5)" fill="none" stroke="rgba(0,0,0,0.34)" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M 356.0,140.0 C 322.8,128.3 322.8,112.7 336.0,101.0" fill="none" stroke="#18181b" stroke-width="5.2" stroke-linecap="round"/>
+  <path class="tuc-wire-core" d="M 356.0,140.0 C 322.8,128.3 322.8,112.7 336.0,101.0" fill="none" stroke="#b91c1c" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M 356.0,140.0 C 322.8,128.3 322.8,112.7 336.0,101.0" transform="translate(0, -0.9)" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.0" stroke-linecap="round"/>
+  <circle cx="356.0" cy="140.0" r="3.4" fill="#3f3f46" stroke="#b91c1c" stroke-width="1.3"/>
+  <circle cx="336.0" cy="101.0" r="3.4" fill="#3f3f46" stroke="#b91c1c" stroke-width="1.3"/>
+</g>
+<g class="tuc-wire" data-wire-idx="4" data-net="data_1" data-from="44C#1.V5.OUT" data-to="44C#1.MUX1.I7" data-stage="zasilanie">
+  <path d="M 266.0,176.0 C 282.8,201.0 305.2,204.0 322.0,179.0" transform="translate(1.5, 3.5)" fill="none" stroke="rgba(0,0,0,0.34)" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M 266.0,176.0 C 282.8,201.0 305.2,204.0 322.0,179.0" fill="none" stroke="#18181b" stroke-width="5.2" stroke-linecap="round"/>
+  <path class="tuc-wire-core" d="M 266.0,176.0 C 282.8,201.0 305.2,204.0 322.0,179.0" fill="none" stroke="#b91c1c" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M 266.0,176.0 C 282.8,201.0 305.2,204.0 322.0,179.0" transform="translate(0, -0.9)" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.0" stroke-linecap="round"/>
+  <circle cx="266.0" cy="176.0" r="3.4" fill="#3f3f46" stroke="#b91c1c" stroke-width="1.3"/>
+  <circle cx="322.0" cy="179.0" r="3.4" fill="#3f3f46" stroke="#b91c1c" stroke-width="1.3"/>
+</g>
+<g class="tuc-wire" data-wire-idx="5" data-net="data_1" data-from="44C#1.MUX1.I7" data-to="44C#1.MUX1.I8" data-stage="zasilanie">
+  <path d="M 336.0,179.0 C 332.2,182.9 332.2,188.1 342.0,192.0" transform="translate(1.5, 3.5)" fill="none" stroke="rgba(0,0,0,0.34)" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M 336.0,179.0 C 332.2,182.9 332.2,188.1 342.0,192.0" fill="none" stroke="#18181b" stroke-width="5.2" stroke-linecap="round"/>
+  <path class="tuc-wire-core" d="M 336.0,179.0 C 332.2,182.9 332.2,188.1 342.0,192.0" fill="none" stroke="#b91c1c" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M 336.0,179.0 C 332.2,182.9 332.2,188.1 342.0,192.0" transform="translate(0, -0.9)" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.0" stroke-linecap="round"/>
+  <circle cx="336.0" cy="179.0" r="3.4" fill="#3f3f46" stroke="#b91c1c" stroke-width="1.3"/>
+  <circle cx="342.0" cy="192.0" r="3.4" fill="#3f3f46" stroke="#b91c1c" stroke-width="1.3"/>
+</g>
+<g class="tuc-wire" data-wire-idx="6" data-net="data_1" data-from="44C#1.MUX1.I8" data-to="44C#1.MUX1.I11" data-stage="zasilanie">
+  <path d="M 356.0,192.0 C 329.8,203.7 329.8,219.3 336.0,231.0" transform="translate(1.5, 3.5)" fill="none" stroke="rgba(0,0,0,0.34)" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M 356.0,192.0 C 329.8,203.7 329.8,219.3 336.0,231.0" fill="none" stroke="#18181b" stroke-width="5.2" stroke-linecap="round"/>
+  <path class="tuc-wire-core" d="M 356.0,192.0 C 329.8,203.7 329.8,219.3 336.0,231.0" fill="none" stroke="#b91c1c" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M 356.0,192.0 C 329.8,203.7 329.8,219.3 336.0,231.0" transform="translate(0, -0.9)" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.0" stroke-linecap="round"/>
+  <circle cx="356.0" cy="192.0" r="3.4" fill="#3f3f46" stroke="#b91c1c" stroke-width="1.3"/>
+  <circle cx="336.0" cy="231.0" r="3.4" fill="#3f3f46" stroke="#b91c1c" stroke-width="1.3"/>
+</g>
+<g class="tuc-wire" data-wire-idx="7" data-net="data_1" data-from="44C#1.MUX1.I11" data-to="44C#1.MUX1.I12" data-stage="zasilanie">
+  <path d="M 322.0,231.0 C 318.8,234.9 318.8,240.1 342.0,244.0" transform="translate(1.5, 3.5)" fill="none" stroke="rgba(0,0,0,0.34)" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M 322.0,231.0 C 318.8,234.9 318.8,240.1 342.0,244.0" fill="none" stroke="#18181b" stroke-width="5.2" stroke-linecap="round"/>
+  <path class="tuc-wire-core" d="M 322.0,231.0 C 318.8,234.9 318.8,240.1 342.0,244.0" fill="none" stroke="#b91c1c" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M 322.0,231.0 C 318.8,234.9 318.8,240.1 342.0,244.0" transform="translate(0, -0.9)" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.0" stroke-linecap="round"/>
+  <circle cx="322.0" cy="231.0" r="3.4" fill="#3f3f46" stroke="#b91c1c" stroke-width="1.3"/>
+  <circle cx="342.0" cy="244.0" r="3.4" fill="#3f3f46" stroke="#b91c1c" stroke-width="1.3"/>
+</g>
+<g class="tuc-wire" data-wire-idx="8" data-net="data_1" data-from="44C#1.MUX1.I12" data-to="44C#1.MUX1.I13" data-stage="zasilanie">
+  <path d="M 356.0,244.0 C 329.2,247.9 329.2,253.1 336.0,257.0" transform="translate(1.5, 3.5)" fill="none" stroke="rgba(0,0,0,0.34)" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M 356.0,244.0 C 329.2,247.9 329.2,253.1 336.0,257.0" fill="none" stroke="#18181b" stroke-width="5.2" stroke-linecap="round"/>
+  <path class="tuc-wire-core" d="M 356.0,244.0 C 329.2,247.9 329.2,253.1 336.0,257.0" fill="none" stroke="#b91c1c" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M 356.0,244.0 C 329.2,247.9 329.2,253.1 336.0,257.0" transform="translate(0, -0.9)" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.0" stroke-linecap="round"/>
+  <circle cx="356.0" cy="244.0" r="3.4" fill="#3f3f46" stroke="#b91c1c" stroke-width="1.3"/>
+  <circle cx="336.0" cy="257.0" r="3.4" fill="#3f3f46" stroke="#b91c1c" stroke-width="1.3"/>
+</g>
+<g class="tuc-wire" data-wire-idx="9" data-net="data_1" data-from="44C#1.MUX1.I13" data-to="44C#1.MUX1.I14" data-stage="zasilanie">
+  <path d="M 322.0,257.0 C 311.8,260.9 311.8,266.1 342.0,270.0" transform="translate(1.5, 3.5)" fill="none" stroke="rgba(0,0,0,0.34)" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M 322.0,257.0 C 311.8,260.9 311.8,266.1 342.0,270.0" fill="none" stroke="#18181b" stroke-width="5.2" stroke-linecap="round"/>
+  <path class="tuc-wire-core" d="M 322.0,257.0 C 311.8,260.9 311.8,266.1 342.0,270.0" fill="none" stroke="#b91c1c" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M 322.0,257.0 C 311.8,260.9 311.8,266.1 342.0,270.0" transform="translate(0, -0.9)" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.0" stroke-linecap="round"/>
+  <circle cx="322.0" cy="257.0" r="3.4" fill="#3f3f46" stroke="#b91c1c" stroke-width="1.3"/>
+  <circle cx="342.0" cy="270.0" r="3.4" fill="#3f3f46" stroke="#b91c1c" stroke-width="1.3"/>
+</g>
+<g class="tuc-wire" data-wire-idx="10" data-net="data_0" data-from="44C#1.GND.OUT" data-to="44C#1.MUX1.I15" data-stage="zasilanie">
+  <path d="M 266.0,282.0 C 282.8,293.0 305.2,294.0 322.0,283.0" transform="translate(1.5, 3.5)" fill="none" stroke="rgba(0,0,0,0.34)" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M 266.0,282.0 C 282.8,293.0 305.2,294.0 322.0,283.0" fill="none" stroke="#18181b" stroke-width="5.2" stroke-linecap="round"/>
+  <path class="tuc-wire-core" d="M 266.0,282.0 C 282.8,293.0 305.2,294.0 322.0,283.0" fill="none" stroke="#7f8c8d" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M 266.0,282.0 C 282.8,293.0 305.2,294.0 322.0,283.0" transform="translate(0, -0.9)" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.0" stroke-linecap="round"/>
+  <circle cx="266.0" cy="282.0" r="3.4" fill="#3f3f46" stroke="#7f8c8d" stroke-width="1.3"/>
+  <circle cx="322.0" cy="283.0" r="3.4" fill="#3f3f46" stroke="#7f8c8d" stroke-width="1.3"/>
+</g>
+<g class="tuc-wire" data-wire-idx="11" data-net="data_0" data-from="44C#1.GND.OUT" data-to="44C#1.MUX1.I9" data-stage="zasilanie">
+  <path d="M 266.0,234.0 C 282.8,248.5 305.2,219.5 322.0,205.0" transform="translate(1.5, 3.5)" fill="none" stroke="rgba(0,0,0,0.34)" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M 266.0,234.0 C 282.8,248.5 305.2,219.5 322.0,205.0" fill="none" stroke="#18181b" stroke-width="5.2" stroke-linecap="round"/>
+  <path class="tuc-wire-core" d="M 266.0,234.0 C 282.8,248.5 305.2,219.5 322.0,205.0" fill="none" stroke="#7f8c8d" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M 266.0,234.0 C 282.8,248.5 305.2,219.5 322.0,205.0" transform="translate(0, -0.9)" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.0" stroke-linecap="round"/>
+  <circle cx="266.0" cy="234.0" r="3.4" fill="#3f3f46" stroke="#7f8c8d" stroke-width="1.3"/>
+  <circle cx="322.0" cy="205.0" r="3.4" fill="#3f3f46" stroke="#7f8c8d" stroke-width="1.3"/>
+</g>
+<g class="tuc-wire" data-wire-idx="12" data-net="data_0" data-from="44C#1.MUX1.I9" data-to="44C#1.MUX1.I10" data-stage="zasilanie">
+  <path d="M 336.0,205.0 C 332.8,208.9 332.8,214.1 342.0,218.0" transform="translate(1.5, 3.5)" fill="none" stroke="rgba(0,0,0,0.34)" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M 336.0,205.0 C 332.8,208.9 332.8,214.1 342.0,218.0" fill="none" stroke="#18181b" stroke-width="5.2" stroke-linecap="round"/>
+  <path class="tuc-wire-core" d="M 336.0,205.0 C 332.8,208.9 332.8,214.1 342.0,218.0" fill="none" stroke="#7f8c8d" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M 336.0,205.0 C 332.8,208.9 332.8,214.1 342.0,218.0" transform="translate(0, -0.9)" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.0" stroke-linecap="round"/>
+  <circle cx="336.0" cy="205.0" r="3.4" fill="#3f3f46" stroke="#7f8c8d" stroke-width="1.3"/>
+  <circle cx="342.0" cy="218.0" r="3.4" fill="#3f3f46" stroke="#7f8c8d" stroke-width="1.3"/>
+</g>
+<g class="tuc-wire" data-wire-idx="13" data-net="data_0" data-from="44C#1.MUX1.I10" data-to="44C#1.MUX1.I6" data-stage="zasilanie">
+  <path d="M 356.0,218.0 C 339.5,202.4 339.5,181.6 356.0,166.0" transform="translate(1.5, 3.5)" fill="none" stroke="rgba(0,0,0,0.34)" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M 356.0,218.0 C 339.5,202.4 339.5,181.6 356.0,166.0" fill="none" stroke="#18181b" stroke-width="5.2" stroke-linecap="round"/>
+  <path class="tuc-wire-core" d="M 356.0,218.0 C 339.5,202.4 339.5,181.6 356.0,166.0" fill="none" stroke="#7f8c8d" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M 356.0,218.0 C 339.5,202.4 339.5,181.6 356.0,166.0" transform="translate(0, -0.9)" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.0" stroke-linecap="round"/>
+  <circle cx="356.0" cy="218.0" r="3.4" fill="#3f3f46" stroke="#7f8c8d" stroke-width="1.3"/>
+  <circle cx="356.0" cy="166.0" r="3.4" fill="#3f3f46" stroke="#7f8c8d" stroke-width="1.3"/>
+</g>
+<g class="tuc-wire" data-wire-idx="14" data-net="data_0" data-from="44C#1.MUX1.I6" data-to="44C#1.MUX1.I5" data-stage="zasilanie">
+  <path d="M 342.0,166.0 C 325.8,162.1 325.8,156.9 336.0,153.0" transform="translate(1.5, 3.5)" fill="none" stroke="rgba(0,0,0,0.34)" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M 342.0,166.0 C 325.8,162.1 325.8,156.9 336.0,153.0" fill="none" stroke="#18181b" stroke-width="5.2" stroke-linecap="round"/>
+  <path class="tuc-wire-core" d="M 342.0,166.0 C 325.8,162.1 325.8,156.9 336.0,153.0" fill="none" stroke="#7f8c8d" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M 342.0,166.0 C 325.8,162.1 325.8,156.9 336.0,153.0" transform="translate(0, -0.9)" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.0" stroke-linecap="round"/>
+  <circle cx="342.0" cy="166.0" r="3.4" fill="#3f3f46" stroke="#7f8c8d" stroke-width="1.3"/>
+  <circle cx="336.0" cy="153.0" r="3.4" fill="#3f3f46" stroke="#7f8c8d" stroke-width="1.3"/>
+</g>
+<g class="tuc-wire" data-wire-idx="15" data-net="data_0" data-from="44C#1.MUX1.I5" data-to="44C#1.MUX1.I2" data-stage="zasilanie">
+  <path d="M 322.0,153.0 C 319.2,141.3 319.2,125.7 342.0,114.0" transform="translate(1.5, 3.5)" fill="none" stroke="rgba(0,0,0,0.34)" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M 322.0,153.0 C 319.2,141.3 319.2,125.7 342.0,114.0" fill="none" stroke="#18181b" stroke-width="5.2" stroke-linecap="round"/>
+  <path class="tuc-wire-core" d="M 322.0,153.0 C 319.2,141.3 319.2,125.7 342.0,114.0" fill="none" stroke="#7f8c8d" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M 322.0,153.0 C 319.2,141.3 319.2,125.7 342.0,114.0" transform="translate(0, -0.9)" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.0" stroke-linecap="round"/>
+  <circle cx="322.0" cy="153.0" r="3.4" fill="#3f3f46" stroke="#7f8c8d" stroke-width="1.3"/>
+  <circle cx="342.0" cy="114.0" r="3.4" fill="#3f3f46" stroke="#7f8c8d" stroke-width="1.3"/>
+</g>
+<g class="tuc-wire" data-wire-idx="16" data-net="data_0" data-from="44C#1.MUX1.I2" data-to="44C#1.MUX1.I0" data-stage="zasilanie">
+  <path d="M 356.0,114.0 C 353.0,106.2 353.0,95.8 356.0,88.0" transform="translate(1.5, 3.5)" fill="none" stroke="rgba(0,0,0,0.34)" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M 356.0,114.0 C 353.0,106.2 353.0,95.8 356.0,88.0" fill="none" stroke="#18181b" stroke-width="5.2" stroke-linecap="round"/>
+  <path class="tuc-wire-core" d="M 356.0,114.0 C 353.0,106.2 353.0,95.8 356.0,88.0" fill="none" stroke="#7f8c8d" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M 356.0,114.0 C 353.0,106.2 353.0,95.8 356.0,88.0" transform="translate(0, -0.9)" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.0" stroke-linecap="round"/>
+  <circle cx="356.0" cy="114.0" r="3.4" fill="#3f3f46" stroke="#7f8c8d" stroke-width="1.3"/>
+  <circle cx="356.0" cy="88.0" r="3.4" fill="#3f3f46" stroke="#7f8c8d" stroke-width="1.3"/>
+</g>
+<g class="tuc-wire" data-wire-idx="17" data-net="addr_A" data-from="35.Z1.Z" data-to="44C#1.MUX1.A" data-stage="wejscia">
+  <path d="M 190.0,53.0 C 249.4,126.2 328.6,381.2 388.0,308.0" transform="translate(1.5, 3.5)" fill="none" stroke="rgba(0,0,0,0.34)" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M 190.0,53.0 C 249.4,126.2 328.6,381.2 388.0,308.0" fill="none" stroke="#18181b" stroke-width="5.2" stroke-linecap="round"/>
+  <path class="tuc-wire-core" d="M 190.0,53.0 C 249.4,126.2 328.6,381.2 388.0,308.0" fill="none" stroke="#d94e3b" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M 190.0,53.0 C 249.4,126.2 328.6,381.2 388.0,308.0" transform="translate(0, -0.9)" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.0" stroke-linecap="round"/>
+  <circle cx="190.0" cy="53.0" r="3.4" fill="#3f3f46" stroke="#d94e3b" stroke-width="1.3"/>
+  <circle cx="388.0" cy="308.0" r="3.4" fill="#3f3f46" stroke="#d94e3b" stroke-width="1.3"/>
+</g>
+<g class="tuc-wire" data-wire-idx="18" data-net="addr_B" data-from="35.Z2.Z" data-to="44C#1.MUX1.B" data-stage="wejscia">
+  <path d="M 190.0,88.0 C 253.6,162.3 338.4,382.3 402.0,308.0" transform="translate(1.5, 3.5)" fill="none" stroke="rgba(0,0,0,0.34)" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M 190.0,88.0 C 253.6,162.3 338.4,382.3 402.0,308.0" fill="none" stroke="#18181b" stroke-width="5.2" stroke-linecap="round"/>
+  <path class="tuc-wire-core" d="M 190.0,88.0 C 253.6,162.3 338.4,382.3 402.0,308.0" fill="none" stroke="#2e86de" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M 190.0,88.0 C 253.6,162.3 338.4,382.3 402.0,308.0" transform="translate(0, -0.9)" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.0" stroke-linecap="round"/>
+  <circle cx="190.0" cy="88.0" r="3.4" fill="#3f3f46" stroke="#2e86de" stroke-width="1.3"/>
+  <circle cx="402.0" cy="308.0" r="3.4" fill="#3f3f46" stroke="#2e86de" stroke-width="1.3"/>
+</g>
+<g class="tuc-wire" data-wire-idx="19" data-net="addr_C" data-from="35.Z3.Z" data-to="44C#1.MUX1.C" data-stage="wejscia">
+  <path d="M 190.0,123.0 C 257.8,199.1 348.2,384.1 416.0,308.0" transform="translate(1.5, 3.5)" fill="none" stroke="rgba(0,0,0,0.34)" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M 190.0,123.0 C 257.8,199.1 348.2,384.1 416.0,308.0" fill="none" stroke="#18181b" stroke-width="5.2" stroke-linecap="round"/>
+  <path class="tuc-wire-core" d="M 190.0,123.0 C 257.8,199.1 348.2,384.1 416.0,308.0" fill="none" stroke="#16a085" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M 190.0,123.0 C 257.8,199.1 348.2,384.1 416.0,308.0" transform="translate(0, -0.9)" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.0" stroke-linecap="round"/>
+  <circle cx="190.0" cy="123.0" r="3.4" fill="#3f3f46" stroke="#16a085" stroke-width="1.3"/>
+  <circle cx="416.0" cy="308.0" r="3.4" fill="#3f3f46" stroke="#16a085" stroke-width="1.3"/>
+</g>
+<g class="tuc-wire" data-wire-idx="20" data-net="addr_D" data-from="35.Z4.Z" data-to="44C#1.MUX1.D" data-stage="wejscia">
+  <path d="M 190.0,158.0 C 262.0,219.2 358.0,369.2 430.0,308.0" transform="translate(1.5, 3.5)" fill="none" stroke="rgba(0,0,0,0.34)" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M 190.0,158.0 C 262.0,219.2 358.0,369.2 430.0,308.0" fill="none" stroke="#18181b" stroke-width="5.2" stroke-linecap="round"/>
+  <path class="tuc-wire-core" d="M 190.0,158.0 C 262.0,219.2 358.0,369.2 430.0,308.0" fill="none" stroke="#8e44ad" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M 190.0,158.0 C 262.0,219.2 358.0,369.2 430.0,308.0" transform="translate(0, -0.9)" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.0" stroke-linecap="round"/>
+  <circle cx="190.0" cy="158.0" r="3.4" fill="#3f3f46" stroke="#8e44ad" stroke-width="1.3"/>
+  <circle cx="430.0" cy="308.0" r="3.4" fill="#3f3f46" stroke="#8e44ad" stroke-width="1.3"/>
+</g>
+<g class="tuc-wire" data-wire-idx="21" data-net="enable_n" data-from="35.Z5.Z" data-to="44C#1.MUX1.E_bar" data-stage="wejscia">
+  <path d="M 190.0,193.0 C 236.8,238.1 299.2,103.1 346.0,58.0" transform="translate(1.5, 3.5)" fill="none" stroke="rgba(0,0,0,0.34)" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M 190.0,193.0 C 236.8,238.1 299.2,103.1 346.0,58.0" fill="none" stroke="#18181b" stroke-width="5.2" stroke-linecap="round"/>
+  <path class="tuc-wire-core" d="M 190.0,193.0 C 236.8,238.1 299.2,103.1 346.0,58.0" fill="none" stroke="#e07a24" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M 190.0,193.0 C 236.8,238.1 299.2,103.1 346.0,58.0" transform="translate(0, -0.9)" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.0" stroke-linecap="round"/>
+  <circle cx="190.0" cy="193.0" r="3.4" fill="#3f3f46" stroke="#e07a24" stroke-width="1.3"/>
+  <circle cx="346.0" cy="58.0" r="3.4" fill="#3f3f46" stroke="#e07a24" stroke-width="1.3"/>
+</g>
+<g class="tuc-wire" data-wire-idx="22" data-net="mux_out" data-from="44C#1.MUX1.Y_bar" data-to="36B#1.NOT1.A" data-stage="wyjscia">
+  <path d="M 475.0,186.0 C 505.9,223.5 547.1,94.5 578.0,57.0" transform="translate(1.5, 3.5)" fill="none" stroke="rgba(0,0,0,0.34)" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M 475.0,186.0 C 505.9,223.5 547.1,94.5 578.0,57.0" fill="none" stroke="#18181b" stroke-width="5.2" stroke-linecap="round"/>
+  <path class="tuc-wire-core" d="M 475.0,186.0 C 505.9,223.5 547.1,94.5 578.0,57.0" fill="none" stroke="#f1f5f9" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M 475.0,186.0 C 505.9,223.5 547.1,94.5 578.0,57.0" transform="translate(0, -0.9)" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.0" stroke-linecap="round"/>
+  <circle cx="475.0" cy="186.0" r="3.4" fill="#3f3f46" stroke="#f1f5f9" stroke-width="1.3"/>
+  <circle cx="578.0" cy="57.0" r="3.4" fill="#3f3f46" stroke="#f1f5f9" stroke-width="1.3"/>
+</g>
+</g>
+</svg>

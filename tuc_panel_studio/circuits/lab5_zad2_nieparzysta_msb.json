@@ -1,0 +1,46 @@
+{
+  "title": "Lab 5 — Zadanie 2: Liczba 2-bitowa nieparzysta (1. bit MSB, szeregowe X)",
+  "description": "Automat Mealy'ego 2-stanowy na 1 przerzutniku D (D1=!Q1). Liczba jest nieparzysta dokładnie wtedy, gdy 2. bit (LSB) wynosi 1: Y = Q1 * X.",
+  "inputs": {
+    "X": "Z1",
+    "CLK": "Z2",
+    "RST_bar": "Z3"
+  },
+  "outputs": {
+    "Q1": "FF1.Q",
+    "Y": "OUT_Y.Y"
+  },
+  "panels": [
+    { "panel_type": "35", "id": "35", "title_badge": "35 Z/Z" },
+    { "panel_type": "38", "id": "38#1", "title_badge": "38 #1", "footer_title": "PRZERZUTNIKI D (#1)" },
+    {
+      "panel_type": "36W",
+      "id": "36W#1",
+      "title_badge": "36W #1",
+      "footer_title": "BRAMKA WYJŚCIA (#1)",
+      "slots": [
+        { "slot": 1, "id": "OUT_Y", "gate": "AND2", "label": "Y = Q1 * X" }
+      ]
+    }
+  ],
+  "nets": [
+    { "name": "X", "from": "Z1.Z", "to": ["OUT_Y.B"], "color": "#d94e3b", "stage": "wejscia" },
+    { "name": "CLK", "from": "Z2.Z", "to": ["FF1.C"], "color": "#2e86de", "stage": "wejscia" },
+    { "name": "RST_bar", "from": "Z3.Z", "to": ["FF1.R_bar"], "color": "#7f8c8d", "stage": "zasilanie" },
+    { "name": "D1_loop", "from": "FF1.Q_bar", "to": ["FF1.D"], "color": "#e07a24", "stage": "logika" },
+    { "name": "Q1", "from": "FF1.Q", "to": ["OUT_Y.A"], "color": "#f1f5f9", "stage": "wyjscia" }
+  ],
+  "initial_switches": { "X": 0, "CLK": 0, "RST_bar": 0 },
+  "initial_state": { "FF1.Q": 0 },
+  "test_sequence": [
+    { "X": 0, "CLK": 0, "RST_bar": 0, "expect": { "Q1": 0, "Y": 0 }, "label": "Reset Q1=0" },
+    { "X": 1, "CLK": 0, "RST_bar": 1, "expect": { "Q1": 0, "Y": 0 }, "label": "Słowo 10 (2): 1. bit MSB=1 -> Y=0" },
+    { "X": 1, "CLK": 1, "RST_bar": 1, "expect": { "Q1": 1, "Y": 1 }, "label": "Zbocze po 1. bicie (Q1=1)" },
+    { "X": 0, "CLK": 0, "RST_bar": 1, "expect": { "Q1": 1, "Y": 0 }, "label": "Słowo 10 (2): 2. bit LSB=0 -> parzysta Y=0" },
+    { "X": 0, "CLK": 1, "RST_bar": 1, "expect": { "Q1": 0, "Y": 0 }, "label": "Koniec słowa 10 -> powrót do Q1=0" },
+    { "X": 0, "CLK": 0, "RST_bar": 1, "expect": { "Q1": 0, "Y": 0 }, "label": "Słowo 01 (1): 1. bit MSB=0 -> Y=0" },
+    { "X": 0, "CLK": 1, "RST_bar": 1, "expect": { "Q1": 1, "Y": 0 }, "label": "Zbocze po 1. bicie (Q1=1)" },
+    { "X": 1, "CLK": 0, "RST_bar": 1, "expect": { "Q1": 1, "Y": 1 }, "label": "Słowo 01 (1): 2. bit LSB=1 -> NIEPARZYSTA Y=1!" },
+    { "X": 1, "CLK": 1, "RST_bar": 1, "expect": { "Q1": 0, "Y": 0 }, "label": "Zbocze po 2. bicie -> Y=0" }
+  ]
+}

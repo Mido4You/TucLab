@@ -1,0 +1,63 @@
+{
+  "title": "Lab 5 — Zadanie 4 (Wariant D + bramki): Dzielnik ÷2 / ÷4, wypełnienie 1/2",
+  "description": "Synchroniczny licznik mod-4 w całości na przerzutnikach D (Panel 38: D0=!Q0, D1=Q1 XOR Q0) oraz bramkach (Panel 36W: Y = !P*Q0 + P*Q1).",
+  "inputs": {
+    "P": "Z1",
+    "CLK": "Z2",
+    "RST_bar": "Z3"
+  },
+  "outputs": {
+    "Q0": "FF1.Q",
+    "Q1": "FF2.Q",
+    "Y": "OUT_Y.Y"
+  },
+  "panels": [
+    { "panel_type": "35", "id": "35", "title_badge": "35 Z/Z" },
+    { "panel_type": "38", "id": "38#1", "title_badge": "38 #1", "footer_title": "LICZNIK MOD-4 NA D" },
+    {
+      "panel_type": "36W",
+      "id": "36W#1",
+      "title_badge": "36W #1",
+      "footer_title": "D1 ORAZ WYJŚCIE Y (#1)",
+      "slots": [
+        { "slot": 1, "id": "G_XOR", "gate": "XOR2", "label": "D1 = Q1^Q0" },
+        { "slot": 2, "id": "G_D2",  "gate": "AND2", "label": "!P * Q0" },
+        { "slot": 3, "id": "G_D4",  "gate": "AND2", "label": "P * Q1" },
+        { "slot": 4, "id": "OUT_Y", "gate": "OR2",  "label": "Y (1/2)" }
+      ]
+    }
+  ],
+  "nets": [
+    { "name": "RST_bar", "from": "Z3.Z", "to": ["FF1.R_bar", "FF2.R_bar"], "color": "#7f8c8d", "stage": "zasilanie" },
+    { "name": "P_high", "from": "Z1.Z", "to": ["G_D4.A"], "color": "#d94e3b", "stage": "wejscia" },
+    { "name": "P_low", "from": "Z1.Z_bar", "to": ["G_D2.A"], "color": "#e67e22", "stage": "wejscia" },
+    { "name": "CLK", "from": "Z2.Z", "to": ["FF1.C", "FF2.C"], "color": "#2e86de", "stage": "wejscia" },
+    { "name": "D0_loop", "from": "FF1.Q_bar", "to": ["FF1.D"], "color": "#16a085", "stage": "logika" },
+    { "name": "Q0", "from": "FF1.Q", "to": ["G_XOR.B", "G_D2.B"], "color": "#27ae60", "stage": "logika" },
+    { "name": "Q1", "from": "FF2.Q", "to": ["G_XOR.A", "G_D4.B"], "color": "#8e44ad", "stage": "logika" },
+    { "name": "D1_in", "from": "G_XOR.Y", "to": ["FF2.D"], "color": "#d4ac0d", "stage": "logika" },
+    { "name": "t_d2", "from": "G_D2.Y", "to": ["OUT_Y.A"], "color": "#f1f5f9", "stage": "wyjscia" },
+    { "name": "t_d4", "from": "G_D4.Y", "to": ["OUT_Y.B"], "color": "#f1f5f9", "stage": "wyjscia" }
+  ],
+  "initial_switches": { "P": 0, "CLK": 0, "RST_bar": 0 },
+  "initial_state": { "FF1.Q": 0, "FF2.Q": 0 },
+  "test_sequence": [
+    { "P": 0, "CLK": 0, "RST_bar": 0, "expect": { "Q0": 0, "Q1": 0, "Y": 0 }, "label": "Reset" },
+    { "P": 0, "CLK": 1, "RST_bar": 1, "expect": { "Q0": 1, "Q1": 0, "Y": 1 }, "label": "÷2 takt 1 (C↑): Y=1" },
+    { "P": 0, "CLK": 0, "RST_bar": 1, "expect": { "Y": 1 }, "label": "CLK->0" },
+    { "P": 0, "CLK": 1, "RST_bar": 1, "expect": { "Q0": 0, "Q1": 1, "Y": 0 }, "label": "÷2 takt 2 (C↑): Y=0" },
+    { "P": 0, "CLK": 0, "RST_bar": 1, "expect": { "Y": 0 }, "label": "CLK->0" },
+    { "P": 0, "CLK": 1, "RST_bar": 1, "expect": { "Q0": 1, "Q1": 1, "Y": 1 }, "label": "÷2 takt 3 (C↑): Y=1" },
+    { "P": 0, "CLK": 0, "RST_bar": 1, "expect": { "Y": 1 }, "label": "CLK->0" },
+    { "P": 0, "CLK": 1, "RST_bar": 1, "expect": { "Q0": 0, "Q1": 0, "Y": 0 }, "label": "÷2 takt 4 (C↑): powrót 00, Y=0" },
+
+    { "P": 1, "CLK": 0, "RST_bar": 1, "expect": { "Y": 0 }, "label": "Przełączenie na P=1 (÷4)" },
+    { "P": 1, "CLK": 1, "RST_bar": 1, "expect": { "Q1": 0, "Q0": 1, "Y": 0 }, "label": "÷4 stan 01 (C↑): Y=0" },
+    { "P": 1, "CLK": 0, "RST_bar": 1, "expect": { "Y": 0 }, "label": "CLK->0" },
+    { "P": 1, "CLK": 1, "RST_bar": 1, "expect": { "Q1": 1, "Q0": 0, "Y": 1 }, "label": "÷4 stan 10 (C↑): Y=1" },
+    { "P": 1, "CLK": 0, "RST_bar": 1, "expect": { "Y": 1 }, "label": "CLK->0" },
+    { "P": 1, "CLK": 1, "RST_bar": 1, "expect": { "Q1": 1, "Q0": 1, "Y": 1 }, "label": "÷4 stan 11 (C↑): Y=1 (wypełnienie 2/4)" },
+    { "P": 1, "CLK": 0, "RST_bar": 1, "expect": { "Y": 1 }, "label": "CLK->0" },
+    { "P": 1, "CLK": 1, "RST_bar": 1, "expect": { "Q1": 0, "Q0": 0, "Y": 0 }, "label": "÷4 stan 00 (C↑): Y=0" }
+  ]
+}

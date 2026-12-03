@@ -1,0 +1,338 @@
+{
+  "title": "Lab 4 Zadanie 1 — Skompilowane automatycznie z równań Huffmana",
+  "description": "Układ wygenerowany automatycznie z równań logicznych.",
+  "inputs": {
+    "x1": "Z1",
+    "x2": "Z2"
+  },
+  "outputs": {
+    "P1": "G10.Y",
+    "P2": "G12.Y"
+  },
+  "panels": [
+    {
+      "panel_type": "35",
+      "id": "35",
+      "title_badge": "35 Z/Z"
+    },
+    {
+      "panel_type": "36W",
+      "id": "36W#1",
+      "title_badge": "36W #1",
+      "footer_title": "PANEL WŁASNY BRAMEK (#1)",
+      "slots": [
+        {
+          "slot": 1,
+          "id": "G7",
+          "gate": "NAND2",
+          "label": "G7"
+        },
+        {
+          "slot": 2,
+          "id": "G2",
+          "gate": "NAND2",
+          "label": "G2"
+        },
+        {
+          "slot": 3,
+          "id": "G1",
+          "gate": "NAND2",
+          "label": "G1"
+        },
+        {
+          "slot": 4,
+          "id": "G11",
+          "gate": "NAND2",
+          "label": "G11"
+        }
+      ]
+    },
+    {
+      "panel_type": "36W",
+      "id": "36W#2",
+      "title_badge": "36W #2",
+      "footer_title": "PANEL WŁASNY BRAMEK (#2)",
+      "slots": [
+        {
+          "slot": 1,
+          "id": "G3",
+          "gate": "NAND2",
+          "label": "G3"
+        },
+        {
+          "slot": 2,
+          "id": "G5",
+          "gate": "NOT",
+          "label": "!Y1"
+        }
+      ]
+    },
+    {
+      "panel_type": "36W",
+      "id": "36W#3",
+      "title_badge": "36W #3",
+      "footer_title": "PANEL WŁASNY BRAMEK (#3)",
+      "slots": [
+        {
+          "slot": 1,
+          "id": "G6",
+          "gate": "NAND2",
+          "label": "G6"
+        },
+        {
+          "slot": 2,
+          "id": "G4",
+          "gate": "NAND3",
+          "label": "Y1"
+        },
+        {
+          "slot": 3,
+          "id": "G8",
+          "gate": "NAND2",
+          "label": "G8"
+        },
+        {
+          "slot": 4,
+          "id": "G12",
+          "gate": "NOT",
+          "label": "P2"
+        }
+      ]
+    },
+    {
+      "panel_type": "36W",
+      "id": "36W#4",
+      "title_badge": "36W #4",
+      "footer_title": "PANEL WŁASNY BRAMEK (#4)",
+      "slots": [
+        {
+          "slot": 1,
+          "id": "G9",
+          "gate": "NAND3",
+          "label": "Y2"
+        },
+        {
+          "slot": 2,
+          "id": "G10",
+          "gate": "NOR2",
+          "label": "P1"
+        }
+      ]
+    }
+  ],
+  "nets": [
+    {
+      "name": "G9.Y",
+      "from": "G9.Y",
+      "to": [
+        "G7.A",
+        "G1.B",
+        "G11.B",
+        "G3.B",
+        "G8.B",
+        "G10.B"
+      ],
+      "stage": "logika"
+    },
+    {
+      "name": "Z1.Z_bar",
+      "from": "Z1.Z_bar",
+      "to": [
+        "G7.B"
+      ],
+      "stage": "wejscia"
+    },
+    {
+      "name": "G4.Y",
+      "from": "G4.Y",
+      "to": [
+        "G2.A",
+        "G11.A",
+        "G3.A",
+        "G5.A",
+        "G10.A"
+      ],
+      "stage": "logika"
+    },
+    {
+      "name": "Z2.Z",
+      "from": "Z2.Z",
+      "to": [
+        "G2.B"
+      ],
+      "stage": "wejscia"
+    },
+    {
+      "name": "Z2.Z_bar",
+      "from": "Z2.Z_bar",
+      "to": [
+        "G1.A"
+      ],
+      "stage": "wejscia"
+    },
+    {
+      "name": "G5.Y",
+      "from": "G5.Y",
+      "to": [
+        "G6.A",
+        "G8.A"
+      ],
+      "stage": "logika"
+    },
+    {
+      "name": "Z1.Z",
+      "from": "Z1.Z",
+      "to": [
+        "G6.B"
+      ],
+      "stage": "wejscia"
+    },
+    {
+      "name": "G1.Y",
+      "from": "G1.Y",
+      "to": [
+        "G4.A"
+      ],
+      "stage": "logika"
+    },
+    {
+      "name": "G2.Y",
+      "from": "G2.Y",
+      "to": [
+        "G4.B"
+      ],
+      "stage": "logika"
+    },
+    {
+      "name": "G3.Y",
+      "from": "G3.Y",
+      "to": [
+        "G4.C"
+      ],
+      "stage": "logika"
+    },
+    {
+      "name": "G11.Y",
+      "from": "G11.Y",
+      "to": [
+        "G12.A"
+      ],
+      "stage": "logika"
+    },
+    {
+      "name": "G6.Y",
+      "from": "G6.Y",
+      "to": [
+        "G9.A"
+      ],
+      "stage": "logika"
+    },
+    {
+      "name": "G7.Y",
+      "from": "G7.Y",
+      "to": [
+        "G9.B"
+      ],
+      "stage": "logika"
+    },
+    {
+      "name": "G8.Y",
+      "from": "G8.Y",
+      "to": [
+        "G9.C"
+      ],
+      "stage": "logika"
+    }
+  ],
+  "initial_switches": {
+    "x1": 0,
+    "x2": 0
+  },
+  "initial_state": {
+    "G4.Y": 0,
+    "G9.Y": 0
+  },
+  "test_sequence": [
+    {
+      "x1": 0,
+      "x2": 0,
+      "expect": {
+        "P1": 1,
+        "P2": 0
+      },
+      "label": "Start pusty: P1 napełnia"
+    },
+    {
+      "x1": 0,
+      "x2": 1,
+      "expect": {
+        "P1": 1,
+        "P2": 0
+      },
+      "label": "Woda > x2: P1 nadal napełnia"
+    },
+    {
+      "x1": 1,
+      "x2": 1,
+      "expect": {
+        "P1": 0,
+        "P2": 0
+      },
+      "label": "Pełny (x1=1): stop P1"
+    },
+    {
+      "x1": 0,
+      "x2": 1,
+      "expect": {
+        "P1": 0,
+        "P2": 0
+      },
+      "label": "Opadanie wody"
+    },
+    {
+      "x1": 0,
+      "x2": 0,
+      "expect": {
+        "P1": 0,
+        "P2": 1
+      },
+      "label": "Pusty (x2=0): start P2"
+    },
+    {
+      "x1": 0,
+      "x2": 1,
+      "expect": {
+        "P1": 0,
+        "P2": 1
+      },
+      "label": "Woda > x2: P2 nadal napełnia"
+    },
+    {
+      "x1": 1,
+      "x2": 1,
+      "expect": {
+        "P1": 0,
+        "P2": 0
+      },
+      "label": "Pełny (x1=1): stop P2"
+    },
+    {
+      "x1": 0,
+      "x2": 1,
+      "expect": {
+        "P1": 0,
+        "P2": 0
+      },
+      "label": "Opadanie wody"
+    },
+    {
+      "x1": 0,
+      "x2": 0,
+      "expect": {
+        "P1": 1,
+        "P2": 0
+      },
+      "label": "Powrót do P1"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "title": "Lab 6 - Zadanie 10b: Sumator 5-bitowy w zapisie odwrotnym (U1)",
+  "description": "Bezpętlowa 2-stopniowa realizacja sumatora U1 na dwóch sumatorach 47A: ADD1 dodaje młodsze 4 bity, blok znaku wylicza przeniesienie cykliczne C5, a ADD2 dodaje C5 na LSB.",
+  "inputs": {
+    "A4": "35#1.Z1",
+    "A3": "35#1.Z2",
+    "A2": "35#1.Z3",
+    "A1": "35#1.Z4",
+    "A0": "35#1.Z5",
+    "B4": "35#2.Z1",
+    "B3": "35#2.Z2",
+    "B2": "35#2.Z3",
+    "B1": "35#2.Z4",
+    "B0": "35#2.Z5"
+  },
+  "outputs": {
+    "V": "AND3.Y",
+    "S4": "XOR3.Y",
+    "S3": "ADD2.S3",
+    "S2": "ADD2.S2",
+    "S1": "ADD2.S1",
+    "S0": "ADD2.S0"
+  },
+  "panels": [
+    { "panel_type": "35", "id": "35#1", "title_badge": "35 A" },
+    { "panel_type": "35", "id": "35#2", "title_badge": "35 B" },
+    { "panel_type": "47A", "id": "47A#1", "title_badge": "47A #1", "footer_title": "SUMATOR I (A3..0 + B3..0)", "slots": [{ "slot": 1, "id": "ADD1" }] },
+    {
+      "panel_type": "36W",
+      "id": "36W#1",
+      "title_badge": "36W #1",
+      "footer_title": "SUMA ZNAKU I GENERACJA C5",
+      "slots": [
+        { "slot": 1, "gate": "XOR2", "id": "XOR1", "label": "P=A4^B4" },
+        { "slot": 2, "gate": "XOR2", "id": "XOR2", "label": "S4_1=P^C4" },
+        { "slot": 3, "gate": "AND2", "id": "AND1", "label": "A4*B4" },
+        { "slot": 4, "gate": "AND2", "id": "AND2", "label": "P*C4" }
+      ]
+    },
+    {
+      "panel_type": "36W",
+      "id": "36W#2",
+      "title_badge": "36W #2",
+      "footer_title": "CYKLICZNE C5, S4 I DETEKCJA V",
+      "slots": [
+        { "slot": 1, "gate": "OR2", "id": "OR1", "label": "C5" },
+        { "slot": 2, "gate": "XOR2", "id": "XOR3", "label": "S4=S4_1^C4_2" },
+        { "slot": 3, "gate": "NOT", "id": "NOT1", "label": "~P" },
+        { "slot": 4, "gate": "XOR2", "id": "XOR4", "label": "A4^S4" }
+      ]
+    },
+    { "panel_type": "47A", "id": "47A#2", "title_badge": "47A #2", "footer_title": "SUMATOR II (+C5 CYKLICZNE)", "slots": [{ "slot": 1, "id": "ADD2" }] },
+    {
+      "panel_type": "36W",
+      "id": "36W#3",
+      "title_badge": "36W #3",
+      "footer_title": "PRZEPELNIENIE V",
+      "slots": [
+        { "slot": 1, "gate": "AND2", "id": "AND3", "label": "V=~P*(A4^S4)" }
+      ]
+    }
+  ],
+  "nets": [
+    { "name": "ADD1_C0_GND", "from": "47A#1.GND.OUT", "to": ["ADD1.C0"], "color": "#7f8c8d", "stage": "zasilanie" },
+    { "name": "ADD2_B_GND", "from": "47A#2.GND.OUT", "to": ["ADD2.B0", "ADD2.B1", "ADD2.B2", "ADD2.B3"], "color": "#7f8c8d", "stage": "zasilanie" },
+    { "name": "A4", "from": "35#1.Z1.Z", "to": ["XOR1.A", "AND1.A", "XOR4.A"], "color": "#d94e3b", "stage": "wejscia" },
+    { "name": "A3", "from": "35#1.Z2.Z", "to": ["ADD1.A3"], "color": "#e67e22", "stage": "wejscia" },
+    { "name": "A2", "from": "35#1.Z3.Z", "to": ["ADD1.A2"], "color": "#f59e0b", "stage": "wejscia" },
+    { "name": "A1", "from": "35#1.Z4.Z", "to": ["ADD1.A1"], "color": "#d4ac0d", "stage": "wejscia" },
+    { "name": "A0", "from": "35#1.Z5.Z", "to": ["ADD1.A0"], "color": "#c0392b", "stage": "wejscia" },
+    { "name": "B4", "from": "35#2.Z1.Z", "to": ["XOR1.B", "AND1.B"], "color": "#2e86de", "stage": "wejscia" },
+    { "name": "B3", "from": "35#2.Z2.Z", "to": ["ADD1.B3"], "color": "#16a085", "stage": "wejscia" },
+    { "name": "B2", "from": "35#2.Z3.Z", "to": ["ADD1.B2"], "color": "#27ae60", "stage": "wejscia" },
+    { "name": "B1", "from": "35#2.Z4.Z", "to": ["ADD1.B1"], "color": "#2980b9", "stage": "wejscia" },
+    { "name": "B0", "from": "35#2.Z5.Z", "to": ["ADD1.B0"], "color": "#8e44ad", "stage": "wejscia" },
+    { "name": "W3", "from": "ADD1.S3", "to": ["ADD2.A3"], "color": "#e67e22", "stage": "logika" },
+    { "name": "W2", "from": "ADD1.S2", "to": ["ADD2.A2"], "color": "#f59e0b", "stage": "logika" },
+    { "name": "W1", "from": "ADD1.S1", "to": ["ADD2.A1"], "color": "#d4ac0d", "stage": "logika" },
+    { "name": "W0", "from": "ADD1.S0", "to": ["ADD2.A0"], "color": "#c0392b", "stage": "logika" },
+    { "name": "C4_1", "from": "ADD1.C4", "to": ["XOR2.B", "AND2.B"], "color": "#e07a24", "stage": "logika" },
+    { "name": "P_prop", "from": "XOR1.Y", "to": ["XOR2.A", "AND2.A", "NOT1.A"], "color": "#e84393", "stage": "logika" },
+    { "name": "S4_1", "from": "XOR2.Y", "to": ["XOR3.A"], "color": "#16a085", "stage": "logika" },
+    { "name": "A4B4", "from": "AND1.Y", "to": ["OR1.A"], "color": "#27ae60", "stage": "logika" },
+    { "name": "PC4", "from": "AND2.Y", "to": ["OR1.B"], "color": "#2980b9", "stage": "logika" },
+    { "name": "C5_cyc", "from": "OR1.Y", "to": ["ADD2.C0"], "color": "#f1f5f9", "stage": "logika" },
+    { "name": "C4_2", "from": "ADD2.C4", "to": ["XOR3.B"], "color": "#f1f5f9", "stage": "logika" },
+    { "name": "S4_fin", "from": "XOR3.Y", "to": ["XOR4.B"], "color": "#f1f5f9", "stage": "wyjscia" },
+    { "name": "not_P", "from": "NOT1.Y", "to": ["AND3.A"], "color": "#f1f5f9", "stage": "wyjscia" },
+    { "name": "A4_xor_S4", "from": "XOR4.Y", "to": ["AND3.B"], "color": "#f1f5f9", "stage": "wyjscia" }
+  ],
+  "initial_switches": { "A4": 0, "A3": 0, "A2": 1, "A1": 0, "A0": 1, "B4": 1, "B3": 1, "B2": 1, "B1": 0, "B0": 0 },
+  "test_sequence": [
+    { "A4": 0, "A3": 0, "A2": 1, "A1": 0, "A0": 1, "B4": 0, "B3": 0, "B2": 0, "B1": 1, "B0": 1, "expect": { "V": 0, "S4": 0, "S3": 1, "S2": 0, "S1": 0, "S0": 0 }, "label": "(+5) + (+3) = +8 (01000)" },
+    { "A4": 0, "A3": 0, "A2": 1, "A1": 0, "A0": 1, "B4": 1, "B3": 1, "B2": 1, "B1": 0, "B0": 0, "expect": { "V": 0, "S4": 0, "S3": 0, "S2": 0, "S1": 1, "S0": 0 }, "label": "(+5) + (-3) = +2 (00010, +C5)" },
+    { "A4": 0, "A3": 0, "A2": 0, "A1": 1, "A0": 1, "B4": 1, "B3": 1, "B2": 0, "B1": 1, "B0": 0, "expect": { "V": 0, "S4": 1, "S3": 1, "S2": 1, "S1": 0, "S0": 1 }, "label": "(+3) + (-5) = -2 (11101)" },
+    { "A4": 0, "A3": 0, "A2": 1, "A1": 0, "A0": 1, "B4": 1, "B3": 1, "B2": 0, "B1": 1, "B0": 0, "expect": { "V": 0, "S4": 1, "S3": 1, "S2": 1, "S1": 1, "S0": 1 }, "label": "(+5) + (-5) = -0 (11111)" },
+    { "A4": 1, "A3": 1, "A2": 0, "A1": 1, "A0": 0, "B4": 1, "B3": 1, "B2": 0, "B1": 0, "B0": 1, "expect": { "V": 0, "S4": 1, "S3": 0, "S2": 1, "S1": 0, "S0": 0 }, "label": "(-5) + (-6) = -11 (10100)" },
+    { "A4": 1, "A3": 0, "A2": 0, "A1": 0, "A0": 0, "B4": 1, "B3": 1, "B2": 1, "B1": 1, "B0": 1, "expect": { "V": 0, "S4": 1, "S3": 0, "S2": 0, "S1": 0, "S0": 0 }, "label": "(-15) + (-0) = -15 (10000)" },
+    { "A4": 0, "A3": 1, "A2": 0, "A1": 1, "A0": 0, "B4": 0, "B3": 0, "B2": 1, "B1": 1, "B0": 1, "expect": { "V": 1 }, "label": "(+10) + (+7) -> przepełnienie V=1" },
+    { "A4": 1, "A3": 0, "A2": 1, "A1": 0, "A0": 1, "B4": 1, "B3": 1, "B2": 0, "B1": 0, "B0": 0, "expect": { "V": 1 }, "label": "(-10) + (-7) -> przepełnienie V=1" },
+    { "A4": 1, "A3": 0, "A2": 1, "A1": 1, "A0": 1, "B4": 1, "B3": 1, "B2": 0, "B1": 0, "B0": 0, "expect": { "V": 0, "S4": 1, "S3": 0, "S2": 0, "S1": 0, "S0": 0 }, "label": "(-8) + (-7) = -15 (V=0)" },
+    { "A4": 1, "A3": 0, "A2": 1, "A1": 1, "A0": 1, "B4": 1, "B3": 0, "B2": 1, "B1": 1, "B0": 1, "expect": { "V": 1 }, "label": "(-8) + (-8) = -16 poza U1 -> V=1" }
+  ]
+}

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TUC Ćwiczenie 6 — Zadanie 10 (Sumator 5-bitowy ze znakiem)</title>
+  <style>
+    :root { --bg:#0b1120; --card:#1e293b; --border:#334155; --accent:#38bdf8; --green:#22c55e; --red:#ef4444; --amber:#f59e0b; --text:#f8fafc; --muted:#94a3b8; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:'Segoe UI',system-ui,sans-serif; }
+    body { background:var(--bg); color:var(--text); padding:20px; line-height:1.55; }
+    header { max-width:1380px; margin:0 auto 18px; border-bottom:2px solid var(--border); padding-bottom:14px; }
+    h1 { font-size:1.7rem; color:var(--accent); margin-bottom:6px; }
+    .subtitle { color:var(--muted); font-size:0.95rem; }
+    .variant-bar { max-width:1380px; margin:0 auto 18px; display:flex; gap:10px; flex-wrap:wrap; }
+    .v-btn { background:var(--card); color:var(--muted); border:1px solid var(--border); padding:10px 16px; border-radius:10px; cursor:pointer; font-weight:700; font-size:0.92rem; transition:0.16s; }
+    .v-btn:hover { background:#283549; color:var(--text); }
+    .v-btn.active { background:var(--accent); color:#0b1120; border-color:var(--accent); }
+    .main-wrap { max-width:1380px; margin:0 auto; display:flex; flex-direction:column; gap:20px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; box-shadow:0 8px 20px rgba(0,0,0,0.28); }
+    .card h2 { font-size:1.22rem; color:var(--accent); border-bottom:1px solid var(--border); padding-bottom:8px; margin-bottom:14px; }
+    .sim-bar { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; background:#0f172a; border:1px solid var(--border); padding:12px 14px; border-radius:10px; margin-bottom:12px; }
+    .sim-controls { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+    .btn { border:none; border-radius:7px; padding:7px 11px; font-weight:700; cursor:pointer; font-size:0.84rem; font-family:monospace; }
+    .btn-0 { background:#334155; color:#e2e8f0; }
+    .btn-1 { background:#22c55e; color:#052e16; }
+    .btn-sign { border:2px solid #ef4444; }
+    .status-strip { display:flex; gap:18px; flex-wrap:wrap; align-items:center; font-size:0.94rem; background:#0f172a; padding:10px 14px; border-radius:8px; margin-bottom:12px; border-left:4px solid var(--accent); }
+    svg#diagSvg { width:100%; height:auto; display:block; background:#111827; border-radius:10px; border:1px solid #334155; }
+    .formula-box { background:#0f172a; border:1px solid var(--border); border-left:4px solid var(--green); padding:12px 14px; border-radius:8px; font-family:monospace; font-size:0.9rem; color:#fde047; margin-top:12px; white-space:pre-wrap; }
+    code { background:#0f172a; padding:1px 5px; border-radius:4px; color:#38bdf8; font-family:monospace; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Ćwiczenie 6 — Zadanie 10: Projekt 5-bitowego sumatora dla liczb ze znakiem</h1>
+  <p class="subtitle">Symulator projektowy bazujący na 4-bitowym sumatorze NKB. Klikaj bity 5-bitowych liczb A i B (czerwona ramka = bit znaku A4, B4) i obserwuj przepływ sygnałów!</p>
+</header>
+
+<div class="variant-bar">
+  <button class="v-btn active" onclick="setVar('SM', this)">10A: Zapis modułowy (SM)</button>
+  <button class="v-btn" onclick="setVar('U1', this)">10B: Zapis odwrotny (U1)</button>
+  <button class="v-btn" onclick="setVar('U2', this)">10C: Zapis dopełnieniowy (U2)</button>
+</div>
+
+<div class="main-wrap">
+  <div class="card">
+    <h2 id="title-h2">10A: 5-bitowy sumator w zapisie modułowym (SM)</h2>
+
+    <div class="sim-bar">
+      <div class="sim-controls">
+        <strong style="color:#38bdf8;">A:</strong>
+        <button id="a4" class="btn btn-0 btn-sign" onclick="tog('a',4)">A4=0</button>
+        <button id="a3" class="btn btn-0" onclick="tog('a',3)">A3=0</button>
+        <button id="a2" class="btn btn-0" onclick="tog('a',2)">A2=0</button>
+        <button id="a1" class="btn btn-0" onclick="tog('a',1)">A1=0</button>
+        <button id="a0" class="btn btn-0" onclick="tog('a',0)">A0=0</button>
+        <span style="color:#475569;">|</span>
+        <strong style="color:#22c55e;">B:</strong>
+        <button id="b4" class="btn btn-0 btn-sign" onclick="tog('b',4)">B4=0</button>
+        <button id="b3" class="btn btn-0" onclick="tog('b',3)">B3=0</button>
+        <button id="b2" class="btn btn-0" onclick="tog('b',2)">B2=0</button>
+        <button id="b1" class="btn btn-0" onclick="tog('b',1)">B1=0</button>
+        <button id="b0" class="btn btn-0" onclick="tog('b',0)">B0=0</button>
+      </div>
+    </div>
+
+    <div class="status-strip" id="status-strip"></div>
+    <svg id="diagSvg" viewBox="0 0 1120 420" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div id="formula-box" class="formula-box"></div>
+  </div>
+</div>
+
+<script>
+let varKey = 'SM';
+const inp = { a:[1,0,1,0,0], b:[1,1,0,0,1] }; // A=+5 (00101), B=-3 (10011 in SM)
+function tog(g,i){ inp[g][i]=1-inp[g][i]; render(); }
+function setVar(k, btn){
+  varKey = k;
+  document.querySelectorAll('.v-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+
+function decVal(bits, mode){
+  const s = bits[4], mag = bits[0]+2*bits[1]+4*bits[2]+8*bits[3];
+  if(mode==='SM') return s ? (mag===0?-0:-mag) : mag;
+  if(mode==='U1') {
+    if(!s) return mag;
+    const inv = (1-bits[0])+2*(1-bits[1])+4*(1-bits[2])+8*(1-bits[3]);
+    return inv===0 ? -0 : -inv;
+  }
+  return s ? mag - 16 : mag;
+}
+
+function render(){
+  for(let i=0;i<5;i++){
+    const ba=document.getElementById('a'+i); ba.textContent=`A${i}=${inp.a[i]}`; ba.className='btn '+(inp.a[i]?'btn-1':'btn-0')+(i===4?' btn-sign':'');
+    const bb=document.getElementById('b'+i); bb.textContent=`B${i}=${inp.b[i]}`; bb.className='btn '+(inp.b[i]?'btn-1':'btn-0')+(i===4?' btn-sign':'');
+  }
+  const av = decVal(inp.a, varKey), bv = decVal(inp.b, varKey);
+  const aMag = inp.a[0]+2*inp.a[1]+4*inp.a[2]+8*inp.a[3];
+  const bMag = inp.b[0]+2*inp.b[1]+4*inp.b[2]+8*inp.b[3];
+
+  let sBits=[0,0,0,0,0], V=0, info='', svgHtml='';
+  const aStr = [...inp.a].reverse().join(''), bStr = [...inp.b].reverse().join('');
+
+  if(varKey==='SM'){
+    const Ez = inp.a[4] ^ inp.b[4];
+    const bIn = Ez ? (15 - bMag) : bMag;
+    const sum1 = aMag + bIn + Ez;
+    const c4 = (sum1>>4)&1, W = sum1 & 15;
+    const K = Ez & (1-c4);
+    const sMag = K ? ((15 - W + 1) & 15) : W;
+    const s4 = inp.a[4] ^ K;
+    V = (1-Ez) & c4;
+    for(let i=0;i<4;i++) sBits[i] = (sMag>>i)&1;
+    sBits[4] = s4;
+
+    document.getElementById('title-h2').textContent = '10A: 5-bitowy sumator w zapisie modułowym (SM)';
+    info = `Ez = A4⊕B4 = ${Ez} | W = ${W.toString(2).padStart(4,'0')}, C4 = ${c4} | K = Ez·C4̅ = ${K} | S4 = A4⊕K = ${s4}, V = Ez̅·C4 = ${V}`;
+    svgHtml = `
+      <rect x="30" y="60" width="160" height="90" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+      <text x="110" y="100" text-anchor="middle" fill="#f8fafc" font-weight="800" font-size="13">Wejścia A3..A0</text>
+      <text x="110" y="122" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="14">${aStr.slice(1)} (${aMag})</text>
+      <rect x="30" y="210" width="160" height="90" rx="8" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
+      <text x="110" y="250" text-anchor="middle" fill="#f8fafc" font-weight="800" font-size="13">B3..B0 ⊕ Ez (${Ez})</text>
+      <text x="110" y="272" text-anchor="middle" fill="#22c55e" font-family="monospace" font-size="14">${bIn.toString(2).padStart(4,'0')}</text>
+      <line x1="190" y1="105" x2="290" y2="145" stroke="#38bdf8" stroke-width="3"/>
+      <line x1="190" y1="255" x2="290" y2="225" stroke="#22c55e" stroke-width="3"/>
+      <rect x="290" y="95" width="210" height="190" rx="8" fill="#fde047" stroke="#0f172a" stroke-width="2.5"/>
+      <text x="395" y="165" text-anchor="middle" fill="#0f172a" font-weight="800" font-size="14">SUMATOR 4-bit (1)</text>
+      <text x="395" y="190" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="13">C0 = Ez = ${Ez}</text>
+      <text x="395" y="215" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="13">W = ${W.toString(2).padStart(4,'0')}, C4 = ${c4}</text>
+      <line x1="500" y1="185" x2="620" y2="185" stroke="#f59e0b" stroke-width="3"/>
+      <rect x="620" y="95" width="220" height="190" rx="8" fill="#fde047" stroke="#0f172a" stroke-width="2.5"/>
+      <text x="730" y="160" text-anchor="middle" fill="#0f172a" font-weight="800" font-size="14">KOREKTA U2 (Sumator 2)</text>
+      <text x="730" y="185" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="13">K = Ez·C4̅ = ${K}</text>
+      <text x="730" y="210" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="13">(W ⊕ K) + K = ${sMag.toString(2).padStart(4,'0')}</text>
+      <line x1="840" y1="185" x2="920" y2="185" stroke="#22c55e" stroke-width="3"/>
+      <rect x="920" y="110" width="170" height="150" rx="8" fill="#0f172a" stroke="${V?'#ef4444':'#22c55e'}" stroke-width="2.5"/>
+      <text x="1005" y="155" text-anchor="middle" fill="#f8fafc" font-weight="800" font-size="14">WYNIK SM</text>
+      <text x="1005" y="185" text-anchor="middle" fill="#22c55e" font-family="monospace" font-size="16" font-weight="800">${[...sBits].reverse().join('')}</text>
+      <text x="1005" y="215" text-anchor="middle" fill="#f8fafc" font-size="13">S4=${s4}, V=${V}</text>
+    `;
+  } else if(varKey==='U1'){
+    let sum = (aMag + (inp.a[4]<<4)) + (bMag + (inp.b[4]<<4));
+    const c5_init = (sum>>5)&1;
+    const sumFinal = (sum & 31) + c5_init; // end-around carry
+    const c4 = ((aMag + bMag + c5_init)>>4)&1;
+    const c5 = c5_init;
+    for(let i=0;i<5;i++) sBits[i] = (sumFinal>>i)&1;
+    V = c4 ^ c5;
+    document.getElementById('title-h2').textContent = '10B: 5-bitowy sumator w zapisie odwrotnym (U1)';
+    info = `C0 = C5 (end-around carry) = ${c5} | C4 = ${c4}, C5 = ${c5} | V = C4 ⊕ C5 = ${V}`;
+    svgHtml = `
+      <rect x="80" y="95" width="220" height="180" rx="8" fill="#fde047" stroke="#0f172a" stroke-width="2.5"/>
+      <text x="190" y="165" text-anchor="middle" fill="#0f172a" font-weight="800" font-size="14">SUMATOR 4-bit (bity 0..3)</text>
+      <text x="190" y="195" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="13">C0 = C5 = ${c5}</text>
+      <text x="190" y="220" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="13">S3..S0 = ${[sBits[3],sBits[2],sBits[1],sBits[0]].join('')}, C4=${c4}</text>
+      <line x1="300" y1="185" x2="450" y2="185" stroke="#38bdf8" stroke-width="3"/>
+      <rect x="450" y="95" width="220" height="180" rx="8" fill="#fde047" stroke="#0f172a" stroke-width="2.5"/>
+      <text x="560" y="160" text-anchor="middle" fill="#0f172a" font-weight="800" font-size="14">FA 1-bit (bit znaku 4)</text>
+      <text x="560" y="190" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="13">A4=${inp.a[4]}, B4=${inp.b[4]}, C4=${c4}</text>
+      <text x="560" y="215" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="13">S4=${sBits[4]}, C5=${c5}</text>
+      <path d="M 560 275 L 560 345 L 190 345 L 190 275" fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="6,4"/>
+      <text x="375" y="368" text-anchor="middle" fill="#f59e0b" font-weight="800" font-size="13">Sprzężenie zwrotne C5 → C0 (end-around carry = ${c5})</text>
+      <line x1="670" y1="185" x2="820" y2="185" stroke="#22c55e" stroke-width="3"/>
+      <rect x="820" y="110" width="220" height="150" rx="8" fill="#0f172a" stroke="${V?'#ef4444':'#22c55e'}" stroke-width="2.5"/>
+      <text x="930" y="155" text-anchor="middle" fill="#f8fafc" font-weight="800" font-size="14">WYNIK U1</text>
+      <text x="930" y="185" text-anchor="middle" fill="#22c55e" font-family="monospace" font-size="16" font-weight="800">${[...sBits].reverse().join('')}</text>
+      <text x="930" y="215" text-anchor="middle" fill="#f8fafc" font-size="13">V = C4⊕C5 = ${V}</text>
+    `;
+  } else {
+    const sum4 = aMag + bMag;
+    const c4 = (sum4>>4)&1;
+    const sum5 = inp.a[4] + inp.b[4] + c4;
+    const c5 = (sum5>>1)&1;
+    for(let i=0;i<4;i++) sBits[i] = (sum4>>i)&1;
+    sBits[4] = sum5 & 1;
+    V = c4 ^ c5;
+    document.getElementById('title-h2').textContent = '10C: 5-bitowy sumator w zapisie dopełnieniowym (U2)';
+    info = `C0 = 0 (na stałe) | C4 = ${c4}, C5 = ${c5} | V = C4 ⊕ C5 = ${V}`;
+    svgHtml = `
+      <rect x="80" y="95" width="220" height="180" rx="8" fill="#fde047" stroke="#0f172a" stroke-width="2.5"/>
+      <text x="190" y="165" text-anchor="middle" fill="#0f172a" font-weight="800" font-size="14">SUMATOR 4-bit (bity 0..3)</text>
+      <text x="190" y="195" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="13">C0 = 0</text>
+      <text x="190" y="220" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="13">S3..S0 = ${[sBits[3],sBits[2],sBits[1],sBits[0]].join('')}, C4=${c4}</text>
+      <line x1="300" y1="185" x2="450" y2="185" stroke="#38bdf8" stroke-width="3"/>
+      <rect x="450" y="95" width="220" height="180" rx="8" fill="#fde047" stroke="#0f172a" stroke-width="2.5"/>
+      <text x="560" y="160" text-anchor="middle" fill="#0f172a" font-weight="800" font-size="14">FA 1-bit (bit znaku 4)</text>
+      <text x="560" y="190" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="13">A4=${inp.a[4]}, B4=${inp.b[4]}, C4=${c4}</text>
+      <text x="560" y="215" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="13">S4=${sBits[4]}, C5=${c5}</text>
+      <line x1="670" y1="185" x2="820" y2="185" stroke="#22c55e" stroke-width="3"/>
+      <rect x="820" y="110" width="220" height="150" rx="8" fill="#0f172a" stroke="${V?'#ef4444':'#22c55e'}" stroke-width="2.5"/>
+      <text x="930" y="155" text-anchor="middle" fill="#f8fafc" font-weight="800" font-size="14">WYNIK U2</text>
+      <text x="930" y="185" text-anchor="middle" fill="#22c55e" font-family="monospace" font-size="16" font-weight="800">${[...sBits].reverse().join('')}</text>
+      <text x="930" y="215" text-anchor="middle" fill="#f8fafc" font-size="13">V = C4⊕C5 = ${V}</text>
+    `;
+  }
+
+  const sv = decVal(sBits, varKey);
+  document.getElementById('status-strip').innerHTML =
+    `<span>A = <code>${aStr}</code> (${av})</span>` +
+    `<span>B = <code>${bStr}</code> (${bv})</span>` +
+    `<span>Wynik S = <code>${[...sBits].reverse().join('')}</code> (${sv})</span>` +
+    `<span>Przepełnienie: <strong style="color:${V?'#ef4444':'#22c55e'};">V = ${V}</strong></span>`;
+  document.getElementById('diagSvg').innerHTML = svgHtml;
+  document.getElementById('formula-box').textContent = info;
+}
+render();
+</script>
+</body>
+</html>

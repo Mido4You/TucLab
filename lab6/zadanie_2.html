@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TUC Ćwiczenie 6 — Zadanie 2 (Komparator 4-bitowy 47B)</title>
+  <style>
+    :root { --bg:#0b1120; --card:#1e293b; --border:#334155; --accent:#38bdf8; --green:#22c55e; --red:#ef4444; --amber:#f59e0b; --text:#f8fafc; --muted:#94a3b8; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:'Segoe UI',system-ui,sans-serif; }
+    body { background:var(--bg); color:var(--text); padding:20px; line-height:1.55; }
+    header { max-width:1380px; margin:0 auto 18px; border-bottom:2px solid var(--border); padding-bottom:14px; }
+    h1 { font-size:1.7rem; color:var(--accent); margin-bottom:6px; }
+    .subtitle { color:var(--muted); font-size:0.95rem; }
+    .main-wrap { max-width:1380px; margin:0 auto; display:flex; flex-direction:column; gap:20px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; box-shadow:0 8px 20px rgba(0,0,0,0.28); }
+    .card h2 { font-size:1.22rem; color:var(--accent); border-bottom:1px solid var(--border); padding-bottom:8px; margin-bottom:14px; }
+    .grid-board { display:grid; grid-template-columns:2.15fr 1fr; gap:18px; align-items:start; }
+    @media (max-width:1120px) { .grid-board { grid-template-columns:1fr; } }
+    .sim-bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; background:#0f172a; border:1px solid var(--border); padding:12px 14px; border-radius:10px; margin-bottom:12px; }
+    .sim-controls { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+    .btn { border:none; border-radius:7px; padding:7px 12px; font-weight:700; cursor:pointer; font-size:0.84rem; transition:0.14s; }
+    .btn:active { transform:scale(0.96); }
+    .btn-0 { background:#334155; color:#e2e8f0; }
+    .btn-1 { background:#22c55e; color:#052e16; }
+    .btn-step { background:#a855f7; color:white; }
+    .btn-ghost { background:#1e293b; color:#cbd5e1; border:1px solid #475569; }
+    .btn-ghost:hover { border-color:var(--accent); color:white; }
+    .status-strip { display:flex; gap:18px; flex-wrap:wrap; align-items:center; font-size:0.9rem; background:#0f172a; padding:10px 14px; border-radius:8px; margin-bottom:12px; border-left:4px solid var(--accent); }
+    svg#boardSvg { width:100%; height:auto; display:block; background:#111827; border-radius:10px; border:1px solid #334155; user-select:none; }
+    .wire-list { max-height:530px; overflow-y:auto; display:flex; flex-direction:column; gap:6px; padding-right:4px; }
+    .wire-item { display:flex; align-items:flex-start; gap:10px; padding:8px 10px; border-radius:8px; background:#0f172a; border:1px solid #263244; cursor:pointer; font-size:0.84rem; }
+    .wire-item:hover { border-color:var(--accent); background:#162235; }
+    .wire-item.active { border-color:#facc15; background:rgba(250,204,21,0.12); }
+    .wire-dot { width:14px; height:14px; border-radius:50%; flex-shrink:0; margin-top:3px; border:2px solid rgba(255,255,255,0.4); }
+    .wire-num { font-weight:800; color:var(--accent); min-width:22px; }
+    .note-box { background:rgba(245,158,11,0.1); border-left:4px solid var(--amber); padding:10px 13px; border-radius:8px; font-size:0.86rem; color:#fde68a; margin-top:10px; }
+    table.tbl { width:100%; border-collapse:collapse; margin:10px 0; font-size:0.86rem; }
+    table.tbl th, table.tbl td { border:1px solid var(--border); padding:7px 9px; text-align:center; }
+    table.tbl th { background:#0f172a; color:var(--accent); }
+    code { background:#0f172a; padding:1px 5px; border-radius:4px; color:#38bdf8; font-family:monospace; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Ćwiczenie 6 — Zadanie 2: Określenie zasady działania 4-bitowego komparatora (Moduł 47B)</h1>
+  <p class="subtitle">Podłącz Moduł 35 do Modułu 47B oraz ustaw wejścia kaskadowe na równość (<code>(A=B)we=1</code>). Przetestuj przygotowane pary danych.</p>
+</header>
+
+<div class="main-wrap">
+  <div class="card">
+    <h2>Schemat montażowy i symulator: Moduł 35 → Moduł 47B</h2>
+    <div class="sim-bar">
+      <div class="sim-controls">
+        <span style="font-size:0.84rem;color:#94a3b8;font-weight:700;">Testy z tabeli:</span>
+        <button class="btn btn-ghost" onclick="loadTest(0)">1: 0101 vs 0101</button>
+        <button class="btn btn-ghost" onclick="loadTest(1)">2: 0110 vs 0011</button>
+        <button class="btn btn-ghost" onclick="loadTest(2)">3: 1001 vs 0001</button>
+        <button class="btn btn-ghost" onclick="loadTest(3)">4: 0000 vs 1000</button>
+        <button class="btn btn-ghost" onclick="loadTest(4)">5: 0000 vs 1111</button>
+        <button class="btn btn-ghost" onclick="loadTest(5)">6: 1110 vs 1001</button>
+      </div>
+      <div class="sim-controls">
+        <button class="btn btn-step" onclick="stepWire(-1)">◀ Poprzedni</button>
+        <button class="btn btn-step" onclick="stepWire(1)">Następny kabelek ▶</button>
+        <button class="btn btn-ghost" onclick="clearFocus()">Pokaż wszystkie</button>
+      </div>
+    </div>
+
+    <div class="sim-bar" style="padding:8px 14px;">
+      <div class="sim-controls">
+        <strong style="color:#38bdf8;font-size:0.86rem;">A (Z1..Z4):</strong>
+        <button id="b-a3" class="btn btn-0" onclick="tog('a',3)">A3=0</button>
+        <button id="b-a2" class="btn btn-0" onclick="tog('a',2)">A2=0</button>
+        <button id="b-a1" class="btn btn-0" onclick="tog('a',1)">A1=0</button>
+        <button id="b-a0" class="btn btn-0" onclick="tog('a',0)">A0=0</button>
+        <span style="color:#475569;">|</span>
+        <strong style="color:#22c55e;font-size:0.86rem;">B (Z5..Z8):</strong>
+        <button id="b-b3" class="btn btn-0" onclick="tog('b',3)">B3=0</button>
+        <button id="b-b2" class="btn btn-0" onclick="tog('b',2)">B2=0</button>
+        <button id="b-b1" class="btn btn-0" onclick="tog('b',1)">B1=0</button>
+        <button id="b-b0" class="btn btn-0" onclick="tog('b',0)">B0=0</button>
+      </div>
+    </div>
+
+    <div class="status-strip" id="status-strip"></div>
+
+    <div class="grid-board">
+      <div><svg id="boardSvg" viewBox="0 0 980 580" xmlns="http://www.w3.org/2000/svg"></svg></div>
+      <div>
+        <h3 style="margin-top:0;">Kabelki krok po kroku (<span id="w-cnt">0</span> połączeń)</h3>
+        <div class="wire-list" id="wire-list"></div>
+        <div class="note-box">
+          <strong>Krytyczne:</strong> W sekcji <code>WEJŚCIA KASKADOWE</code> (prawa góra 47B) ustaw <code>(A=B) = 1</code>, a <code>(A&gt;B) = 0</code> i <code>(A&lt;B) = 0</code>.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Pary testowe i weryfikacja kodów (SM, U1, U2, NKB)</h2>
+    <table class="tbl">
+      <thead>
+        <tr><th>Nr</th><th>A (A3..A0)</th><th>B (B3..B0)</th><th>Wynik 47B</th><th>a) SM (modułowy)</th><th>b) U1 (odwrotny)</th><th>c) U2 (dopełnieniowy)</th><th>d) NKB (bez znaku)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td><code>0101</code></td><td><code>0101</code></td><td><code>A = B</code></td><td>+5 = +5 ✅</td><td>+5 = +5 ✅</td><td>+5 = +5 ✅</td><td>5 = 5 ✅</td></tr>
+        <tr><td>2</td><td><code>0110</code></td><td><code>0011</code></td><td><code>A &gt; B</code></td><td>+6 &gt; +3 ✅</td><td>+6 &gt; +3 ✅</td><td>+6 &gt; +3 ✅</td><td>6 &gt; 3 ✅</td></tr>
+        <tr><td>3</td><td><code>1001</code></td><td><code>0001</code></td><td><code>A &gt; B</code></td><td>-1 &lt; +1 ❌</td><td>-6 &lt; +1 ❌</td><td>-7 &lt; +1 ❌</td><td>9 &gt; 1 ✅</td></tr>
+        <tr><td>4</td><td><code>0000</code></td><td><code>1000</code></td><td><code>A &lt; B</code></td><td>+0 = -0 ❌</td><td>0 &gt; -7 ❌</td><td>0 &gt; -8 ❌</td><td>0 &lt; 8 ✅</td></tr>
+        <tr><td>5</td><td><code>0000</code></td><td><code>1111</code></td><td><code>A &lt; B</code></td><td>+0 &gt; -7 ❌</td><td>+0 = -0 ❌</td><td>0 &gt; -1 ❌</td><td>0 &lt; 15 ✅</td></tr>
+        <tr><td>6</td><td><code>1110</code></td><td><code>1001</code></td><td><code>A &gt; B</code></td><td>-6 &lt; -1 ❌</td><td>-1 &gt; -6 ✅</td><td>-2 &gt; -7 ✅</td><td>14 &gt; 9 ✅</td></tr>
+      </tbody>
+    </table>
+    <div class="note-box"><strong>Wniosek:</strong> 4-bitowy komparator (Moduł 47B) porównuje liczby binarne <strong>bez znaku (w kodzie NKB)</strong>.</div>
+  </div>
+</div>
+
+<script>
+const state = { a:[1,0,0,1], b:[1,0,0,0] }; // 1001 vs 0001 (idx 0..3)
+const TESTS = [
+  { a:[1,0,1,0], b:[1,0,1,0] }, // 0101 vs 0101
+  { a:[0,1,1,0], b:[1,1,0,0] }, // 0110 vs 0011
+  { a:[1,0,0,1], b:[1,0,0,0] }, // 1001 vs 0001
+  { a:[0,0,0,0], b:[0,0,0,1] }, // 0000 vs 1000
+  { a:[0,0,0,0], b:[1,1,1,1] }, // 0000 vs 1111
+  { a:[0,1,1,1], b:[1,0,0,1] }  // 1110 vs 1001
+];
+const WIRES = [
+  { id:1, color:'#38bdf8', from:'P35.Z1', to:'P47B.A3', desc:'Z1 Z → A3 (MSB liczby A)' },
+  { id:2, color:'#38bdf8', from:'P35.Z2', to:'P47B.A2', desc:'Z2 Z → A2' },
+  { id:3, color:'#38bdf8', from:'P35.Z3', to:'P47B.A1', desc:'Z3 Z → A1' },
+  { id:4, color:'#38bdf8', from:'P35.Z4', to:'P47B.A0', desc:'Z4 Z → A0 (LSB liczby A)' },
+  { id:5, color:'#22c55e', from:'P35.Z5', to:'P47B.B3', desc:'Z5 Z → B3 (MSB liczby B)' },
+  { id:6, color:'#22c55e', from:'P35.Z6', to:'P47B.B2', desc:'Z6 Z → B2' },
+  { id:7, color:'#22c55e', from:'P35.Z7', to:'P47B.B1', desc:'Z7 Z → B1' },
+  { id:8, color:'#22c55e', from:'P35.Z8', to:'P47B.B0', desc:'Z8 Z → B0 (LSB liczby B)' },
+  { id:9, color:'#ef4444', from:'P47B.VCC', to:'P47B.IEQ', desc:'Stałe 1 (+5V) → (A=B)we (kaskada równości = 1)' },
+  { id:10, color:'#f59e0b', from:'P47B.GND1', to:'P47B.IGT', desc:'Stałe 0 (0V) → (A>B)we' },
+  { id:11, color:'#f59e0b', from:'P47B.GND2', to:'P47B.ILT', desc:'Stałe 0 (0V) → (A<B)we' }
+];
+let focusWire = null;
+const SOCK = {};
+function reg(k,x,y){ SOCK[k]={x,y}; }
+function tog(g,i){ state[g][i]=1-state[g][i]; render(); }
+function loadTest(idx){ state.a=[...TESTS[idx].a]; state.b=[...TESTS[idx].b]; render(); }
+function stepWire(d){
+  if(focusWire===null) focusWire = d>0 ? 1 : WIRES.length;
+  else { focusWire += d; if(focusWire<1) focusWire=WIRES.length; if(focusWire>WIRES.length) focusWire=1; }
+  render();
+}
+function clearFocus(){ focusWire=null; render(); }
+
+function render(){
+  for(let i=0;i<4;i++){
+    const ba=document.getElementById('b-a'+i); ba.textContent=`A${i}=${state.a[i]}`; ba.className='btn '+(state.a[i]?'btn-1':'btn-0');
+    const bb=document.getElementById('b-b'+i); bb.textContent=`B${i}=${state.b[i]}`; bb.className='btn '+(state.b[i]?'btn-1':'btn-0');
+  }
+  const av = state.a[0]+2*state.a[1]+4*state.a[2]+8*state.a[3];
+  const bv = state.b[0]+2*state.b[1]+4*state.b[2]+8*state.b[3];
+  const ogt = av>bv ? 1 : 0, oeq = av===bv ? 1 : 0, olt = av<bv ? 1 : 0;
+  const rel = ogt ? 'A > B' : (oeq ? 'A = B' : 'A < B');
+  document.getElementById('status-strip').innerHTML =
+    `<span>A = <code>${[...state.a].reverse().join('')}</code> (${av})</span>` +
+    `<span>B = <code>${[...state.b].reverse().join('')}</code> (${bv})</span>` +
+    `<span>Kaskada WE: <code>0, 1, 0</code></span>` +
+    `<span>Wyjście 47B: <strong style="color:#22c55e;">${rel}</strong></span>`;
+
+  const svg = document.getElementById('boardSvg');
+  Object.keys(SOCK).forEach(k=>delete SOCK[k]);
+  let out = '';
+  const sock=(k,x,y)=>{ reg(k,x,y); return `<circle cx="${x}" cy="${y}" r="6.5" fill="#334155" stroke="#94a3b8" stroke-width="2"/><circle cx="${x}" cy="${y}" r="2.2" fill="#0f172a"/>`; };
+  const led=(x,y,v)=>`<circle cx="${x}" cy="${y}" r="5" fill="${v?'#ef4444':'#22c55e'}" stroke="#0f172a" stroke-width="1.2"/>`;
+
+  // Panel 35
+  out += `<rect x="20" y="20" width="280" height="540" rx="8" fill="#e5e7eb" stroke="#94a3b8" stroke-width="2"/>`;
+  out += `<rect x="20" y="20" width="76" height="32" fill="#16a34a"/><text x="58" y="42" text-anchor="middle" fill="#fff" font-weight="800" font-size="18">35</text>`;
+  out += `<rect x="20" y="530" width="280" height="30" fill="#16a34a"/><text x="160" y="550" text-anchor="middle" fill="#fff" font-weight="800" font-size="12">ZADAJNIKI STANÓW LOGICZNYCH</text>`;
+  const zVals = [state.a[3],state.a[2],state.a[1],state.a[0],state.b[3],state.b[2],state.b[1],state.b[0]];
+  const zLbls = ['Z1 (A3)','Z2 (A2)','Z3 (A1)','Z4 (A0)','Z5 (B3)','Z6 (B2)','Z7 (B1)','Z8 (B0)'];
+  for(let i=0;i<8;i++){
+    const y = 78 + i*55;
+    out += `<rect x="55" y="${y-16}" width="36" height="32" rx="4" fill="#16a34a" stroke="#0f172a"/><text x="73" y="${y+5}" text-anchor="middle" fill="#fff" font-weight="800" font-size="14">Z</text>`;
+    out += `<text x="100" y="${y+4}" fill="#0f172a" font-size="11" font-weight="700">${zLbls[i]}</text>`;
+    out += led(178, y, zVals[i]) + sock('P35.Z'+(i+1), 210, y);
+  }
+
+  // Panel 47B
+  out += `<rect x="400" y="20" width="540" height="540" rx="8" fill="#e5e7eb" stroke="#94a3b8" stroke-width="2"/>`;
+  out += `<rect x="400" y="20" width="84" height="34" fill="#581c87"/><text x="442" y="43" text-anchor="middle" fill="#fff" font-weight="800" font-size="18">47B</text>`;
+  out += `<rect x="400" y="530" width="540" height="30" fill="#581c87"/><text x="670" y="550" text-anchor="middle" fill="#fff" font-weight="800" font-size="13">KOMPARATOR 4-BITOWY</text>`;
+
+  out += `<line x1="450" y1="100" x2="450" y2="460" stroke="#475569" stroke-width="2"/>`;
+  out += `<rect x="424" y="245" width="54" height="32" rx="4" fill="#dc2626"/><text x="451" y="265" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">+5V/0V</text>`;
+  out += sock('P47B.VCC', 450, 140) + `<text x="464" y="144" fill="#b91c1c" font-weight="800" font-size="12">1</text>`;
+  out += sock('P47B.GND1', 450, 400) + sock('P47B.GND2', 450, 440) + `<text x="464" y="424" fill="#15803d" font-weight="800" font-size="12">0</text>`;
+
+  out += `<rect x="635" y="120" width="120" height="320" rx="4" fill="#fde047" stroke="#0f172a" stroke-width="2.5"/>`;
+  out += `<text x="695" y="275" text-anchor="middle" fill="#0f172a" font-weight="800" font-size="13">KOMPARATOR</text>`;
+  out += `<text x="695" y="295" text-anchor="middle" fill="#0f172a" font-weight="800" font-size="13">4-BITOWY</text>`;
+
+  for(let i=0;i<4;i++){
+    const ya = 148 + i*34;
+    out += sock('P47B.A'+i, 560, ya) + `<text x="532" y="${ya+4}" fill="#0f172a" font-weight="800" font-size="12">A${i}</text>` + led(618, ya, state.a[i]);
+    const yb = 310 + i*34;
+    out += sock('P47B.B'+i, 560, yb) + `<text x="532" y="${yb+4}" fill="#0f172a" font-weight="800" font-size="12">B${i}</text>` + led(618, yb, state.b[i]);
+  }
+  // Cascade inputs (top right)
+  out += `<text x="840" y="135" fill="#475569" font-size="10" font-weight="800">WEJŚCIA KASKADOWE</text>`;
+  out += led(772, 160, 0) + sock('P47B.IGT', 815, 160) + `<text x="835" y="164" fill="#0f172a" font-weight="800" font-size="12">A&gt;B (0)</text>`;
+  out += led(772, 195, 1) + sock('P47B.IEQ', 815, 195) + `<text x="835" y="199" fill="#0f172a" font-weight="800" font-size="12">A=B (1)</text>`;
+  out += led(772, 230, 0) + sock('P47B.ILT', 815, 230) + `<text x="835" y="234" fill="#0f172a" font-weight="800" font-size="12">A&lt;B (0)</text>`;
+  // Outputs (bottom right)
+  out += `<text x="840" y="305" fill="#475569" font-size="10" font-weight="800">WYJŚCIA</text>`;
+  out += led(772, 330, ogt) + sock('P47B.OGT', 815, 330) + `<text x="835" y="334" fill="#0f172a" font-weight="800" font-size="13">A&gt;B = ${ogt}</text>`;
+  out += led(772, 365, oeq) + sock('P47B.OEQ', 815, 365) + `<text x="835" y="369" fill="#0f172a" font-weight="800" font-size="13">A=B = ${oeq}</text>`;
+  out += led(772, 400, olt) + sock('P47B.OLT', 815, 400) + `<text x="835" y="404" fill="#0f172a" font-weight="800" font-size="13">A&lt;B = ${olt}</text>`;
+
+  WIRES.forEach((w, idx) => {
+    const p1 = SOCK[w.from], p2 = SOCK[w.to];
+    if(!p1 || !p2) return;
+    const isFoc = focusWire === w.id;
+    const op = focusWire === null ? 0.85 : (isFoc ? 1 : 0.14);
+    const sw = isFoc ? 4.5 : 2.6;
+    const mx = (p1.x + p2.x)/2 + (idx%3 - 1)*16;
+    out += `<path d="M ${p1.x} ${p1.y} C ${mx} ${p1.y}, ${mx} ${p2.y}, ${p2.x} ${p2.y}" fill="none" stroke="${w.color}" stroke-width="${sw}" opacity="${op}" stroke-linecap="round"/>`;
+  });
+  svg.innerHTML = out;
+
+  document.getElementById('w-cnt').textContent = WIRES.length;
+  const wl = document.getElementById('wire-list');
+  wl.innerHTML = '';
+  WIRES.forEach(w => {
+    const d = document.createElement('div');
+    d.className = 'wire-item' + (focusWire === w.id ? ' active' : '');
+    d.innerHTML = `<span class="wire-dot" style="background:${w.color};"></span><span class="wire-num">${w.id}.</span><span>${w.desc}</span>`;
+    d.onclick = () => { focusWire = (focusWire === w.id ? null : w.id); render(); };
+    wl.appendChild(d);
+  });
+}
+render();
+</script>
+</body>
+</html>

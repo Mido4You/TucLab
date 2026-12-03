@@ -1,0 +1,59 @@
+{
+  "title": "Lab 5 — Zadanie 1: Wykrywacz nieparzystej liczby jedynek w słowach 2-bitowych",
+  "description": "Automat Mealy'ego na przerzutnikach D (Panel 38): Q1 zlicza numer bitu w słowie (D1=!Q1), Q2 zapamiętuje 1. bit (D2=X). Wyjście Y = Q1 * (Q2 XOR X).",
+  "inputs": {
+    "X": "Z1",
+    "CLK": "Z2",
+    "RST_bar": "Z3"
+  },
+  "outputs": {
+    "Q1": "FF1.Q",
+    "Q2": "FF2.Q",
+    "Y": "OUT_Y.Y"
+  },
+  "panels": [
+    { "panel_type": "35", "id": "35", "title_badge": "35 Z/Z" },
+    { "panel_type": "38", "id": "38#1", "title_badge": "38 #1", "footer_title": "PRZERZUTNIKI D (#1)" },
+    {
+      "panel_type": "36W",
+      "id": "36W#1",
+      "title_badge": "36W #1",
+      "footer_title": "LOGIKA WYJŚCIA Y (#1)",
+      "slots": [
+        { "slot": 1, "id": "G_XOR", "gate": "XOR2", "label": "Q2 XOR X" },
+        { "slot": 2, "id": "OUT_Y", "gate": "AND2", "label": "Y = Q1*(Q2^X)" }
+      ]
+    }
+  ],
+  "nets": [
+    { "name": "X", "from": "Z1.Z", "to": ["FF2.D", "G_XOR.B"], "color": "#d94e3b", "stage": "wejscia" },
+    { "name": "CLK", "from": "Z2.Z", "to": ["FF1.C", "FF2.C"], "color": "#2e86de", "stage": "wejscia" },
+    { "name": "RST_bar", "from": "Z3.Z", "to": ["FF1.R_bar", "FF2.R_bar"], "color": "#7f8c8d", "stage": "zasilanie" },
+    { "name": "D1_loop", "from": "FF1.Q_bar", "to": ["FF1.D"], "color": "#e07a24", "stage": "logika" },
+    { "name": "Q1", "from": "FF1.Q", "to": ["OUT_Y.A"], "color": "#27ae60", "stage": "logika" },
+    { "name": "Q2", "from": "FF2.Q", "to": ["G_XOR.A"], "color": "#8e44ad", "stage": "logika" },
+    { "name": "xor_out", "from": "G_XOR.Y", "to": ["OUT_Y.B"], "color": "#f1f5f9", "stage": "wyjscia" }
+  ],
+  "initial_switches": { "X": 0, "CLK": 0, "RST_bar": 0 },
+  "initial_state": { "FF1.Q": 0, "FF2.Q": 0 },
+  "test_sequence": [
+    { "X": 0, "CLK": 0, "RST_bar": 0, "expect": { "Q1": 0, "Q2": 0, "Y": 0 }, "label": "Reset Q1=0, Q2=0" },
+    { "X": 0, "CLK": 0, "RST_bar": 1, "expect": { "Y": 0 }, "label": "Słowo 00: 1. bit X=0" },
+    { "X": 0, "CLK": 1, "RST_bar": 1, "expect": { "Q1": 1, "Q2": 0, "Y": 0 }, "label": "Słowo 00: zbocze po 1. bicie -> 2. bit X=0 (Y=0)" },
+    { "X": 0, "CLK": 0, "RST_bar": 1, "expect": { "Y": 0 }, "label": "CLK->0 (koniec słowa 00)" },
+    { "X": 0, "CLK": 1, "RST_bar": 1, "expect": { "Q1": 0, "Q2": 0, "Y": 0 }, "label": "Zbocze po 2. bicie -> gotowy na 01" },
+
+    { "X": 0, "CLK": 0, "RST_bar": 1, "expect": { "Y": 0 }, "label": "Słowo 01: 1. bit X=0" },
+    { "X": 0, "CLK": 1, "RST_bar": 1, "expect": { "Q1": 1, "Q2": 0, "Y": 0 }, "label": "Słowo 01: zbocze po 1. bicie (zapamiętano Q2=0)" },
+    { "X": 1, "CLK": 0, "RST_bar": 1, "expect": { "Q1": 1, "Q2": 0, "Y": 1 }, "label": "Słowo 01: 2. bit X=1 -> WYKRYTO Y=1!" },
+    { "X": 1, "CLK": 1, "RST_bar": 1, "expect": { "Q1": 0, "Q2": 1, "Y": 0 }, "label": "Zbocze po 2. bicie -> Y gaśnie (czas <= 1 takt)" },
+
+    { "X": 1, "CLK": 0, "RST_bar": 1, "expect": { "Y": 0 }, "label": "Słowo 10: 1. bit X=1" },
+    { "X": 1, "CLK": 1, "RST_bar": 1, "expect": { "Q1": 1, "Q2": 1, "Y": 0 }, "label": "Słowo 10: zbocze (Q2=1), przy X=1 nadal Y=0" },
+    { "X": 0, "CLK": 0, "RST_bar": 1, "expect": { "Q1": 1, "Q2": 1, "Y": 1 }, "label": "Słowo 10: 2. bit X=0 -> WYKRYTO Y=1!" },
+    { "X": 0, "CLK": 1, "RST_bar": 1, "expect": { "Q1": 0, "Q2": 0, "Y": 0 }, "label": "Zbocze po 2. bicie -> Y gaśnie" },
+
+    { "X": 1, "CLK": 0, "RST_bar": 1, "expect": { "Y": 0 }, "label": "Słowo 11: 1. bit X=1" },
+    { "X": 1, "CLK": 1, "RST_bar": 1, "expect": { "Q1": 1, "Q2": 1, "Y": 0 }, "label": "Słowo 11: 2. bit X=1 -> parzyste (Y=0)" }
+  ]
+}

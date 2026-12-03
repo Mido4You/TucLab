@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" width="100%" height="620" style="background:#ffffff; font-family: 'Segoe UI', -apple-system, Arial, sans-serif;">
+<defs>
+  <style>
+    .title { font-size: 16px; font-weight: bold; fill: #1d3557; }
+    .subtitle { font-size: 12px; fill: #457b9d; }
+    .sig-name { font-size: 13px; font-weight: bold; fill: #2b2d42; }
+    .pin-name { font-size: 11px; font-weight: bold; fill: #2b2d42; }
+    .note-hdr { font-size: 12px; font-weight: bold; fill: #1e293b; }
+    .note-txt { font-size: 10.5px; fill: #475569; }
+    .wire { stroke: #2b2d42; stroke-width: 2; fill: none; }
+    .edge-line { stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 2,2; }
+    .sig-pre { stroke: #e63946; stroke-width: 2.2; fill: none; }
+    .sig-clr { stroke: #028090; stroke-width: 2.2; fill: none; }
+    .sig-clk { stroke: #8d99ae; stroke-width: 1.8; fill: none; }
+    .sig-q { stroke: #3a86ff; stroke-width: 2.5; fill: none; }
+    .sig-qn { stroke: #f77f00; stroke-width: 2.2; fill: none; }
+  </style>
+</defs>
+
+<!-- Naglowek -->
+<text x="30" y="32" class="title">Zadanie 3: Asynchroniczne wej&#347;cia do przerzutnika synchronicznego typu D (Panel 38)</text>
+<text x="30" y="52" class="subtitle">Badanie poziomu aktywno&#347;ci wej&#347;&#263; (~S, ~R), nadrz&#281;dno&#347;ci wzgl&#281;dem zegara oraz wej&#347;cia dominuj&#261;cego</text>
+
+<!-- BLOK PRZERZUTNIKA D PO LEWEJ -->
+<rect x="40" y="105" width="150" height="180" rx="8" fill="#f8fafc" stroke="#1d3557" stroke-width="2"/>
+<text x="115" y="130" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d3557;">Przerzutnik D</text>
+<text x="115" y="145" text-anchor="middle" font-size="9.5" fill="#64748b;">(Panel 38)</text>
+
+<!-- Wejscie asynchroniczne ~S na gorze (z inwersja) -->
+<line x1="115" y1="75" x2="115" y2="101" class="wire" stroke="#e63946"/>
+<circle cx="115" cy="101" r="3.5" fill="none" stroke="#e63946" stroke-width="2"/>
+<text x="115" y="68" text-anchor="middle" font-size="11" font-weight="bold" fill="#e63946;">~S (PRESET)</text>
+
+<!-- Wejscie asynchroniczne ~R na dole (z inwersja) -->
+<line x1="115" y1="315" x2="115" y2="289" class="wire" stroke="#028090"/>
+<circle cx="115" cy="289" r="3.5" fill="none" stroke="#028090" stroke-width="2"/>
+<text x="115" y="330" text-anchor="middle" font-size="11" font-weight="bold" fill="#028090;">~R (CLEAR)</text>
+
+<!-- Wejscia synchroniczne: D, C -->
+<line x1="15" y1="175" x2="40" y2="175" class="wire"/>
+<text x="48" y="179" class="pin-name">D</text>
+
+<polyline points="40,215 50,220 40,225" fill="none" stroke="#2b2d42" stroke-width="1.8"/>
+<line x1="15" y1="220" x2="40" y2="220" class="wire"/>
+<text x="55" y="224" class="pin-name">C</text>
+
+<!-- Wyjscia Q i ~Q po prawej -->
+<line x1="190" y1="175" x2="220" y2="175" class="wire"/>
+<text x="180" y="179" class="pin-name" text-anchor="end">Q</text>
+
+<circle cx="194" cy="220" r="3.5" fill="none" stroke="#2b2d42" stroke-width="1.8"/>
+<line x1="198" y1="220" x2="220" y2="220" class="wire"/>
+<text x="180" y="224" class="pin-name" text-anchor="end">~Q</text>
+
+<!-- Karta informacyjna na dole po lewej -->
+<rect x="15" y="355" width="165" height="235" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="24" y="375" font-size="10.5" font-weight="bold" fill="#1d3557;">Stanowisko (Panel 38):</text>
+<text x="24" y="396" font-size="9.5" font-weight="bold" fill="#028090;">Wej&#347;cia asynchroniczne:</text>
+<text x="28" y="414" font-size="8.5" fill="#334155;">&#8226; ~S (g&#243;ra): Ustawienie Q=1</text>
+<text x="28" y="430" font-size="8.5" fill="#334155;">&#8226; ~R (d&#243;&#322;): Kasowanie Q=0</text>
+<text x="28" y="446" font-size="8.5" fill="#334155;">&#8226; Aktywne stanem 0 (GND)</text>
+
+<text x="24" y="475" font-size="9.5" font-weight="bold" fill="#e63946;">Praca normalna:</text>
+<text x="28" y="493" font-size="8.5" fill="#334155;">&#8226; Podepnij ~S i ~R do +5V (1)</text>
+
+<rect x="20" y="525" width="155" height="55" rx="4" fill="#fef9c3" stroke="#fde047"/>
+<text x="25" y="542" font-size="9" font-weight="bold" fill="#854d0e;">Zasada pracowni:</text>
+<text x="25" y="557" font-size="8" fill="#713f12;">Wej&#347;cia ~S i ~R ignoruj&#261;</text>
+<text x="25" y="570" font-size="8" fill="#713f12;">zegar C oraz wej&#347;cie D!</text>
+
+<!-- WYKRES CZASOWY PO PRAWEJ -->
+<line x1="270" y1="85" x2="270" y2="580" class="edge-line"/>
+<text x="270" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t0</text>
+<line x1="320" y1="85" x2="320" y2="580" class="edge-line"/>
+<text x="320" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t1</text>
+<line x1="370" y1="85" x2="370" y2="580" class="edge-line"/>
+<text x="370" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t2</text>
+<line x1="420" y1="85" x2="420" y2="580" class="edge-line"/>
+<text x="420" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t3</text>
+<line x1="470" y1="85" x2="470" y2="580" class="edge-line"/>
+<text x="470" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t4</text>
+<line x1="520" y1="85" x2="520" y2="580" class="edge-line"/>
+<text x="520" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t5</text>
+<line x1="570" y1="85" x2="570" y2="580" class="edge-line"/>
+<text x="570" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t6</text>
+<line x1="620" y1="85" x2="620" y2="580" class="edge-line"/>
+<text x="620" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t7</text>
+<line x1="670" y1="85" x2="670" y2="580" class="edge-line"/>
+<text x="670" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t8</text>
+<line x1="720" y1="85" x2="720" y2="580" class="edge-line"/>
+<text x="720" y="80" font-size="10" fill="#94a3b8" text-anchor="middle">t9</text>
+<text x="250" y="125" class="sig-name" text-anchor="end" style="fill:#8d99ae;">C (zegar)</text>
+<polyline points="270,135 295,135 295,115 320,115 320,135 345,135 345,115 370,115 370,135 395,135 395,115 420,115 420,135 445,135 445,115 470,115 470,135 495,135 495,115 520,115 520,135 545,135 545,115 570,115 570,135 595,135 595,115 620,115 620,135 645,135 645,115 670,115 670,135 720,135" class="sig-clk"/>
+<text x="250" y="195" class="sig-name" text-anchor="end" style="fill:#e63946;">~S</text>
+<polyline points="270,180 320,180 320,205 370,205 370,180 520,180 520,205 620,205 620,180 720,180" class="sig-pre"/>
+<text x="250" y="265" class="sig-name" text-anchor="end" style="fill:#028090;">~R</text>
+<polyline points="270,250 420,250 420,275 470,275 470,250 520,250 520,275 620,275 620,250 720,250" class="sig-clr"/>
+<text x="250" y="355" class="sig-name" text-anchor="end" style="fill:#3a86ff;">Wyj&#347;cie Q</text>
+<polyline points="270,365 320,365 320,340 420,340 420,365 520,365 520,340 720,340" class="sig-q"/>
+<text x="250" y="445" class="sig-name" text-anchor="end" style="fill:#f77f00;">Wyj&#347;cie ~Q</text>
+<polyline points="270,430 320,430 320,455 420,455 420,430 520,430 520,430 620,430 620,455 720,455" class="sig-qn"/>
+<rect x="520" y="85" width="100" height="495" fill="#fee2e2" opacity="0.35"/>
+<text x="570" y="102" font-size="9" font-weight="bold" fill="#dc2626" text-anchor="middle">~S=0 i ~R=0</text>
+<text x="570" y="495" font-size="9" font-weight="bold" fill="#dc2626" text-anchor="middle">Q = 1 i ~Q = 1 !</text>
+<text x="570" y="510" font-size="8" fill="#991b1b" text-anchor="middle">(Stan wewn. sprzeczny)</text>
+
+<rect x="745" y="85" width="335" height="495" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="760" y="112" class="note-hdr" style="fill:#1d3557;">Odpowiedzi na pytania z polecenia 3:</text>
+
+<text x="760" y="135" class="note-hdr" style="font-size:11px; fill:#028090;">1. Poziom aktywno&#347;ci wej&#347;&#263;:</text>
+<text x="760" y="152" class="note-txt">&#8226; Wej&#347;cia ~S i ~R s&#261; <tspan font-weight="bold" fill="#e63946;">aktywne poziomem niskim</tspan></text>
+<text x="770" y="167" class="note-txt">(stanem logicznym 0 / 0 V / zwarcie do masy).</text>
+<text x="760" y="182" class="note-txt">&#8226; Stan spoczynkowy (brak dzia&#322;ania): <tspan font-weight="bold">~S = 1, ~R = 1</tspan>.</text>
+
+<text x="760" y="215" class="note-hdr" style="font-size:11px; fill:#028090;">2. Nadrz&#281;dno&#347;&#263; wzgl&#281;dem wej&#347;&#263; synchronicznych:</text>
+<text x="760" y="232" class="note-txt">&#8226; Wej&#347;cia asynchroniczne maj&#261; bezwzgl&#281;dny priorytet</text>
+<text x="770" y="246" class="note-txt">nad wej&#347;ciem danych D oraz zegarem C.</text>
+<text x="760" y="261" class="note-txt">&#8226; Wymuszenie zachodzi natychmiastowo.</text>
+
+<text x="760" y="295" class="note-hdr" style="font-size:11px; fill:#028090;">3. Kt&#243;re wej&#347;cie jest dominuj&#261;ce?</text>
+<text x="760" y="312" class="note-txt">&#8226; Przy podaniu ~S = 0 oraz ~R = 0 naraz:</text>
+<text x="770" y="327" class="note-txt" fill="#334155;">&#8594; <tspan font-weight="bold">&#379;adne wej&#347;cie nie dominuje logicznie!</tspan></text>
+<text x="770" y="342" class="note-txt" fill="#334155;">&#8594; Obie bramki wymuszaj&#261; stan: <tspan font-weight="bold" fill="#dc2626;">Q = 1 oraz ~Q = 1</tspan>.</text>
+<text x="760" y="365" class="note-txt">&#8226; O stanie po zwolnieniu pobudzenia decyduje to,</text>
+<text x="770" y="380" class="note-txt">kt&#243;re wej&#347;cie zostanie zwolnione (wr&#243;ci do 1) jako <tspan font-weight="bold">DRUGIE</tspan>:</text>
+<text x="775" y="398" class="note-txt">&#8226; puszczenie ~S najpierw &#8594; zostaje <tspan font-weight="bold" fill="#028090;">Q = 0 (kasowanie)</tspan>.</text>
+<text x="775" y="415" class="note-txt">&#8226; puszczenie ~R najpierw &#8594; zostaje <tspan font-weight="bold" fill="#e63946;">Q = 1 (ustawienie)</tspan>.</text>
+<text x="775" y="432" class="note-txt">&#8226; jednoczesne zwolnienie &#8594; hazard i stan nieustalony.</text>
+
+<rect x="755" y="460" width="315" height="110" rx="5" fill="#fef9c3" stroke="#fde047"/>
+<text x="765" y="478" font-size="10.5" font-weight="bold" fill="#854d0e;">Wnioski laboratoryjne:</text>
+<text x="765" y="495" font-size="9.5" fill="#713f12;">1. Do normalnej pracy jako przerzutnik D, wej&#347;cia</text>
+<text x="775" y="509" font-size="9.5" fill="#713f12;">~S i ~R <tspan font-weight="bold">MUSZ&#264; by&#263; pod&#322;&#261;czone do +5V (1)</tspan>!</text>
+<text x="765" y="525" font-size="9.5" fill="#713f12;">2. Stan ~S = ~R = 0 jest stanem zabronionym.</text>
+<text x="765" y="545" font-size="9.5" fill="#713f12;">3. Zwolnienie wej&#347;&#263; w spos&#243;b jednoczesny prowadzi</text>
+<text x="775" y="559" font-size="9.5" fill="#713f12;">do nieprzewidywalnego stanu wyj&#347;cia.</text>
+</svg>

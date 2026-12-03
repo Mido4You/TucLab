@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" width="100%" height="320" style="background:#ffffff; font-family: 'Segoe UI', Arial, sans-serif;">
+<defs>
+  <style>
+    .wire { stroke: #2b2d42; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .bus { stroke: #8d99ae; stroke-width: 1.5; stroke-dasharray: 4,4; fill: none; }
+    .gate { stroke: #1d3557; stroke-width: 2.2; fill: #f1faee; }
+    .gate-xor { stroke: #457b9d; stroke-width: 2.2; fill: #f1faee; }
+    .bubble { stroke: #1d3557; stroke-width: 2.2; fill: #f1faee; }
+    .pin-label { font-size: 13px; font-weight: bold; fill: #1d3557; }
+    .gate-label { font-size: 11px; font-weight: 600; fill: #457b9d; }
+    .title { font-size: 16px; font-weight: bold; fill: #1d3557; }
+    .subtitle { font-size: 12px; fill: #6c757d; }
+    .dot { fill: #1d3557; }
+    .out-label { font-size: 14px; font-weight: bold; fill: #e63946; }
+  </style>
+</defs>
+<text x="20" y="30" class="title">Zadanie 8: Translator BCD 8421 na kod uzupełnienia do 9</text>
+<text x="20" y="50" class="subtitle">Y3 = NOR3(A, B, C),   Y2 = XOR(B, C),   Y1 = C (bezpośrednio),   Y0 = ~D (z wejścia zanegowanego)</text>
+
+    <g>
+      <path d="M 280 70 Q 294 100 280 130 Q 322 128 340 100 Q 322 72 280 70 Z" class="gate"/>
+      <circle cx="345" cy="100" r="4.5" class="bubble"/>
+      <text x="300" y="104" class="gate-label">U1</text>
+    </g><line x1="120" y1="85" x2="280" y2="85" class="wire"/>
+<line x1="120" y1="100" x2="280" y2="100" class="wire"/>
+<line x1="120" y1="115" x2="280" y2="115" class="wire"/>
+<text x="80" y="89" class="pin-label">A</text>
+<text x="80" y="104" class="pin-label">B</text>
+<text x="80" y="119" class="pin-label">C</text>
+<circle cx="120" cy="85" r="3" class="dot"/>
+<circle cx="120" cy="100" r="3" class="dot"/>
+<circle cx="120" cy="115" r="3" class="dot"/>
+<line x1="350" y1="100" x2="520" y2="100" class="wire"/>
+<text x="530" y="105" class="out-label">Y3</text>
+
+    <g>
+      <path d="M 273 145 Q 285 170 273 195" class="wire"/>
+      <path d="M 280 145 Q 292 170 280 195 Q 315 193 332 170 Q 315 147 280 145 Z" class="gate-xor"/>
+      <text x="298" y="174" class="gate-label">U2</text>
+    </g><polyline points="150,100 150,160 280,160" class="wire"/>
+<polyline points="170,115 170,180 280,180" class="wire"/>
+<circle cx="150" cy="100" r="3" class="dot"/>
+<circle cx="170" cy="115" r="3" class="dot"/>
+<line x1="336" y1="170" x2="520" y2="170" class="wire"/>
+<text x="530" y="175" class="out-label">Y2</text>
+<polyline points="170,115 170,225 520,225" class="wire"/>
+<text x="530" y="230" class="out-label">Y1 ( = C )</text>
+<line x1="120" y1="275" x2="520" y2="275" class="wire"/>
+<text x="75" y="279" class="pin-label">~D</text>
+<circle cx="120" cy="275" r="3" class="dot"/>
+<text x="530" y="280" class="out-label">Y0 ( = ~D )</text>
+</svg>

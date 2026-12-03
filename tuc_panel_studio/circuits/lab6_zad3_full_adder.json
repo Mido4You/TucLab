@@ -1,0 +1,56 @@
+{
+  "title": "Lab 6 - Zadanie 3: Pełny 1-bitowy sumator (Full Adder)",
+  "description": "Realizacja pełnego 1-bitowego sumatora: P = A xor B, S = P xor Cin, Cout = (A*B) + (P*Cin) na panelach 35 + 36W#1 + 36W#2.",
+  "inputs": {
+    "A": "Z1",
+    "B": "Z2",
+    "Cin": "Z3"
+  },
+  "outputs": {
+    "S": "XOR2.Y",
+    "Cout": "OR1.Y"
+  },
+  "panels": [
+    { "panel_type": "35", "id": "35", "title_badge": "35 Z/Z" },
+    {
+      "panel_type": "36W",
+      "id": "36W#1",
+      "title_badge": "36W #1",
+      "footer_title": "SUMATOR: XOR + AND",
+      "slots": [
+        { "slot": 1, "gate": "XOR2", "id": "XOR1", "label": "P=A^B" },
+        { "slot": 2, "gate": "XOR2", "id": "XOR2", "label": "S=P^Cin" },
+        { "slot": 3, "gate": "AND2", "id": "AND1", "label": "A*B" },
+        { "slot": 4, "gate": "AND2", "id": "AND2", "label": "P*Cin" }
+      ]
+    },
+    {
+      "panel_type": "36W",
+      "id": "36W#2",
+      "title_badge": "36W #2",
+      "footer_title": "PRZENIESIENIE Cout",
+      "slots": [
+        { "slot": 1, "gate": "OR2", "id": "OR1", "label": "Cout" }
+      ]
+    }
+  ],
+  "nets": [
+    { "name": "A", "from": "Z1.Z", "to": ["XOR1.A", "AND1.A"], "color": "#d94e3b", "stage": "wejscia" },
+    { "name": "B", "from": "Z2.Z", "to": ["XOR1.B", "AND1.B"], "color": "#2e86de", "stage": "wejscia" },
+    { "name": "Cin", "from": "Z3.Z", "to": ["XOR2.B", "AND2.B"], "color": "#16a085", "stage": "wejscia" },
+    { "name": "P_prop", "from": "XOR1.Y", "to": ["XOR2.A", "AND2.A"], "color": "#e07a24", "stage": "logika" },
+    { "name": "G_gen", "from": "AND1.Y", "to": ["OR1.A"], "color": "#8e44ad", "stage": "wyjscia" },
+    { "name": "P_Cin", "from": "AND2.Y", "to": ["OR1.B"], "color": "#27ae60", "stage": "wyjscia" }
+  ],
+  "initial_switches": { "A": 1, "B": 1, "Cin": 0 },
+  "test_sequence": [
+    { "A": 0, "B": 0, "Cin": 0, "expect": { "S": 0, "Cout": 0 }, "label": "0 + 0 + 0 = 0 (C=0)" },
+    { "A": 0, "B": 0, "Cin": 1, "expect": { "S": 1, "Cout": 0 }, "label": "0 + 0 + 1 = 1 (C=0)" },
+    { "A": 0, "B": 1, "Cin": 0, "expect": { "S": 1, "Cout": 0 }, "label": "0 + 1 + 0 = 1 (C=0)" },
+    { "A": 0, "B": 1, "Cin": 1, "expect": { "S": 0, "Cout": 1 }, "label": "0 + 1 + 1 = 0 (C=1)" },
+    { "A": 1, "B": 0, "Cin": 0, "expect": { "S": 1, "Cout": 0 }, "label": "1 + 0 + 0 = 1 (C=0)" },
+    { "A": 1, "B": 0, "Cin": 1, "expect": { "S": 0, "Cout": 1 }, "label": "1 + 0 + 1 = 0 (C=1)" },
+    { "A": 1, "B": 1, "Cin": 0, "expect": { "S": 0, "Cout": 1 }, "label": "1 + 1 + 0 = 0 (C=1)" },
+    { "A": 1, "B": 1, "Cin": 1, "expect": { "S": 1, "Cout": 1 }, "label": "1 + 1 + 1 = 1 (C=1)" }
+  ]
+}

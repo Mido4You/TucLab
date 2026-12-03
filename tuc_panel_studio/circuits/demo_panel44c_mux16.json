@@ -1,0 +1,39 @@
+{
+  "title": "Demo Panel 44C: Multiplekser 16:1 (74150 z Ē) + inwerter z Panelu 36B",
+  "description": "Realizacja funkcji 4 zmiennych na multiplekserze 16:1 (Panel 44C) ze strobem Ē na Z5 i adresami A(LSB)..D(MSB) na Z1..Z4.",
+  "inputs": {
+    "A": "Z1",
+    "B": "Z2",
+    "C": "Z3",
+    "D": "Z4",
+    "E_bar": "Z5"
+  },
+  "outputs": {
+    "Y_bar": "MUX1.Y_bar",
+    "Y": "NOT1.Y"
+  },
+  "panels": [
+    { "panel_type": "35", "id": "35", "title_badge": "35 Z/Z" },
+    { "panel_type": "44C", "id": "44C#1", "title_badge": "44C" },
+    { "panel_type": "36B", "id": "36B#1", "title_badge": "36B" }
+  ],
+  "nets": [
+    { "name": "data_1", "from": "44C#1.V5.OUT", "to": ["MUX1.I1", "MUX1.I3", "MUX1.I4", "MUX1.I7", "MUX1.I8", "MUX1.I11", "MUX1.I12", "MUX1.I13", "MUX1.I14"], "color": "#b91c1c", "stage": "zasilanie" },
+    { "name": "data_0", "from": "44C#1.GND.OUT", "to": ["MUX1.I0", "MUX1.I2", "MUX1.I5", "MUX1.I6", "MUX1.I9", "MUX1.I10", "MUX1.I15"], "color": "#7f8c8d", "stage": "zasilanie" },
+    { "name": "addr_A", "from": "Z1.Z", "to": ["MUX1.A"], "color": "#d94e3b", "stage": "wejscia" },
+    { "name": "addr_B", "from": "Z2.Z", "to": ["MUX1.B"], "color": "#2e86de", "stage": "wejscia" },
+    { "name": "addr_C", "from": "Z3.Z", "to": ["MUX1.C"], "color": "#16a085", "stage": "wejscia" },
+    { "name": "addr_D", "from": "Z4.Z", "to": ["MUX1.D"], "color": "#8e44ad", "stage": "wejscia" },
+    { "name": "enable_n", "from": "Z5.Z", "to": ["MUX1.E_bar"], "color": "#e07a24", "stage": "wejscia" },
+    { "name": "mux_out", "from": "MUX1.Y_bar", "to": ["NOT1.A"], "color": "#f1f5f9", "stage": "wyjscia" }
+  ],
+  "initial_switches": { "A": 0, "B": 0, "C": 0, "D": 0, "E_bar": 0 },
+  "test_sequence": [
+    { "A": 0, "B": 0, "C": 0, "D": 0, "E_bar": 0, "expect": { "Y_bar": 1, "Y": 0 }, "label": "Adres 0 (I0=0) -> Ȳ=1, Y=0" },
+    { "A": 1, "B": 0, "C": 0, "D": 0, "E_bar": 0, "expect": { "Y_bar": 0, "Y": 1 }, "label": "Adres 1 (I1=1) -> Ȳ=0, Y=1" },
+    { "A": 1, "B": 0, "C": 1, "D": 0, "E_bar": 0, "expect": { "Y_bar": 1, "Y": 0 }, "label": "Adres 5 (I5=0) -> Ȳ=1, Y=0" },
+    { "A": 1, "B": 0, "C": 1, "D": 1, "E_bar": 0, "expect": { "Y_bar": 0, "Y": 1 }, "label": "Adres 13 (I13=1) -> Ȳ=0, Y=1" },
+    { "A": 1, "B": 1, "C": 1, "D": 1, "E_bar": 0, "expect": { "Y_bar": 1, "Y": 0 }, "label": "Adres 15 (I15=0) -> Ȳ=1, Y=0" },
+    { "A": 1, "B": 0, "C": 1, "D": 1, "E_bar": 1, "expect": { "Y_bar": 1, "Y": 0 }, "label": "Strob Ē=1 blokuje MUX (Ȳ=1 niezależnie od I13=1)" }
+  ]
+}

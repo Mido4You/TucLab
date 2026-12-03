@@ -1,0 +1,115 @@
+{
+  "title": "Lab 6 - Zadanie 10a: Sumator 5-bitowy w zapisie modułowym (SM)",
+  "description": "Projekt 5-bitowego sumatora SM na dwóch sumatorach 47A bez znaku: Ez = A4^B4, ADD1 = |A| + (|B|^Ez) + Ez -> (C4, W), K = Ez*~C4, ADD2 = (W^K) + K -> |S|, S4 = A4^K, V = ~Ez*C4.",
+  "inputs": {
+    "A4": "35#1.Z1",
+    "A3": "35#1.Z2",
+    "A2": "35#1.Z3",
+    "A1": "35#1.Z4",
+    "A0": "35#1.Z5",
+    "B4": "35#2.Z1",
+    "B3": "35#2.Z2",
+    "B2": "35#2.Z3",
+    "B1": "35#2.Z4",
+    "B0": "35#2.Z5"
+  },
+  "outputs": {
+    "V": "AND2.Y",
+    "S4": "XOR2.Y",
+    "S3": "ADD2.S3",
+    "S2": "ADD2.S2",
+    "S1": "ADD2.S1",
+    "S0": "ADD2.S0"
+  },
+  "panels": [
+    { "panel_type": "35", "id": "35#1", "title_badge": "35 A" },
+    { "panel_type": "35", "id": "35#2", "title_badge": "35 B" },
+    {
+      "panel_type": "36W",
+      "id": "36W#1",
+      "title_badge": "36W #1",
+      "footer_title": "NEGACJA WARUNKOWA |B|^Ez",
+      "slots": [
+        { "slot": 1, "gate": "XOR2", "id": "XB0", "label": "B0^Ez" },
+        { "slot": 2, "gate": "XOR2", "id": "XB1", "label": "B1^Ez" },
+        { "slot": 3, "gate": "XOR2", "id": "XB2", "label": "B2^Ez" },
+        { "slot": 4, "gate": "XOR2", "id": "XB3", "label": "B3^Ez" }
+      ]
+    },
+    {
+      "panel_type": "36W",
+      "id": "36W#2",
+      "title_badge": "36W #2",
+      "footer_title": "LOGIKA ZNAKU Ez, K, S4",
+      "slots": [
+        { "slot": 1, "gate": "XOR2", "id": "XOR1", "label": "Ez=A4^B4" },
+        { "slot": 2, "gate": "NOT", "id": "NOT1", "label": "~C4" },
+        { "slot": 3, "gate": "AND2", "id": "AND1", "label": "K=Ez*~C4" },
+        { "slot": 4, "gate": "XOR2", "id": "XOR2", "label": "S4=A4^K" }
+      ]
+    },
+    { "panel_type": "47A", "id": "47A#1", "title_badge": "47A #1", "footer_title": "SUMATOR I (W, C4)", "slots": [{ "slot": 1, "id": "ADD1" }] },
+    {
+      "panel_type": "36W",
+      "id": "36W#3",
+      "title_badge": "36W #3",
+      "footer_title": "KOREKCJA W^K",
+      "slots": [
+        { "slot": 1, "gate": "XOR2", "id": "XW0", "label": "W0^K" },
+        { "slot": 2, "gate": "XOR2", "id": "XW1", "label": "W1^K" },
+        { "slot": 3, "gate": "XOR2", "id": "XW2", "label": "W2^K" },
+        { "slot": 4, "gate": "XOR2", "id": "XW3", "label": "W3^K" }
+      ]
+    },
+    { "panel_type": "47A", "id": "47A#2", "title_badge": "47A #2", "footer_title": "SUMATOR II (|S|)", "slots": [{ "slot": 1, "id": "ADD2" }] },
+    {
+      "panel_type": "36W",
+      "id": "36W#4",
+      "title_badge": "36W #4",
+      "footer_title": "PRZEPELNIENIE V",
+      "slots": [
+        { "slot": 1, "gate": "NOT", "id": "NOT2", "label": "~Ez" },
+        { "slot": 2, "gate": "AND2", "id": "AND2", "label": "V=~Ez*C4" }
+      ]
+    }
+  ],
+  "nets": [
+    { "name": "ADD2_B_GND", "from": "47A#2.GND.OUT", "to": ["ADD2.B0", "ADD2.B1", "ADD2.B2", "ADD2.B3"], "color": "#7f8c8d", "stage": "zasilanie" },
+    { "name": "A4", "from": "35#1.Z1.Z", "to": ["XOR1.A", "XOR2.A"], "color": "#d94e3b", "stage": "wejscia" },
+    { "name": "A3", "from": "35#1.Z2.Z", "to": ["ADD1.A3"], "color": "#e67e22", "stage": "wejscia" },
+    { "name": "A2", "from": "35#1.Z3.Z", "to": ["ADD1.A2"], "color": "#f59e0b", "stage": "wejscia" },
+    { "name": "A1", "from": "35#1.Z4.Z", "to": ["ADD1.A1"], "color": "#d4ac0d", "stage": "wejscia" },
+    { "name": "A0", "from": "35#1.Z5.Z", "to": ["ADD1.A0"], "color": "#c0392b", "stage": "wejscia" },
+    { "name": "B4", "from": "35#2.Z1.Z", "to": ["XOR1.B"], "color": "#2e86de", "stage": "wejscia" },
+    { "name": "B3", "from": "35#2.Z2.Z", "to": ["XB3.A"], "color": "#16a085", "stage": "wejscia" },
+    { "name": "B2", "from": "35#2.Z3.Z", "to": ["XB2.A"], "color": "#27ae60", "stage": "wejscia" },
+    { "name": "B1", "from": "35#2.Z4.Z", "to": ["XB1.A"], "color": "#2980b9", "stage": "wejscia" },
+    { "name": "B0", "from": "35#2.Z5.Z", "to": ["XB0.A"], "color": "#8e44ad", "stage": "wejscia" },
+    { "name": "Ez", "from": "XOR1.Y", "to": ["XB0.B", "XB1.B", "XB2.B", "XB3.B", "ADD1.C0", "AND1.A", "NOT2.A"], "color": "#e07a24", "stage": "logika" },
+    { "name": "B3_eff", "from": "XB3.Y", "to": ["ADD1.B3"], "color": "#16a085", "stage": "logika" },
+    { "name": "B2_eff", "from": "XB2.Y", "to": ["ADD1.B2"], "color": "#27ae60", "stage": "logika" },
+    { "name": "B1_eff", "from": "XB1.Y", "to": ["ADD1.B1"], "color": "#2980b9", "stage": "logika" },
+    { "name": "B0_eff", "from": "XB0.Y", "to": ["ADD1.B0"], "color": "#8e44ad", "stage": "logika" },
+    { "name": "C4_1", "from": "ADD1.C4", "to": ["NOT1.A", "AND2.B"], "color": "#e84393", "stage": "logika" },
+    { "name": "not_C4", "from": "NOT1.Y", "to": ["AND1.B"], "color": "#e84393", "stage": "logika" },
+    { "name": "K_kor", "from": "AND1.Y", "to": ["XW0.B", "XW1.B", "XW2.B", "XW3.B", "ADD2.C0", "XOR2.B"], "color": "#f1f5f9", "stage": "logika" },
+    { "name": "W3", "from": "ADD1.S3", "to": ["XW3.A"], "color": "#e67e22", "stage": "logika" },
+    { "name": "W2", "from": "ADD1.S2", "to": ["XW2.A"], "color": "#f59e0b", "stage": "logika" },
+    { "name": "W1", "from": "ADD1.S1", "to": ["XW1.A"], "color": "#d4ac0d", "stage": "logika" },
+    { "name": "W0", "from": "ADD1.S0", "to": ["XW0.A"], "color": "#c0392b", "stage": "logika" },
+    { "name": "W3_kor", "from": "XW3.Y", "to": ["ADD2.A3"], "color": "#16a085", "stage": "wyjscia" },
+    { "name": "W2_kor", "from": "XW2.Y", "to": ["ADD2.A2"], "color": "#27ae60", "stage": "wyjscia" },
+    { "name": "W1_kor", "from": "XW1.Y", "to": ["ADD2.A1"], "color": "#2980b9", "stage": "wyjscia" },
+    { "name": "W0_kor", "from": "XW0.Y", "to": ["ADD2.A0"], "color": "#8e44ad", "stage": "wyjscia" },
+    { "name": "not_Ez", "from": "NOT2.Y", "to": ["AND2.A"], "color": "#f1f5f9", "stage": "wyjscia" }
+  ],
+  "initial_switches": { "A4": 0, "A3": 0, "A2": 1, "A1": 0, "A0": 1, "B4": 1, "B3": 0, "B2": 0, "B1": 1, "B0": 1 },
+  "test_sequence": [
+    { "A4": 0, "A3": 0, "A2": 1, "A1": 0, "A0": 1, "B4": 0, "B3": 0, "B2": 0, "B1": 1, "B0": 1, "expect": { "V": 0, "S4": 0, "S3": 1, "S2": 0, "S1": 0, "S0": 0 }, "label": "(+5) + (+3) = +8 (01000)" },
+    { "A4": 0, "A3": 1, "A2": 0, "A1": 1, "A0": 0, "B4": 0, "B3": 0, "B2": 1, "B1": 1, "B0": 1, "expect": { "V": 1 }, "label": "(+10) + (+7) -> przepełnienie V=1" },
+    { "A4": 0, "A3": 0, "A2": 1, "A1": 0, "A0": 1, "B4": 1, "B3": 0, "B2": 0, "B1": 1, "B0": 1, "expect": { "V": 0, "S4": 0, "S3": 0, "S2": 0, "S1": 1, "S0": 0 }, "label": "(+5) + (-3) = +2 (00010)" },
+    { "A4": 0, "A3": 0, "A2": 0, "A1": 1, "A0": 1, "B4": 1, "B3": 0, "B2": 1, "B1": 0, "B0": 1, "expect": { "V": 0, "S4": 1, "S3": 0, "S2": 0, "S1": 1, "S0": 0 }, "label": "(+3) + (-5) = -2 (10010)" },
+    { "A4": 1, "A3": 0, "A2": 1, "A1": 0, "A0": 1, "B4": 0, "B3": 0, "B2": 1, "B1": 0, "B0": 1, "expect": { "V": 0, "S4": 1, "S3": 0, "S2": 0, "S1": 0, "S0": 0 }, "label": "(-5) + (+5) = -0 (10000)" },
+    { "A4": 1, "A3": 1, "A2": 0, "A1": 1, "A0": 0, "B4": 1, "B3": 0, "B2": 1, "B1": 1, "B0": 1, "expect": { "V": 1 }, "label": "(-10) + (-7) -> przepełnienie V=1" }
+  ]
+}

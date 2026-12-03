@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TUC Lab - Teoria Układów Cyfrowych</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-inner: #0f172a;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      background: linear-gradient(135deg, #1d3557 0%, #0f172a 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 36px 20px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0 0 8px 0;
+      font-size: 2rem;
+      color: #f8fafc;
+    }
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+    .container {
+      max-width: 1180px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+    }
+    .card.wide {
+      grid-column: 1 / -1;
+    }
+    .badge {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .card h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: #f8fafc;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+    }
+    .btn {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 7px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      background: #0284c7;
+      color: #ffffff;
+      transition: background 0.15s ease;
+    }
+    .btn:hover { background: #0369a1; }
+    .btn.sec {
+      background: #334155;
+      color: #e2e8f0;
+      border: 1px solid #475569;
+    }
+    .btn.sec:hover { background: #475569; }
+    .chip-group-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-top: 4px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .chip {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+    .chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Teoria Układów Cyfrowych (TUC) - Laboratorium</h1>
+  <p>Komplet opracowań, schematów logicznych i interaktywnych symulatorów paneli laboratoryjnych</p>
+</header>
+
+<main class="container">
+  <div class="grid">
+    <section class="card wide">
+      <span class="badge">Ćwiczenie 6 - Układy arytmetyczne</span>
+      <h2>Wybrane układy arytmetyczne (Moduły 35, 36W, 38, 47A, 47B)</h2>
+      <p>Pełne opracowanie teoretyczne i praktyczne (kody NKB, SM, U1, U2, sumatory i komparatory 1-bitowe, układy szeregowe oraz 5-bitowe sumatory ze znakiem), schematy okablowania paneli oraz symulatory HTML.</p>
+      <div class="actions">
+        <a class="btn" href="lab6/Rozwiazania_Cwiczenie_6.html">Opracowanie zbiorcze (HTML)</a>
+        <a class="btn sec" href="lab6/wizualizator_teorii_cw6.html">Wizualizator teorii</a>
+      </div>
+      <div class="chip-group-title">Interaktywne symulatory paneli (Ćw. 6):</div>
+      <div class="chips">
+        <a class="chip" href="lab6/panele/zad1/interactive.html">Zad. 1: Sumator 47A</a>
+        <a class="chip" href="lab6/panele/zad2/interactive.html">Zad. 2: Komparator 47B</a>
+        <a class="chip" href="lab6/panele/zad3/interactive.html">Zad. 3: Sumator 1-bit</a>
+        <a class="chip" href="lab6/panele/zad4/interactive.html">Zad. 4: Subtraktor 1-bit</a>
+        <a class="chip" href="lab6/panele/zad5/interactive.html">Zad. 5: Komparator LSB</a>
+        <a class="chip" href="lab6/panele/zad6/interactive.html">Zad. 6: Komparator MSB</a>
+        <a class="chip" href="lab6/panele/zad7/interactive.html">Zad. 7: Szeregowy sumator</a>
+        <a class="chip" href="lab6/panele/zad8/interactive.html">Zad. 8: Szereg. komp. LSB</a>
+        <a class="chip" href="lab6/panele/zad9/interactive.html">Zad. 9: Szereg. komp. MSB</a>
+        <a class="chip" href="lab6/panele/zad10a/interactive.html">Zad. 10a: Sumator 5-bit SM</a>
+        <a class="chip" href="lab6/panele/zad10b/interactive.html">Zad. 10b: Sumator 5-bit U1</a>
+        <a class="chip" href="lab6/panele/zad10c/interactive.html">Zad. 10c: Sumator 5-bit U2</a>
+      </div>
+    </section>
+
+    <section class="card wide">
+      <span class="badge">Ćwiczenie 5 - Automaty synchroniczne</span>
+      <h2>Synchroniczne automaty sekwencyjne (D i JK-MS)</h2>
+      <p>Grafy przejść (Mealy / Moore), siatki Karnaugha, przebiegi czasowe oraz symulatory paneli dla wariantów JK-MS i D + bramki.</p>
+      <div class="actions">
+        <a class="btn" href="lab5/Rozwiazania_Cwiczenie_5.html">Opracowanie zbiorcze (HTML)</a>
+      </div>
+      <div class="chip-group-title">Interaktywne symulatory paneli (Ćw. 5):</div>
+      <div class="chips">
+        <a class="chip" href="lab5/panele/zad1/interactive.html">Zad. 1 (36W)</a>
+        <a class="chip" href="lab5/panele/zad1_d/interactive.html">Zad. 1 (D+NAND)</a>
+        <a class="chip" href="lab5/panele/zad2/interactive.html">Zad. 2 (Mealy)</a>
+        <a class="chip" href="lab5/panele/zad2_d/interactive.html">Zad. 2 (D+bramki)</a>
+        <a class="chip" href="lab5/panele/zad3/interactive.html">Zad. 3 (36W)</a>
+        <a class="chip" href="lab5/panele/zad3_d/interactive.html">Zad. 3 (D+bramki)</a>
+        <a class="chip" href="lab5/panele/zad4/interactive.html">Zad. 4 (JK-MS)</a>
+        <a class="chip" href="lab5/panele/zad4_d/interactive.html">Zad. 4 (D+bramki)</a>
+        <a class="chip" href="lab5/panele/zad5/interactive.html">Zad. 5 (JK-MS)</a>
+        <a class="chip" href="lab5/panele/zad5_d/interactive.html">Zad. 5 (D+bramki)</a>
+        <a class="chip" href="lab5/panele/zad6/interactive.html">Zad. 6 (JK-MS)</a>
+        <a class="chip" href="lab5/panele/zad6_d/interactive.html">Zad. 6 (D+bramki)</a>
+        <a class="chip" href="lab5/panele/zad7/interactive.html">Zad. 7 (Min.)</a>
+        <a class="chip" href="lab5/panele/zad7_d/interactive.html">Zad. 7 (D+bramki)</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <span class="badge">Ćwiczenie 1</span>
+      <h2>Podstawowe układy kombinacyjne (Zadania 1-8)</h2>
+      <p>Minimalizacja funkcji logicznych, realizacje w bazach NAND/NOR i schematy połączeń.</p>
+      <div class="actions">
+        <a class="btn" href="lab1/Rozwiazania_Zadan_1-8.html">Otwórz opracowanie (HTML)</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <span class="badge">Ćwiczenie 3</span>
+      <h2>Elementarne automaty sekwencyjne</h2>
+      <p>Badanie przerzutników D, JK-MS, wejść asynchronicznych PRESET/CLEAR oraz przerzutników RS.</p>
+      <div class="actions">
+        <a class="btn" href="lab3/Rozwiazania_Cwiczenie_3.html">Otwórz opracowanie (HTML)</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <span class="badge">Ćwiczenie 4</span>
+      <h2>Asynchroniczne automaty sekwencyjne</h2>
+      <p>Analiza i synteza automatów asynchronicznych, tablice przejść i eliminacja wyścigów.</p>
+      <div class="actions">
+        <a class="btn" href="lab4/Rozwiazania_Cwiczenie_4.html">Otwórz opracowanie (HTML)</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <span class="badge">Ćwiczenie 11</span>
+      <h2>Komutatory: Multipleksery i Demultipleksery</h2>
+      <p>Synteza układów na multiplekserach 16:1, 8:1, 4:1 oraz wariantach wyłącznie 2-wejściowych.</p>
+      <div class="actions">
+        <a class="btn" href="lab11/Rozwiazania_Cwiczenie_11.html">Otwórz opracowanie (HTML)</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <span class="badge">Ćwiczenie 12</span>
+      <h2>Projektowanie wspomagane komputerowo (CAD)</h2>
+      <p>Sprawozdanie z programów KazKania, DMUX-MUX oraz SP-Counters.</p>
+      <div class="actions">
+        <a class="btn" href="lab12/Sprawozdanie_Cwiczenie_12.pdf">Sprawozdanie (PDF)</a>
+        <a class="btn sec" href="lab12/Sprawozdanie_Cwiczenie_12.md">Wersja Markdown (.md)</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  Teoria Układów Cyfrowych (TUC) - Materiały laboratoryjne
+</footer>
+</body>
+</html>

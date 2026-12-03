@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 580" width="100%" height="580" style="background:#ffffff; font-family: 'Segoe UI', -apple-system, Arial, sans-serif;">
+<defs>
+  <style>
+    .wire { stroke: #2b2d42; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-thin { stroke: #4a5568; stroke-width: 1.5; fill: none; }
+    .rail-vcc { stroke: #e63946; stroke-width: 2.5; fill: none; }
+    .rail-gnd { stroke: #1d3557; stroke-width: 2.5; fill: none; }
+    .rail-sig { stroke: #2a9d8f; stroke-width: 2; fill: none; }
+    .rail-sig-inv { stroke: #e76f51; stroke-width: 2; fill: none; }
+    .bus { stroke: #8d99ae; stroke-width: 1.5; stroke-dasharray: 4,4; fill: none; }
+    .chip { stroke: #1d3557; stroke-width: 2.5; fill: #f8fafc; rx: 8; ry: 8; }
+    .chip-hdr { fill: #1d3557; font-size: 15px; font-weight: bold; text-anchor: middle; }
+    .chip-sub { fill: #64748b; font-size: 11px; text-anchor: middle; }
+    .pin-label { font-size: 11px; font-weight: 600; fill: #334155; }
+    .pin-label-r { font-size: 11px; font-weight: 600; fill: #334155; text-anchor: end; }
+    .gate { stroke: #1d3557; stroke-width: 2.2; fill: #f1faee; }
+    .bubble { stroke: #1d3557; stroke-width: 2; fill: #ffffff; }
+    .gate-label { font-size: 11px; font-weight: bold; fill: #1d3557; }
+    .title { font-size: 16px; font-weight: bold; fill: #1d3557; }
+    .subtitle { font-size: 12px; fill: #64748b; }
+    .dot { fill: #1d3557; }
+    .dot-vcc { fill: #e63946; }
+    .dot-gnd { fill: #1d3557; }
+    .dot-sig { fill: #2a9d8f; }
+    .out-label { font-size: 14px; font-weight: bold; fill: #e63946; }
+    .tag { font-size: 11px; font-weight: bold; fill: white; }
+  </style>
+</defs>
+<text x="25" y="32" class="title">Zadanie 1: Komparator dwóch liczb 2-bitowych (A == B &#8594; Y=0, A &#8800; B &#8594; Y=1)</text>
+<text x="25" y="52" class="subtitle">Realizacja na multiplekserze 16-bitowym (MUX 16:1). Adresy: S3=A1, S2=A0, S1=B1, S0=B0</text>
+<line x1="90" y1="80" x2="90" y2="480" class="rail-vcc"/>
+<rect x="70" y="65" width="40" height="18" rx="3" fill="#e63946"/>
+<text x="90" y="78" class="tag" text-anchor="middle">1 (Vcc)</text>
+<line x1="140" y1="80" x2="140" y2="480" class="rail-gnd"/>
+<rect x="120" y="65" width="40" height="18" rx="3" fill="#1d3557"/>
+<text x="140" y="78" class="tag" text-anchor="middle">0 (GND)</text>
+<rect x="260" y="80" width="220" height="450" class="chip"/>
+<text x="370" y="108" class="chip-hdr">MUX 16:1</text>
+<text x="370" y="124" class="chip-sub">(Multiplekser 16-bitowy)</text>
+<line x1="245" y1="150" x2="260" y2="150" class="wire-thin"/>
+<text x="268" y="154" class="pin-label">D0</text>
+<line x1="140" y1="150" x2="245" y2="150" class="wire"/>
+<circle cx="140" cy="150" r="3" class="dot-gnd"/>
+<line x1="245" y1="171" x2="260" y2="171" class="wire-thin"/>
+<text x="268" y="175" class="pin-label">D1</text>
+<line x1="90" y1="171" x2="245" y2="171" class="wire"/>
+<circle cx="90" cy="171" r="3" class="dot-vcc"/>
+<line x1="245" y1="192" x2="260" y2="192" class="wire-thin"/>
+<text x="268" y="196" class="pin-label">D2</text>
+<line x1="90" y1="192" x2="245" y2="192" class="wire"/>
+<circle cx="90" cy="192" r="3" class="dot-vcc"/>
+<line x1="245" y1="213" x2="260" y2="213" class="wire-thin"/>
+<text x="268" y="217" class="pin-label">D3</text>
+<line x1="90" y1="213" x2="245" y2="213" class="wire"/>
+<circle cx="90" cy="213" r="3" class="dot-vcc"/>
+<line x1="245" y1="234" x2="260" y2="234" class="wire-thin"/>
+<text x="268" y="238" class="pin-label">D4</text>
+<line x1="90" y1="234" x2="245" y2="234" class="wire"/>
+<circle cx="90" cy="234" r="3" class="dot-vcc"/>
+<line x1="245" y1="255" x2="260" y2="255" class="wire-thin"/>
+<text x="268" y="259" class="pin-label">D5</text>
+<line x1="140" y1="255" x2="245" y2="255" class="wire"/>
+<circle cx="140" cy="255" r="3" class="dot-gnd"/>
+<line x1="245" y1="276" x2="260" y2="276" class="wire-thin"/>
+<text x="268" y="280" class="pin-label">D6</text>
+<line x1="90" y1="276" x2="245" y2="276" class="wire"/>
+<circle cx="90" cy="276" r="3" class="dot-vcc"/>
+<line x1="245" y1="297" x2="260" y2="297" class="wire-thin"/>
+<text x="268" y="301" class="pin-label">D7</text>
+<line x1="90" y1="297" x2="245" y2="297" class="wire"/>
+<circle cx="90" cy="297" r="3" class="dot-vcc"/>
+<line x1="245" y1="318" x2="260" y2="318" class="wire-thin"/>
+<text x="268" y="322" class="pin-label">D8</text>
+<line x1="90" y1="318" x2="245" y2="318" class="wire"/>
+<circle cx="90" cy="318" r="3" class="dot-vcc"/>
+<line x1="245" y1="339" x2="260" y2="339" class="wire-thin"/>
+<text x="268" y="343" class="pin-label">D9</text>
+<line x1="90" y1="339" x2="245" y2="339" class="wire"/>
+<circle cx="90" cy="339" r="3" class="dot-vcc"/>
+<line x1="245" y1="360" x2="260" y2="360" class="wire-thin"/>
+<text x="268" y="364" class="pin-label">D10</text>
+<line x1="140" y1="360" x2="245" y2="360" class="wire"/>
+<circle cx="140" cy="360" r="3" class="dot-gnd"/>
+<line x1="245" y1="381" x2="260" y2="381" class="wire-thin"/>
+<text x="268" y="385" class="pin-label">D11</text>
+<line x1="90" y1="381" x2="245" y2="381" class="wire"/>
+<circle cx="90" cy="381" r="3" class="dot-vcc"/>
+<line x1="245" y1="402" x2="260" y2="402" class="wire-thin"/>
+<text x="268" y="406" class="pin-label">D12</text>
+<line x1="90" y1="402" x2="245" y2="402" class="wire"/>
+<circle cx="90" cy="402" r="3" class="dot-vcc"/>
+<line x1="245" y1="423" x2="260" y2="423" class="wire-thin"/>
+<text x="268" y="427" class="pin-label">D13</text>
+<line x1="90" y1="423" x2="245" y2="423" class="wire"/>
+<circle cx="90" cy="423" r="3" class="dot-vcc"/>
+<line x1="245" y1="444" x2="260" y2="444" class="wire-thin"/>
+<text x="268" y="448" class="pin-label">D14</text>
+<line x1="90" y1="444" x2="245" y2="444" class="wire"/>
+<circle cx="90" cy="444" r="3" class="dot-vcc"/>
+<line x1="245" y1="465" x2="260" y2="465" class="wire-thin"/>
+<text x="268" y="469" class="pin-label">D15</text>
+<line x1="140" y1="465" x2="245" y2="465" class="wire"/>
+<circle cx="140" cy="465" r="3" class="dot-gnd"/>
+<line x1="300" y1="530" x2="300" y2="570" class="wire"/>
+<text x="300" y="522" class="pin-label" text-anchor="middle">S3</text>
+<circle cx="300" cy="570" r="3.5" class="dot"/>
+<text x="300" y="586" class="out-label" text-anchor="middle" style="fill:#1d3557; font-size:13px;">A1</text>
+<line x1="340" y1="530" x2="340" y2="570" class="wire"/>
+<text x="340" y="522" class="pin-label" text-anchor="middle">S2</text>
+<circle cx="340" cy="570" r="3.5" class="dot"/>
+<text x="340" y="586" class="out-label" text-anchor="middle" style="fill:#1d3557; font-size:13px;">A0</text>
+<line x1="380" y1="530" x2="380" y2="570" class="wire"/>
+<text x="380" y="522" class="pin-label" text-anchor="middle">S1</text>
+<circle cx="380" cy="570" r="3.5" class="dot"/>
+<text x="380" y="586" class="out-label" text-anchor="middle" style="fill:#1d3557; font-size:13px;">B1</text>
+<line x1="420" y1="530" x2="420" y2="570" class="wire"/>
+<text x="420" y="522" class="pin-label" text-anchor="middle">S0</text>
+<circle cx="420" cy="570" r="3.5" class="dot"/>
+<text x="420" y="586" class="out-label" text-anchor="middle" style="fill:#1d3557; font-size:13px;">B0</text>
+<line x1="235" y1="505" x2="260" y2="505" class="wire-thin"/>
+<circle cx="255" cy="505" r="3" class="bubble"/>
+<text x="268" y="509" class="pin-label">E (strob)</text>
+<line x1="140" y1="505" x2="235" y2="505" class="wire"/>
+<circle cx="140" cy="505" r="3" class="dot-gnd"/>
+<line x1="480" y1="305" x2="570" y2="305" class="wire" style="stroke-width:2.5; stroke:#e63946;"/>
+<text x="472" y="309" class="pin-label-r">Y</text>
+<circle cx="570" cy="305" r="4" class="dot" style="fill:#e63946;"/>
+<text x="585" y="310" class="out-label">Y = (A &#8800; B)</text>
+<rect x="580" y="110" width="235" height="180" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="595" y="135" style="font-size:12px; font-weight:bold; fill:#1d3557;">Logika działania układu:</text>
+<text x="595" y="158" style="font-size:11px; fill:#334155;">&#8226; Liczby równe: A1A0 = B1B0</text>
+<text x="595" y="178" style="font-size:11px; fill:#334155;">  Kombinacje: 0, 5, 10, 15</text>
+<text x="595" y="198" style="font-size:11px; fill:#e63946; font-weight:600;">  &#8594; D0, D5, D10, D15 = 0 (GND)</text>
+<text x="595" y="224" style="font-size:11px; fill:#334155;">&#8226; Liczby różne: A1A0 &#8800; B1B0</text>
+<text x="595" y="244" style="font-size:11px; fill:#334155;">  Pozostałe 12 mintermów</text>
+<text x="595" y="264" style="font-size:11px; fill:#1b4332; font-weight:600;">  &#8594; D_i = 1 (Vcc)</text>
+</svg>

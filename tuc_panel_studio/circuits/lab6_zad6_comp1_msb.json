@@ -1,0 +1,70 @@
+{
+  "title": "Lab 6 - Zadanie 6: Pełny 1-bitowy komparator (od MSB do LSB)",
+  "description": "Komparator iteracyjny z porównaniem od bitów najbardziej znaczących: Gout = Gin + Ein*A*~B, Lout = Lin + Ein*~A*B, Eout = Ein*~(A xor B).",
+  "inputs": {
+    "A": "Z1",
+    "B": "Z2",
+    "Gin": "Z3",
+    "Ein": "Z4",
+    "Lin": "Z5"
+  },
+  "outputs": {
+    "Gout": "OR1.Y",
+    "Eout": "AND3.Y",
+    "Lout": "OR2.Y"
+  },
+  "panels": [
+    { "panel_type": "35", "id": "35", "title_badge": "35 Z/Z" },
+    {
+      "panel_type": "36W",
+      "id": "36W#1",
+      "title_badge": "36W #1",
+      "footer_title": "BRAMKI WYJSC Gout I Lout",
+      "slots": [
+        { "slot": 1, "gate": "AND3", "id": "AND1", "label": "Ein*A*~B" },
+        { "slot": 2, "gate": "OR2", "id": "OR1", "label": "Gout" },
+        { "slot": 3, "gate": "AND3", "id": "AND2", "label": "Ein*~A*B" },
+        { "slot": 4, "gate": "OR2", "id": "OR2", "label": "Lout" }
+      ]
+    },
+    {
+      "panel_type": "36W",
+      "id": "36W#2",
+      "title_badge": "36W #2",
+      "footer_title": "TOR ROWNOSCI Eout",
+      "slots": [
+        { "slot": 1, "gate": "XOR2", "id": "XOR1", "label": "A^B" },
+        { "slot": 2, "gate": "NOT", "id": "NOT1", "label": "X=~(A^B)" },
+        { "slot": 3, "gate": "AND2", "id": "AND3", "label": "Eout=Ein*X" }
+      ]
+    }
+  ],
+  "nets": [
+    { "name": "A", "from": "Z1.Z", "to": ["AND1.B", "XOR1.A"], "color": "#d94e3b", "stage": "wejscia" },
+    { "name": "A_bar", "from": "Z1.Z_bar", "to": ["AND2.B"], "color": "#e67e22", "stage": "wejscia" },
+    { "name": "B", "from": "Z2.Z", "to": ["AND2.C", "XOR1.B"], "color": "#2e86de", "stage": "wejscia" },
+    { "name": "B_bar", "from": "Z2.Z_bar", "to": ["AND1.C"], "color": "#2980b9", "stage": "wejscia" },
+    { "name": "Gin", "from": "Z3.Z", "to": ["OR1.A"], "color": "#16a085", "stage": "wejscia" },
+    { "name": "Ein", "from": "Z4.Z", "to": ["AND1.A", "AND2.A", "AND3.A"], "color": "#27ae60", "stage": "wejscia" },
+    { "name": "Lin", "from": "Z5.Z", "to": ["OR2.A"], "color": "#8e44ad", "stage": "wejscia" },
+    { "name": "AxorB", "from": "XOR1.Y", "to": ["NOT1.A"], "color": "#d4ac0d", "stage": "logika" },
+    { "name": "X_eq", "from": "NOT1.Y", "to": ["AND3.B"], "color": "#e07a24", "stage": "logika" },
+    { "name": "Ein_GT", "from": "AND1.Y", "to": ["OR1.B"], "color": "#f1f5f9", "stage": "wyjscia" },
+    { "name": "Ein_LT", "from": "AND2.Y", "to": ["OR2.B"], "color": "#f1f5f9", "stage": "wyjscia" }
+  ],
+  "initial_switches": { "A": 1, "B": 0, "Gin": 0, "Ein": 0, "Lin": 1 },
+  "test_sequence": [
+    { "A": 0, "B": 0, "Gin": 1, "Ein": 0, "Lin": 0, "expect": { "Gout": 1, "Eout": 0, "Lout": 0 }, "label": "A=B=0, Gin=1 -> Gout=1" },
+    { "A": 0, "B": 0, "Gin": 0, "Ein": 1, "Lin": 0, "expect": { "Gout": 0, "Eout": 1, "Lout": 0 }, "label": "A=B=0, Ein=1 -> Eout=1" },
+    { "A": 0, "B": 0, "Gin": 0, "Ein": 0, "Lin": 1, "expect": { "Gout": 0, "Eout": 0, "Lout": 1 }, "label": "A=B=0, Lin=1 -> Lout=1" },
+    { "A": 1, "B": 1, "Gin": 1, "Ein": 0, "Lin": 0, "expect": { "Gout": 1, "Eout": 0, "Lout": 0 }, "label": "A=B=1, Gin=1 -> Gout=1" },
+    { "A": 1, "B": 1, "Gin": 0, "Ein": 1, "Lin": 0, "expect": { "Gout": 0, "Eout": 1, "Lout": 0 }, "label": "A=B=1, Ein=1 -> Eout=1" },
+    { "A": 1, "B": 1, "Gin": 0, "Ein": 0, "Lin": 1, "expect": { "Gout": 0, "Eout": 0, "Lout": 1 }, "label": "A=B=1, Lin=1 -> Lout=1" },
+    { "A": 1, "B": 0, "Gin": 1, "Ein": 0, "Lin": 0, "expect": { "Gout": 1, "Eout": 0, "Lout": 0 }, "label": "A>B, ale Gin=1 -> Gout=1" },
+    { "A": 1, "B": 0, "Gin": 0, "Ein": 1, "Lin": 0, "expect": { "Gout": 1, "Eout": 0, "Lout": 0 }, "label": "A>B, Ein=1 -> rozstrzyga Gout=1" },
+    { "A": 1, "B": 0, "Gin": 0, "Ein": 0, "Lin": 1, "expect": { "Gout": 0, "Eout": 0, "Lout": 1 }, "label": "A>B, ale Lin=1 -> wyższe bity mają priorytet Lout=1" },
+    { "A": 0, "B": 1, "Gin": 1, "Ein": 0, "Lin": 0, "expect": { "Gout": 1, "Eout": 0, "Lout": 0 }, "label": "A<B, ale Gin=1 -> wyższe bity mają priorytet Gout=1" },
+    { "A": 0, "B": 1, "Gin": 0, "Ein": 1, "Lin": 0, "expect": { "Gout": 0, "Eout": 0, "Lout": 1 }, "label": "A<B, Ein=1 -> rozstrzyga Lout=1" },
+    { "A": 0, "B": 1, "Gin": 0, "Ein": 0, "Lin": 1, "expect": { "Gout": 0, "Eout": 0, "Lout": 1 }, "label": "A<B, Lin=1 -> Lout=1" }
+  ]
+}

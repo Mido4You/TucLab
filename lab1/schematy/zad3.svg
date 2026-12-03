@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 240" width="100%" height="240" style="background:#ffffff; font-family: 'Segoe UI', Arial, sans-serif;">
+<defs>
+  <style>
+    .wire { stroke: #2b2d42; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .bus { stroke: #8d99ae; stroke-width: 1.5; stroke-dasharray: 4,4; fill: none; }
+    .gate { stroke: #1d3557; stroke-width: 2.2; fill: #f1faee; }
+    .gate-xor { stroke: #457b9d; stroke-width: 2.2; fill: #f1faee; }
+    .bubble { stroke: #1d3557; stroke-width: 2.2; fill: #f1faee; }
+    .pin-label { font-size: 13px; font-weight: bold; fill: #1d3557; }
+    .gate-label { font-size: 11px; font-weight: 600; fill: #457b9d; }
+    .title { font-size: 16px; font-weight: bold; fill: #1d3557; }
+    .subtitle { font-size: 12px; fill: #6c757d; }
+    .dot { fill: #1d3557; }
+    .out-label { font-size: 14px; font-weight: bold; fill: #e63946; }
+  </style>
+</defs>
+<text x="20" y="30" class="title">Zadanie 3: Iloczyn wielokrotnością 2 lub 3 (0 uwzględnione)</text>
+<text x="20" y="50" class="subtitle">Iloczyn NIE jest wielokrotnością 2 lub 3 tylko dla P=1 (A=1, B=1). Wyjście: Y = ~(~A1 · A0 · ~B1 · B0)</text>
+
+    <g>
+      <path d="M 300 85 h 35 a 37.5 37.5 0 0 1 0 75 h -35 z" class="gate"/>
+      <circle cx="376" cy="122.5" r="4.5" class="bubble"/>
+      <text x="322" y="127" class="gate-label">U1</text>
+    </g><line x1="160" y1="100" x2="300" y2="100" class="wire"/>
+<text x="120" y="104" class="pin-label">~A1</text>
+<circle cx="160" cy="100" r="3" class="dot"/>
+<line x1="160" y1="115" x2="300" y2="115" class="wire"/>
+<text x="120" y="119" class="pin-label">A0</text>
+<circle cx="160" cy="115" r="3" class="dot"/>
+<line x1="160" y1="130" x2="300" y2="130" class="wire"/>
+<text x="120" y="134" class="pin-label">~B1</text>
+<circle cx="160" cy="130" r="3" class="dot"/>
+<line x1="160" y1="145" x2="300" y2="145" class="wire"/>
+<text x="120" y="149" class="pin-label">B0</text>
+<circle cx="160" cy="145" r="3" class="dot"/>
+<line x1="382" y1="122.5" x2="480" y2="122.5" class="wire"/>
+<text x="490" y="127" class="out-label">Y (Wielokrotność 2 lub 3)</text>
+<text x="20" y="210" style="font-size:12px; fill:#555;">Uwaga: W wariancie wykluczającym 0 z wielokrotności układ przyjmuje postać Y = A0·B1 + A1·B0 + A1·B1 (3x NAND2 + 1x NAND3).</text>
+</svg>

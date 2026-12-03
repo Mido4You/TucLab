@@ -1,0 +1,79 @@
+{
+  "title": "Lab 4 — Zadanie 3: Sterowanie silnikiem P, L, H z blokadą przeciwnych kierunków (35 + 36W)",
+  "description": "Realizacja na bramkach AND, OR, NOR i NOT bez przerzutników: S1 = xP*!L, R1 = xH; S2 = xL*!P, R2 = xH; H = NOR(P, L).",
+  "inputs": {
+    "xP": "Z1",
+    "xL": "Z2",
+    "xH": "Z3"
+  },
+  "outputs": {
+    "P": "P_REG.Y",
+    "L": "L_REG.Y",
+    "H": "OUT_H.Y"
+  },
+  "panels": [
+    { "panel_type": "35", "id": "35", "title_badge": "35 Z/Z" },
+    {
+      "panel_type": "36W",
+      "id": "36W#1",
+      "title_badge": "36W #1",
+      "footer_title": "BLOKADA KIERUNKÓW (#1)",
+      "slots": [
+        { "slot": 1, "id": "AND_SP", "gate": "AND2", "label": "xP*!L" },
+        { "slot": 2, "id": "OR_P",   "gate": "OR2",  "label": "P+S1" },
+        { "slot": 3, "id": "AND_SL", "gate": "AND2", "label": "xL*!P" },
+        { "slot": 4, "id": "OR_L",   "gate": "OR2",  "label": "L+S2" }
+      ]
+    },
+    {
+      "panel_type": "36W",
+      "id": "36W#2",
+      "title_badge": "36W #2",
+      "footer_title": "PAMIĘĆ P/L I HAMULEC H (#2)",
+      "slots": [
+        { "slot": 1, "id": "P_REG",  "gate": "AND2", "label": "P (Prawo)" },
+        { "slot": 2, "id": "L_REG",  "gate": "AND2", "label": "L (Lewo)" },
+        { "slot": 3, "id": "INV_P",  "gate": "NOT",  "label": "!P" },
+        { "slot": 4, "id": "INV_L",  "gate": "NOT",  "label": "!L" }
+      ]
+    },
+    {
+      "panel_type": "36W",
+      "id": "36W#3",
+      "title_badge": "36W #3",
+      "footer_title": "SYGNAŁ HAMULCA H (#3)",
+      "slots": [
+        { "slot": 1, "id": "OUT_H",  "gate": "NOR2", "label": "H = !(P+L)" }
+      ]
+    }
+  ],
+  "nets": [
+    { "name": "xP", "from": "Z1.Z", "to": ["AND_SP.A"], "color": "#d94e3b", "stage": "wejscia" },
+    { "name": "xL", "from": "Z2.Z", "to": ["AND_SL.A"], "color": "#2e86de", "stage": "wejscia" },
+    { "name": "xH_bar", "from": "Z3.Z_bar", "to": ["P_REG.B", "L_REG.B"], "color": "#16a085", "stage": "wejscia" },
+
+    { "name": "sp_out", "from": "AND_SP.Y", "to": ["OR_P.A"], "color": "#e07a24", "stage": "logika" },
+    { "name": "or_p_out", "from": "OR_P.Y", "to": ["P_REG.A"], "color": "#d35400", "stage": "logika" },
+    { "name": "sl_out", "from": "AND_SL.Y", "to": ["OR_L.A"], "color": "#8e44ad", "stage": "logika" },
+    { "name": "or_l_out", "from": "OR_L.Y", "to": ["L_REG.A"], "color": "#9b59b6", "stage": "logika" },
+
+    { "name": "P_state", "from": "P_REG.Y", "to": ["OR_P.B", "INV_P.A", "OUT_H.A"], "color": "#c0392b", "stage": "wyjscia" },
+    { "name": "L_state", "from": "L_REG.Y", "to": ["OR_L.B", "INV_L.A", "OUT_H.B"], "color": "#2980b9", "stage": "wyjscia" },
+    { "name": "not_P", "from": "INV_P.Y", "to": ["AND_SL.B"], "color": "#d4ac0d", "stage": "logika" },
+    { "name": "not_L", "from": "INV_L.Y", "to": ["AND_SP.B"], "color": "#27ae60", "stage": "logika" }
+  ],
+  "initial_switches": { "xP": 0, "xL": 0, "xH": 0 },
+  "initial_state": { "P_REG.Y": 0, "L_REG.Y": 0 },
+  "test_sequence": [
+    { "xP": 0, "xL": 0, "xH": 0, "expect": { "P": 0, "L": 0, "H": 1 }, "label": "Start: hamowanie (PLH=001)" },
+    { "xP": 1, "xL": 0, "xH": 0, "expect": { "P": 1, "L": 0, "H": 0 }, "label": "Impuls xP: ruch w prawo (100)" },
+    { "xP": 0, "xL": 0, "xH": 0, "expect": { "P": 1, "L": 0, "H": 0 }, "label": "Puszczenie xP: podtrzymanie (100)" },
+    { "xP": 0, "xL": 1, "xH": 0, "expect": { "P": 1, "L": 0, "H": 0 }, "label": "Wciśnięcie xL w biegu: IGNOROWANE" },
+    { "xP": 0, "xL": 0, "xH": 0, "expect": { "P": 1, "L": 0, "H": 0 }, "label": "Puszczenie xL: nadal prawo (100)" },
+    { "xP": 0, "xL": 0, "xH": 1, "expect": { "P": 0, "L": 0, "H": 1 }, "label": "Impuls xH: zatrzymanie (001)" },
+    { "xP": 0, "xL": 0, "xH": 0, "expect": { "P": 0, "L": 0, "H": 1 }, "label": "Puszczenie xH: postój (001)" },
+    { "xP": 0, "xL": 1, "xH": 0, "expect": { "P": 0, "L": 1, "H": 0 }, "label": "Impuls xL: ruch w lewo (010)" },
+    { "xP": 1, "xL": 0, "xH": 0, "expect": { "P": 0, "L": 1, "H": 0 }, "label": "Wciśnięcie xP w biegu: IGNOROWANE" },
+    { "xP": 0, "xL": 0, "xH": 1, "expect": { "P": 0, "L": 0, "H": 1 }, "label": "Impuls xH: zatrzymanie (001)" }
+  ]
+}

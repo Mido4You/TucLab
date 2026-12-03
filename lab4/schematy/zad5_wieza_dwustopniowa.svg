@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740" width="100%" height="740" style="background:#ffffff; font-family: 'Segoe UI', -apple-system, Arial, sans-serif;">
+<defs>
+  <style>
+    .title { font-size: 16px; font-weight: bold; fill: #1d3557; }
+    .subtitle { font-size: 12px; fill: #457b9d; }
+    .section-title { font-size: 13px; font-weight: bold; fill: #1d3557; }
+    .node-circ { fill: #f8fafc; stroke: #1d3557; stroke-width: 2.2; }
+    .node-txt-main { font-size: 11px; font-weight: bold; fill: #0f172a; text-anchor: middle; }
+    .node-txt-sub { font-size: 9.5px; fill: #475569; text-anchor: middle; }
+    .trans-line { stroke: #334155; stroke-width: 1.8; fill: none; marker-end: url(#arrow5); }
+    .trans-txt { font-size: 10px; font-weight: bold; fill: #0369a1; }
+    .gate-and { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; }
+    .gate-or { fill: #fdf2f8; stroke: #db2777; stroke-width: 1.6; }
+    .gate-txt { font-size: 11px; font-weight: bold; fill: #1e293b; text-anchor: middle; }
+    .wire { stroke: #0f172a; stroke-width: 1.4; fill: none; }
+    .wire-p1 { stroke: #2563eb; stroke-width: 2.2; fill: none; }
+    .wire-p2 { stroke: #d97706; stroke-width: 2.2; fill: none; }
+    .sig-name { font-size: 12px; font-weight: bold; fill: #1e293b; text-anchor: end; }
+    .sig-h2o { stroke: #0284c7; stroke-width: 2.2; fill: none; }
+    .grid-line { stroke: #e2e8f0; stroke-width: 1.2; stroke-dasharray: 2,2; }
+    .phase-label { font-size: 9.5px; font-weight: bold; fill: #64748b; text-anchor: middle; }
+    .pin-lbl { font-size: 9.5px; fill: #475569; }
+  </style>
+  <marker id="arrow5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+  </marker>
+</defs>
+
+<!-- NAGLOWEK -->
+<rect x="15" y="10" width="1170" height="46" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="35" y="32" class="title">Zadanie 5: Wieża ciśnień z przełączaniem pomp w połowie napełniania i zamianą ról</text>
+<text x="35" y="47" class="subtitle">Pełny schemat ideowy na bramkach logicznych &#8226; Pierścieniowy kod Graya 6 stanów &#8226; Przebiegi czasowe</text>
+
+<!-- PANEL LEWY: GRAF PRZEJSC 6 STANOW -->
+<rect x="15" y="64" width="450" height="345" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="30" y="86" class="section-title">1. Pierścieniowy graf 6 stanów automatu</text>
+
+<circle cx="85" cy="150" r="32" class="node-circ"/>
+<text x="85" y="143" class="node-txt-main">Stan 1</text>
+<text x="85" y="157" class="node-txt-sub" fill="#2563eb" font-weight="bold">P1=1 (dół)</text>
+
+<circle cx="225" cy="130" r="32" class="node-circ"/>
+<text x="225" y="123" class="node-txt-main">Stan 2</text>
+<text x="225" y="137" class="node-txt-sub" fill="#d97706" font-weight="bold">P2=1 (góra)</text>
+
+<circle cx="365" cy="150" r="32" class="node-circ"/>
+<text x="365" y="143" class="node-txt-main">Stan 3</text>
+<text x="365" y="157" class="node-txt-sub">Opadanie</text>
+
+<circle cx="365" cy="285" r="32" class="node-circ"/>
+<text x="365" y="278" class="node-txt-main">Stan 4</text>
+<text x="365" y="292" class="node-txt-sub" fill="#d97706" font-weight="bold">P2=1 (dół)</text>
+
+<circle cx="225" cy="305" r="32" class="node-circ"/>
+<text x="225" y="298" class="node-txt-main">Stan 5</text>
+<text x="225" y="312" class="node-txt-sub" fill="#2563eb" font-weight="bold">P1=1 (góra)</text>
+
+<circle cx="85" cy="285" r="32" class="node-circ"/>
+<text x="85" y="278" class="node-txt-main">Stan 6</text>
+<text x="85" y="292" class="node-txt-sub">Opadanie</text>
+
+<!-- Przejscia -->
+<path d="M 117 145 L 193 135" class="trans-line"/>
+<text x="155" y="132" class="trans-txt">x2=1</text>
+
+<path d="M 257 135 L 333 145" class="trans-line"/>
+<text x="295" y="132" class="trans-txt">x1=1</text>
+
+<path d="M 365 182 L 365 253" class="trans-line"/>
+<text x="372" y="220" class="trans-txt">x2=0</text>
+
+<path d="M 333 290 L 257 300" class="trans-line"/>
+<text x="295" y="312" class="trans-txt">x2=1</text>
+
+<path d="M 193 300 L 117 290" class="trans-line"/>
+<text x="155" y="312" class="trans-txt">x1=1</text>
+
+<path d="M 85 253 L 85 182" class="trans-line"/>
+<text x="60" y="220" class="trans-txt">x2=0</text>
+
+<!-- PANEL PRAWY: SCHEMAT BRAMKOWY POMP P1 I P2 -->
+<rect x="475" y="64" width="710" height="345" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="490" y="86" class="section-title">2. Schemat ideowy na bramkach logicznych (Panel 36)</text>
+
+<rect x="490" y="100" width="310" height="135" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="500" y="120" font-size="11" font-weight="bold" fill="#7c3aed">Rejestr stanu 3-bitowy (y1, y2, y3):</text>
+<text x="500" y="140" font-size="10" fill="#334155">&#8226; Stan 1: 000 &#8594; Stan 2: 001 &#8594; Stan 3: 011</text>
+<text x="500" y="157" font-size="10" fill="#334155">&#8226; Stan 4: 010 &#8594; Stan 5: 110 &#8594; Stan 6: 100</text>
+<text x="500" y="177" font-size="10" fill="#64748b">Zrealizowany na bramkach w kodzie Graya</text>
+<text x="500" y="195" font-size="10" fill="#64748b">z pętlami asynchronicznymi sprzężenia zwrotnego.</text>
+<text x="500" y="220" font-size="10" font-weight="bold" fill="#166534">&#10004; Zmienne stanu podane na dekoder pomp P1, P2</text>
+
+<!-- Bramki dekodera pomp P1 i P2 -->
+<rect x="815" y="100" width="360" height="295" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="830" y="122" font-size="11.5" font-weight="bold" fill="#0f172a">Bramki logiczne pomp P1 i P2:</text>
+
+<!-- P1 = y1_bar*y2_bar*y3_bar + y1*y2*y3_bar -->
+<text x="830" y="145" font-size="10.5" fill="#334155">&#8226; Pompa P1 = y1&#773;&#183;y2&#773;&#183;y3&#773; + y1&#183;y2&#183;y3&#773; :</text>
+<rect x="840" y="155" width="45" height="26" rx="4" class="gate-and"/>
+<text x="862" y="172" class="gate-txt">&amp;</text>
+<text x="815" y="165" class="pin-lbl">000</text>
+
+<rect x="840" y="187" width="45" height="26" rx="4" class="gate-and"/>
+<text x="862" y="204" class="gate-txt">&amp;</text>
+<text x="815" y="197" class="pin-lbl">110</text>
+
+<rect x="915" y="170" width="45" height="34" rx="4" class="gate-or"/>
+<text x="937" y="191" class="gate-txt">&#8805;1</text>
+<line x1="885" y1="168" x2="915" y2="180" class="wire"/>
+<line x1="885" y1="200" x2="915" y2="195" class="wire"/>
+<line x1="960" y1="187" x2="1020" y2="187" class="wire-p1"/>
+<polygon points="1020,182 1035,187 1020,192" fill="#2563eb"/>
+<text x="1045" y="191" font-size="11" font-weight="bold" fill="#2563eb">Pompa P1 (LED)</text>
+
+<!-- P2 = y1_bar*y2_bar*y3 + y1_bar*y2*y3_bar -->
+<text x="830" y="245" font-size="10.5" fill="#334155">&#8226; Pompa P2 = y1&#773;&#183;y2&#773;&#183;y3 + y1&#773;&#183;y2&#183;y3&#773; :</text>
+<rect x="840" y="255" width="45" height="26" rx="4" class="gate-and"/>
+<text x="862" y="272" class="gate-txt">&amp;</text>
+<text x="815" y="265" class="pin-lbl">001</text>
+
+<rect x="840" y="287" width="45" height="26" rx="4" class="gate-and"/>
+<text x="862" y="304" class="gate-txt">&amp;</text>
+<text x="815" y="297" class="pin-lbl">010</text>
+
+<rect x="915" y="270" width="45" height="34" rx="4" class="gate-or"/>
+<text x="937" y="291" class="gate-txt">&#8805;1</text>
+<line x1="885" y1="268" x2="915" y2="280" class="wire"/>
+<line x1="885" y1="300" x2="915" y2="295" class="wire"/>
+<line x1="960" y1="287" x2="1020" y2="287" class="wire-p2"/>
+<polygon points="1020,282 1035,287 1020,292" fill="#d97706"/>
+<text x="1045" y="291" font-size="11" font-weight="bold" fill="#d97706">Pompa P2 (LED)</text>
+
+<text x="830" y="355" font-size="10" font-weight="bold" fill="#166534">&#10004; Zmieniające się kolejności napełniania w 100% zrealizowane na bramkach!</text>
+
+<!-- DOL: PRZEBIEGI CZASOWE -->
+<rect x="15" y="420" width="1170" height="305" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="35" y="440" class="section-title">3. Przebieg czasowy pracy pomp (Cykl 1: P1->P2, opadanie, Cykl 2: P2->P1, opadanie)</text>
+
+<line x1="150" y1="450" x2="150" y2="710" class="grid-line"/>
+<line x1="270" y1="450" x2="270" y2="710" class="grid-line"/>
+<line x1="390" y1="450" x2="390" y2="710" class="grid-line"/>
+<line x1="510" y1="450" x2="510" y2="710" class="grid-line"/>
+<line x1="630" y1="450" x2="630" y2="710" class="grid-line"/>
+<line x1="750" y1="450" x2="750" y2="710" class="grid-line"/>
+<line x1="870" y1="450" x2="870" y2="710" class="grid-line"/>
+<line x1="990" y1="450" x2="990" y2="710" class="grid-line"/>
+
+<text x="210" y="455" class="phase-label">1. P1 (dół)</text>
+<text x="330" y="455" class="phase-label">2. P2 (góra)</text>
+<text x="450" y="455" class="phase-label">3. Opadanie</text>
+<text x="570" y="455" class="phase-label">4. P2 (dół)</text>
+<text x="690" y="455" class="phase-label">5. P1 (góra)</text>
+<text x="810" y="455" class="phase-label">6. Opadanie</text>
+<text x="930" y="455" class="phase-label">7. Powtórka (P1)</text>
+<text x="1050" y="455" class="phase-label">8. P2 (góra)</text>
+
+
+<!-- Poziom H2O -->
+<text x="140" y="480" class="sig-name">Poziom H2O</text>
+<polyline points="150,490 270,475 390,460 510,490 630,490 630,490 750,475 870,460 990,490 1110,490" class="sig-h2o"/>
+<text x="148" y="463" font-size="9" fill="#0284c7">x1 (góra)</text>
+<text x="148" y="478" font-size="9" fill="#0284c7">x2 (dół)</text>
+
+<!-- Pompa P1 -->
+<text x="140" y="535" class="sig-name" style="fill:#2563eb;">Pompa P1</text>
+<polyline points="150,520 270,520 270,550 630,550 630,550 750,550 750,520 870,520 870,550 1110,550" class="wire-p1"/>
+
+<!-- Pompa P2 -->
+<text x="140" y="590" class="sig-name" style="fill:#d97706;">Pompa P2</text>
+<polyline points="150,605 270,605 270,575 390,575 390,605 630,605 630,575 750,575 750,605 1110,605" class="wire-p2"/>
+
+<!-- Sygnal x1 -->
+<text x="140" y="640" class="sig-name">Czujnik x1</text>
+<polyline points="150,650 390,650 390,630 410,630 410,650 870,650 870,630 890,630 890,650 1110,650" style="stroke:#0d9488; stroke-width:1.8; fill:none;"/>
+
+<!-- Sygnal x2 -->
+<text x="140" y="675" class="sig-name">Czujnik x2</text>
+<polyline points="150,685 270,685 270,665 490,665 490,685 750,685 750,665 970,665 970,685 1110,685" style="stroke:#0d9488; stroke-width:1.8; fill:none;"/>
+
+</svg>

@@ -1,0 +1,40 @@
+{
+  "title": "Lab 5 — Zadanie 7 (Wariant D + bramki): Mnożenie ×2 z bramką START",
+  "description": "Przerzutnik D (D=X) + bramka wyjściowa AND na NAND2+NOT (Panel 36B): Y = !START * Q. Sygnał START=1 w 1. takcie każdej nowej liczby wymusza 0 na LSB bez potrzeby używania asynchronicznego R̄.",
+  "inputs": {
+    "X": "Z1",
+    "CLK": "Z2",
+    "START": "Z3"
+  },
+  "outputs": {
+    "Q": "FF1.Q",
+    "Y": "NOT1.Y"
+  },
+  "panels": [
+    { "panel_type": "35", "id": "35", "title_badge": "35 Z/Z" },
+    { "panel_type": "38", "id": "38#1", "title_badge": "38 #1", "footer_title": "PRZERZUTNIK D (#1)" },
+    { "panel_type": "36B", "id": "36B#1", "title_badge": "36B", "footer_title": "BRAMKA START LSB (!START*Q)" }
+  ],
+  "nets": [
+    { "name": "X", "from": "Z1.Z", "to": ["FF1.D"], "color": "#d94e3b", "stage": "wejscia" },
+    { "name": "CLK", "from": "Z2.Z", "to": ["FF1.C"], "color": "#2e86de", "stage": "wejscia" },
+    { "name": "START_bar", "from": "Z3.Z_bar", "to": ["NAND1.B"], "color": "#16a085", "stage": "wejscia" },
+    { "name": "Q_to_gate", "from": "FF1.Q", "to": ["NAND1.A"], "color": "#e07a24", "stage": "logika" },
+    { "name": "nand_y", "from": "NAND1.Y", "to": ["NOT1.A"], "color": "#f1f5f9", "stage": "wyjscia" }
+  ],
+  "initial_switches": { "X": 0, "CLK": 0, "START": 1 },
+  "initial_state": { "FF1.Q": 0 },
+  "test_sequence": [
+    { "X": 1, "CLK": 0, "START": 1, "expect": { "Y": 0 }, "label": "Liczba 5=(101)2 b0=1 (START=1): Y=0 (LSB)" },
+    { "X": 1, "CLK": 1, "START": 1, "expect": { "Q": 1, "Y": 0 }, "label": "Zbocze C↑ zapamiętuje b0=1" },
+    { "X": 0, "CLK": 0, "START": 0, "expect": { "Y": 1 }, "label": "b1=0 (START=0): Y=1 (=b0)" },
+    { "X": 0, "CLK": 1, "START": 0, "expect": { "Q": 0, "Y": 0 }, "label": "Zbocze C↑ zapamiętuje b1=0" },
+    { "X": 1, "CLK": 0, "START": 0, "expect": { "Y": 0 }, "label": "b2=1: Y=0 (=b1)" },
+    { "X": 1, "CLK": 1, "START": 0, "expect": { "Q": 1, "Y": 1 }, "label": "Zbocze C↑ -> wynik (1010)2 = 10, uwaga Q=1!" },
+
+    { "X": 1, "CLK": 0, "START": 1, "expect": { "Q": 1, "Y": 0 }, "label": "Nowa liczba 3=(11)2 b0=1: mimo Q=1, START=1 wymusza Y=0!" },
+    { "X": 1, "CLK": 1, "START": 1, "expect": { "Q": 1, "Y": 0 }, "label": "Zbocze C↑ zapamiętuje b0=1" },
+    { "X": 1, "CLK": 0, "START": 0, "expect": { "Y": 1 }, "label": "b1=1 (START=0): Y=1 (=b0)" },
+    { "X": 1, "CLK": 1, "START": 0, "expect": { "Q": 1, "Y": 1 }, "label": "Zbocze C↑ -> Y=1 (=b1), wynik (110)2 = 6" }
+  ]
+}

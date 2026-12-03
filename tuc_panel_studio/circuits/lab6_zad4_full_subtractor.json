@@ -1,0 +1,59 @@
+{
+  "title": "Lab 6 - Zadanie 4: Pełny 1-bitowy subtraktor (Full Subtractor)",
+  "description": "Realizacja pełnego 1-bitowego subtraktora: P = A xor B, D = P xor Bin, Bout = (~A * B) + (~P * Bin) z użyciem wyjścia zanegowanego Z1.Z_bar.",
+  "inputs": {
+    "A": "Z1",
+    "B": "Z2",
+    "Bin": "Z3"
+  },
+  "outputs": {
+    "D": "XOR2.Y",
+    "Bout": "OR1.Y"
+  },
+  "panels": [
+    { "panel_type": "35", "id": "35", "title_badge": "35 Z/Z" },
+    {
+      "panel_type": "36W",
+      "id": "36W#1",
+      "title_badge": "36W #1",
+      "footer_title": "SUBTRAKTOR: ROZNICA D",
+      "slots": [
+        { "slot": 1, "gate": "XOR2", "id": "XOR1", "label": "P=A^B" },
+        { "slot": 2, "gate": "XOR2", "id": "XOR2", "label": "D=P^Bin" },
+        { "slot": 3, "gate": "NOT", "id": "NOT1", "label": "~P" },
+        { "slot": 4, "gate": "AND2", "id": "AND1", "label": "~A*B" }
+      ]
+    },
+    {
+      "panel_type": "36W",
+      "id": "36W#2",
+      "title_badge": "36W #2",
+      "footer_title": "POZYCZKA WYJSCIOWA Bout",
+      "slots": [
+        { "slot": 1, "gate": "AND2", "id": "AND2", "label": "~P*Bin" },
+        { "slot": 2, "gate": "OR2", "id": "OR1", "label": "Bout" }
+      ]
+    }
+  ],
+  "nets": [
+    { "name": "A", "from": "Z1.Z", "to": ["XOR1.A"], "color": "#d94e3b", "stage": "wejscia" },
+    { "name": "A_bar", "from": "Z1.Z_bar", "to": ["AND1.A"], "color": "#e67e22", "stage": "wejscia" },
+    { "name": "B", "from": "Z2.Z", "to": ["XOR1.B", "AND1.B"], "color": "#2e86de", "stage": "wejscia" },
+    { "name": "Bin", "from": "Z3.Z", "to": ["XOR2.B", "AND2.B"], "color": "#16a085", "stage": "wejscia" },
+    { "name": "P_xor", "from": "XOR1.Y", "to": ["XOR2.A", "NOT1.A"], "color": "#d4ac0d", "stage": "logika" },
+    { "name": "P_bar", "from": "NOT1.Y", "to": ["AND2.A"], "color": "#8e44ad", "stage": "logika" },
+    { "name": "notA_B", "from": "AND1.Y", "to": ["OR1.A"], "color": "#27ae60", "stage": "wyjscia" },
+    { "name": "notP_Bin", "from": "AND2.Y", "to": ["OR1.B"], "color": "#f1f5f9", "stage": "wyjscia" }
+  ],
+  "initial_switches": { "A": 0, "B": 1, "Bin": 0 },
+  "test_sequence": [
+    { "A": 0, "B": 0, "Bin": 0, "expect": { "D": 0, "Bout": 0 }, "label": "0 - 0 - 0 = 0 (B=0)" },
+    { "A": 0, "B": 0, "Bin": 1, "expect": { "D": 1, "Bout": 1 }, "label": "0 - 0 - 1 = 1 (B=1)" },
+    { "A": 0, "B": 1, "Bin": 0, "expect": { "D": 1, "Bout": 1 }, "label": "0 - 1 - 0 = 1 (B=1)" },
+    { "A": 0, "B": 1, "Bin": 1, "expect": { "D": 0, "Bout": 1 }, "label": "0 - 1 - 1 = 0 (B=1)" },
+    { "A": 1, "B": 0, "Bin": 0, "expect": { "D": 1, "Bout": 0 }, "label": "1 - 0 - 0 = 1 (B=0)" },
+    { "A": 1, "B": 0, "Bin": 1, "expect": { "D": 0, "Bout": 0 }, "label": "1 - 0 - 1 = 0 (B=0)" },
+    { "A": 1, "B": 1, "Bin": 0, "expect": { "D": 0, "Bout": 0 }, "label": "1 - 1 - 0 = 0 (B=0)" },
+    { "A": 1, "B": 1, "Bin": 1, "expect": { "D": 1, "Bout": 1 }, "label": "1 - 1 - 1 = 1 (B=1)" }
+  ]
+}
