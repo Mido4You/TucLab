@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 400" width="100%" style="background:#ffffff; font-family: 'Segoe UI', Arial, sans-serif;">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+  </marker>
+  <style>
+    .t-main { font-size: 15px; font-weight: 800; fill: #1d3557; }
+    .t-sub { font-size: 11.5px; fill: #475569; }
+    .sec { font-size: 12.5px; font-weight: 800; fill: #1d3557; }
+    .box { fill: #f8fafc; stroke: #334155; stroke-width: 1.8; }
+    .blk { fill: #fef3c7; stroke: #b45309; stroke-width: 1.8; }
+    .gate { fill: #e0f2fe; stroke: #0369a1; stroke-width: 1.8; }
+    .dff { fill: #ede9fe; stroke: #6d28d9; stroke-width: 1.8; }
+    .nt { font-size: 11.5px; font-weight: 800; fill: #0f172a; text-anchor: middle; }
+    .ns { font-size: 10px; fill: #0369a1; font-weight: 700; text-anchor: middle; }
+    .wire { fill: none; stroke: #334155; stroke-width: 1.7; marker-end: url(#arr); }
+    .wire-plain { fill: none; stroke: #334155; stroke-width: 1.7; }
+    .albl { font-size: 10.5px; font-weight: 700; fill: #0f172a; }
+    .albl-hit { font-size: 10.5px; font-weight: 800; fill: #b91c1c; }
+    .grid { stroke: #cbd5e1; stroke-width: 1; stroke-dasharray: 3,3; }
+    .wlbl { font-size: 11.5px; font-weight: 700; fill: #1e293b; text-anchor: end; }
+    .clk { fill: none; stroke: #2563eb; stroke-width: 2; }
+    .win { fill: none; stroke: #0d9488; stroke-width: 2.1; }
+    .wst { fill: none; stroke: #7c3aed; stroke-width: 1.9; }
+    .wout { fill: none; stroke: #dc2626; stroke-width: 2.4; }
+    .wtxt { font-size: 10px; fill: #334155; font-weight: 700; text-anchor: middle; }
+    .node { fill: #f8fafc; stroke: #1d3557; stroke-width: 2; }
+    .arc { fill: none; stroke: #334155; stroke-width: 1.7; marker-end: url(#arr); }
+  </style>
+</defs>
+<rect x="0" y="0" width="1160" height="400" fill="#ffffff"/>
+<text x="20" y="28" class="t-main">Zadanie 2: Badanie zasady działania 4-bitowego komparatora (Moduł 47B)</text>
+<text x="20" y="46" class="t-sub">Test porównujący 1000 vs 0111 jednoznacznie odróżnia kod bez znaku NKB od wszystkich kodów ze znakiem (SM, U1, U2)</text>
+<line x1="20" y1="56" x2="1140" y2="56" stroke="#e2e8f0" stroke-width="1.2"/>
+
+<rect x="20" y="76" width="460" height="300" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="250" y="100" class="sec" text-anchor="middle">1. Podłączenie komparatora 47B (I_EQ = +5V, I_GT = I_LT = 0V)</text>
+<rect x="44" y="128" width="110" height="75" rx="6" class="box"/>
+<text x="99" y="160" class="nt">Z1..Z4 -> A3..A0</text>
+<rect x="44" y="232" width="110" height="75" rx="6" class="box"/>
+<text x="99" y="264" class="nt">Z5..Z8 -> B3..B0</text>
+<rect x="220" y="120" width="130" height="200" rx="6" class="blk"/>
+<text x="285" y="210" class="nt">KOMPARATOR</text>
+<text x="285" y="228" class="nt">4-BITOWY (47B)</text>
+<text x="285" y="255" class="ns">Kaskada: EQ=1</text>
+<path d="M 154,165 L 218,165" class="wire"/>
+<path d="M 154,270 L 218,270" class="wire"/>
+<path d="M 350,175 L 445,175" class="wire"/>
+<text x="398" y="165" text-anchor="middle" class="albl">A &gt; B</text>
+<path d="M 350,220 L 445,220" class="wire"/>
+<text x="398" y="210" text-anchor="middle" class="albl">A = B</text>
+<path d="M 350,265 L 445,265" class="wire"/>
+<text x="398" y="255" text-anchor="middle" class="albl">A &lt; B</text>
+
+<rect x="500" y="76" width="640" height="300" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="820" y="100" class="sec" text-anchor="middle">2. Kluczowy test rozstrzygający: A = 1000 vs B = 0111</text>
+<text x="530" y="140" class="albl">W kodach ze znakiem bit MSB = 1 oznacza liczbę ujemną (A &lt; 0, B = +7 &gt; 0):</text>
+<text x="550" y="172" class="albl">- Zapis modułowy SM:     A = 1000 (-0),   B = 0111 (+7)  => oczekiwano A &lt; B</text>
+<text x="550" y="200" class="albl">- Zapis odwrotny U1:     A = 1000 (-7),   B = 0111 (+7)  => oczekiwano A &lt; B</text>
+<text x="550" y="228" class="albl">- Zapis dopełnieniowy U2: A = 1000 (-8),   B = 0111 (+7)  => oczekiwano A &lt; B</text>
+<text x="550" y="264" class="albl-hit">- Zapis BEZ ZNAKU NKB:   A = 1000 (8),    B = 0111 (7)   => wynik 47B: A &gt; B = 1!</text>
+<rect x="525" y="314" width="590" height="44" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+<text x="820" y="341" text-anchor="middle" class="nt" style="fill:#166534;">WNIOSEK: Komparator 47B porównuje liczby binarne BEZ ZNAKU (NKB)</text>
+</svg>

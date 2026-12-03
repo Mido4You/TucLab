@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 440" width="100%" style="background:#ffffff; font-family: 'Segoe UI', Arial, sans-serif;">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+  </marker>
+  <style>
+    .t-main { font-size: 15px; font-weight: 800; fill: #1d3557; }
+    .t-sub { font-size: 11.5px; fill: #475569; }
+    .sec { font-size: 12.5px; font-weight: 800; fill: #1d3557; }
+    .box { fill: #f8fafc; stroke: #334155; stroke-width: 1.8; }
+    .blk { fill: #fef3c7; stroke: #b45309; stroke-width: 1.8; }
+    .gate { fill: #e0f2fe; stroke: #0369a1; stroke-width: 1.8; }
+    .dff { fill: #ede9fe; stroke: #6d28d9; stroke-width: 1.8; }
+    .nt { font-size: 11.5px; font-weight: 800; fill: #0f172a; text-anchor: middle; }
+    .ns { font-size: 10px; fill: #0369a1; font-weight: 700; text-anchor: middle; }
+    .wire { fill: none; stroke: #334155; stroke-width: 1.7; marker-end: url(#arr); }
+    .wire-plain { fill: none; stroke: #334155; stroke-width: 1.7; }
+    .albl { font-size: 10.5px; font-weight: 700; fill: #0f172a; }
+    .albl-hit { font-size: 10.5px; font-weight: 800; fill: #b91c1c; }
+    .grid { stroke: #cbd5e1; stroke-width: 1; stroke-dasharray: 3,3; }
+    .wlbl { font-size: 11.5px; font-weight: 700; fill: #1e293b; text-anchor: end; }
+    .clk { fill: none; stroke: #2563eb; stroke-width: 2; }
+    .win { fill: none; stroke: #0d9488; stroke-width: 2.1; }
+    .wst { fill: none; stroke: #7c3aed; stroke-width: 1.9; }
+    .wout { fill: none; stroke: #dc2626; stroke-width: 2.4; }
+    .wtxt { font-size: 10px; fill: #334155; font-weight: 700; text-anchor: middle; }
+    .node { fill: #f8fafc; stroke: #1d3557; stroke-width: 2; }
+    .arc { fill: none; stroke: #334155; stroke-width: 1.7; marker-end: url(#arr); }
+  </style>
+</defs>
+<rect x="0" y="0" width="1160" height="440" fill="#ffffff"/>
+<text x="20" y="28" class="t-main">Zadanie 8: Szeregowy komparator (od LSB do MSB)</text>
+<text x="20" y="46" class="t-sub">Automat Moore&#x27;a (stany: EQ=00, GT=10, LT=01): nowsza (wyższa) różnica bitów nadpisuje wynik</text>
+<line x1="20" y1="56" x2="1140" y2="56" stroke="#e2e8f0" stroke-width="1.2"/>
+
+<rect x="20" y="74" width="440" height="344" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="240" y="98" class="sec" text-anchor="middle">1. Graf przejść automatu Moore'a (LSB -> MSB)</text>
+<circle cx="240" cy="165" r="34" class="node"/>
+<text x="240" y="162" class="nt">EQ (00)</text>
+<text x="240" y="177" class="ns">A = B</text>
+<circle cx="115" cy="310" r="34" class="node"/>
+<text x="115" y="307" class="nt">GT (10)</text>
+<text x="115" y="322" class="ns">A &gt; B</text>
+<circle cx="365" cy="310" r="34" class="node"/>
+<text x="365" y="307" class="nt">LT (01)</text>
+<text x="365" y="322" class="ns">A &lt; B</text>
+<path d="M 214,190 L 138,278" class="arc"/>
+<text x="148" y="232" class="albl">10</text>
+<path d="M 266,190 L 342,278" class="arc"/>
+<text x="320" y="232" class="albl">01</text>
+<path d="M 150,300 L 330,300" class="arc"/>
+<text x="240" y="292" text-anchor="middle" class="albl-hit">01 (nadpisz LT)</text>
+<path d="M 330,322 L 150,322" class="arc"/>
+<text x="240" y="338" text-anchor="middle" class="albl-hit">10 (nadpisz GT)</text>
+<text x="240" y="388" text-anchor="middle" class="albl">D_G = A*~B + X*Q_G  |  D_L = ~A*B + X*Q_L</text>
+
+<rect x="480" y="74" width="660" height="344" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="810" y="98" class="sec" text-anchor="middle">2. Przebiegi: 1010 (10) vs 1001 (9) od LSB</text>
+<line x1="560" y1="120" x2="560" y2="347" class="grid"/>
+<line x1="685" y1="120" x2="685" y2="347" class="grid"/>
+<line x1="810" y1="120" x2="810" y2="347" class="grid"/>
+<line x1="935" y1="120" x2="935" y2="347" class="grid"/>
+<line x1="1060" y1="120" x2="1060" y2="347" class="grid"/>
+<text x="622.5" y="115" class="wtxt">T0 (LSB: 0&lt;1)</text>
+<text x="747.5" y="115" class="wtxt">T1 (1&gt;0)</text>
+<text x="872.5" y="115" class="wtxt">T2 (0=0)</text>
+<text x="997.5" y="115" class="wtxt">T3 (MSB: 1=1)</text>
+<text x="550" y="144" class="wlbl">CLK (^)</text>
+<line x1="560" y1="150" x2="1060" y2="150" stroke="#e2e8f0" stroke-width="0.9"/>
+<path d="M 560,150 L 560,150 L 622.5,150 L 622.5,130 L 685,130 L 685,150 L 747.5,150 L 747.5,130 L 810,130 L 810,150 L 872.5,150 L 872.5,130 L 935,130 L 935,150 L 997.5,150 L 997.5,130 L 1060,130" class="clk"/>
+<text x="550" y="186" class="wlbl">A (1010=10)</text>
+<line x1="560" y1="192" x2="1060" y2="192" stroke="#e2e8f0" stroke-width="0.9"/>
+<path d="M 560,192 L 685,192 L 685,172 L 810,172 L 810,192 L 935,192 L 935,172 L 1060,172" class="win"/>
+<text x="622.5" y="168" class="wtxt" style="fill:#0f172a;">0</text>
+<text x="747.5" y="168" class="wtxt" style="fill:#0f172a;">1</text>
+<text x="872.5" y="168" class="wtxt" style="fill:#0f172a;">0</text>
+<text x="997.5" y="168" class="wtxt" style="fill:#0f172a;">1</text>
+<text x="550" y="228" class="wlbl">B (1001=9)</text>
+<line x1="560" y1="234" x2="1060" y2="234" stroke="#e2e8f0" stroke-width="0.9"/>
+<path d="M 560,214 L 685,214 L 685,234 L 810,234 L 935,234 L 935,214 L 1060,214" class="win"/>
+<text x="622.5" y="210" class="wtxt" style="fill:#0f172a;">1</text>
+<text x="747.5" y="210" class="wtxt" style="fill:#0f172a;">0</text>
+<text x="872.5" y="210" class="wtxt" style="fill:#0f172a;">0</text>
+<text x="997.5" y="210" class="wtxt" style="fill:#0f172a;">1</text>
+<text x="550" y="270" class="wlbl">GT (Q_G)</text>
+<line x1="560" y1="276" x2="1060" y2="276" stroke="#e2e8f0" stroke-width="0.9"/>
+<path d="M 560,276 L 685,276 L 810,276 L 810,256 L 935,256 L 1060,256" class="wout"/>
+<text x="622.5" y="252" class="wtxt" style="fill:#0f172a;">0</text>
+<text x="747.5" y="252" class="wtxt" style="fill:#0f172a;">LT</text>
+<text x="872.5" y="252" class="wtxt" style="fill:#0f172a;">GT!</text>
+<text x="997.5" y="252" class="wtxt" style="fill:#0f172a;">GT!</text>
+<text x="550" y="312" class="wlbl">LT (Q_L)</text>
+<line x1="560" y1="318" x2="1060" y2="318" stroke="#e2e8f0" stroke-width="0.9"/>
+<path d="M 560,318 L 685,318 L 685,298 L 810,298 L 810,318 L 935,318 L 1060,318" class="wst"/>
+<text x="622.5" y="294" class="wtxt" style="fill:#0f172a;">0</text>
+<text x="747.5" y="294" class="wtxt" style="fill:#0f172a;">1</text>
+<text x="872.5" y="294" class="wtxt" style="fill:#0f172a;">0</text>
+<text x="997.5" y="294" class="wtxt" style="fill:#0f172a;">0</text>
+<text x="810" y="375" text-anchor="middle" class="t-sub">Po T0: tymczasowo LT=1 (bo 0&lt;1). Po T1: zmiana na GT=1 (bo 1&gt;0). T2, T3 podtrzymują GT=1.</text>
+</svg>

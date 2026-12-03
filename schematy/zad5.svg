@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 370" width="100%" style="background:#ffffff; font-family: 'Segoe UI', Arial, sans-serif;">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+  </marker>
+  <style>
+    .t-main { font-size: 15px; font-weight: 800; fill: #1d3557; }
+    .t-sub { font-size: 11.5px; fill: #475569; }
+    .sec { font-size: 12.5px; font-weight: 800; fill: #1d3557; }
+    .box { fill: #f8fafc; stroke: #334155; stroke-width: 1.8; }
+    .blk { fill: #fef3c7; stroke: #b45309; stroke-width: 1.8; }
+    .gate { fill: #e0f2fe; stroke: #0369a1; stroke-width: 1.8; }
+    .dff { fill: #ede9fe; stroke: #6d28d9; stroke-width: 1.8; }
+    .nt { font-size: 11.5px; font-weight: 800; fill: #0f172a; text-anchor: middle; }
+    .ns { font-size: 10px; fill: #0369a1; font-weight: 700; text-anchor: middle; }
+    .wire { fill: none; stroke: #334155; stroke-width: 1.7; marker-end: url(#arr); }
+    .wire-plain { fill: none; stroke: #334155; stroke-width: 1.7; }
+    .albl { font-size: 10.5px; font-weight: 700; fill: #0f172a; }
+    .albl-hit { font-size: 10.5px; font-weight: 800; fill: #b91c1c; }
+    .grid { stroke: #cbd5e1; stroke-width: 1; stroke-dasharray: 3,3; }
+    .wlbl { font-size: 11.5px; font-weight: 700; fill: #1e293b; text-anchor: end; }
+    .clk { fill: none; stroke: #2563eb; stroke-width: 2; }
+    .win { fill: none; stroke: #0d9488; stroke-width: 2.1; }
+    .wst { fill: none; stroke: #7c3aed; stroke-width: 1.9; }
+    .wout { fill: none; stroke: #dc2626; stroke-width: 2.4; }
+    .wtxt { font-size: 10px; fill: #334155; font-weight: 700; text-anchor: middle; }
+    .node { fill: #f8fafc; stroke: #1d3557; stroke-width: 2; }
+    .arc { fill: none; stroke: #334155; stroke-width: 1.7; marker-end: url(#arr); }
+  </style>
+</defs>
+<rect x="0" y="0" width="1160" height="370" fill="#ffffff"/>
+<text x="20" y="28" class="t-main">Zadanie 5: Pełny 1-bitowy komparator iteracyjny (kaskada LSB -&gt; MSB)</text>
+<text x="20" y="46" class="t-sub">Bieżąca para (A, B) ma priorytet nad niższymi bitami (Gin, Ein, Lin)</text>
+<line x1="20" y1="56" x2="1140" y2="56" stroke="#e2e8f0" stroke-width="1.2"/>
+
+<rect x="20" y="72" width="1120" height="276" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="70" y="110" class="nt">A, B</text>
+<text x="70" y="210" class="nt">Gin, Ein, Lin</text>
+<rect x="194" y="95" width="52" height="40" rx="6" class="gate"/><text x="220" y="119" class="nt">XOR2</text><text x="220" y="148" class="ns">A ^ B</text>
+<polygon points="317,101 347,115 317,129" class="gate"/><circle cx="352" cy="115" r="4.5" fill="#fff" stroke="#0369a1" stroke-width="1.8"/><text x="331" y="118.5" class="nt" style="font-size:9px;">1</text><text x="335" y="141" class="ns">X = ~(A^B)</text>
+<rect x="194" y="170" width="52" height="40" rx="6" class="gate"/><text x="220" y="194" class="nt">AND2</text><text x="220" y="223" class="ns">A * ~B</text>
+<rect x="194" y="245" width="52" height="40" rx="6" class="gate"/><text x="220" y="269" class="nt">AND2</text><text x="220" y="298" class="ns">~A * B</text>
+<rect x="474" y="120" width="52" height="40" rx="6" class="gate"/><text x="500" y="144" class="nt">AND2</text><text x="500" y="173" class="ns">X * Ein</text>
+<rect x="474" y="190" width="52" height="40" rx="6" class="gate"/><text x="500" y="214" class="nt">AND2</text><text x="500" y="243" class="ns">X * Gin</text>
+<rect x="474" y="265" width="52" height="40" rx="6" class="gate"/><text x="500" y="289" class="nt">AND2</text><text x="500" y="318" class="ns">X * Lin</text>
+<rect x="674" y="180" width="52" height="40" rx="6" class="gate"/><text x="700" y="204" class="nt">OR2</text><text x="700" y="233" class="ns">Gout</text>
+<rect x="674" y="255" width="52" height="40" rx="6" class="gate"/><text x="700" y="279" class="nt">OR2</text><text x="700" y="308" class="ns">Lout</text>
+<path d="M 246,115 L 315,115" class="wire"/>
+<path d="M 357,115 L 415,115 L 415,130 L 472,130" class="wire"/>
+<path d="M 415,130 L 415,200 L 472,200" class="wire"/>
+<path d="M 415,200 L 415,275 L 472,275" class="wire"/>
+<path d="M 246,190 L 672,190" class="wire"/>
+<path d="M 526,210 L 672,210" class="wire"/>
+<path d="M 246,265 L 672,265" class="wire"/>
+<path d="M 526,285 L 672,285" class="wire"/>
+<path d="M 526,140 L 840,140" class="wire"/>
+<text x="860" y="144" class="albl">Eout = X * Ein</text>
+<path d="M 726,200 L 840,200" class="wire"/>
+<text x="860" y="204" class="albl">Gout = A*~B + X*Gin</text>
+<path d="M 726,275 L 840,275" class="wire"/>
+<text x="860" y="279" class="albl">Lout = ~A*B + X*Lin</text>
+</svg>

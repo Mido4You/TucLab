@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 440" width="100%" style="background:#ffffff; font-family: 'Segoe UI', Arial, sans-serif;">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+  </marker>
+  <style>
+    .t-main { font-size: 15px; font-weight: 800; fill: #1d3557; }
+    .t-sub { font-size: 11.5px; fill: #475569; }
+    .sec { font-size: 12.5px; font-weight: 800; fill: #1d3557; }
+    .box { fill: #f8fafc; stroke: #334155; stroke-width: 1.8; }
+    .blk { fill: #fef3c7; stroke: #b45309; stroke-width: 1.8; }
+    .gate { fill: #e0f2fe; stroke: #0369a1; stroke-width: 1.8; }
+    .dff { fill: #ede9fe; stroke: #6d28d9; stroke-width: 1.8; }
+    .nt { font-size: 11.5px; font-weight: 800; fill: #0f172a; text-anchor: middle; }
+    .ns { font-size: 10px; fill: #0369a1; font-weight: 700; text-anchor: middle; }
+    .wire { fill: none; stroke: #334155; stroke-width: 1.7; marker-end: url(#arr); }
+    .wire-plain { fill: none; stroke: #334155; stroke-width: 1.7; }
+    .albl { font-size: 10.5px; font-weight: 700; fill: #0f172a; }
+    .albl-hit { font-size: 10.5px; font-weight: 800; fill: #b91c1c; }
+    .grid { stroke: #cbd5e1; stroke-width: 1; stroke-dasharray: 3,3; }
+    .wlbl { font-size: 11.5px; font-weight: 700; fill: #1e293b; text-anchor: end; }
+    .clk { fill: none; stroke: #2563eb; stroke-width: 2; }
+    .win { fill: none; stroke: #0d9488; stroke-width: 2.1; }
+    .wst { fill: none; stroke: #7c3aed; stroke-width: 1.9; }
+    .wout { fill: none; stroke: #dc2626; stroke-width: 2.4; }
+    .wtxt { font-size: 10px; fill: #334155; font-weight: 700; text-anchor: middle; }
+    .node { fill: #f8fafc; stroke: #1d3557; stroke-width: 2; }
+    .arc { fill: none; stroke: #334155; stroke-width: 1.7; marker-end: url(#arr); }
+  </style>
+</defs>
+<rect x="0" y="0" width="1160" height="440" fill="#ffffff"/>
+<text x="20" y="28" class="t-main">Zadanie 7: Szeregowy sumator (Full Adder + przerzutnik D przeniesienia)</text>
+<text x="20" y="46" class="t-sub">Dane A i B podawane od LSB do MSB; przykład: 1011 (11) + 0110 (6) = 10001 (17)</text>
+<line x1="20" y1="56" x2="1140" y2="56" stroke="#e2e8f0" stroke-width="1.2"/>
+
+<rect x="20" y="74" width="430" height="344" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="235" y="98" class="sec" text-anchor="middle">1. Schemat blokowy sumatora szeregowego</text>
+<rect x="115" y="128" width="180" height="110" rx="6" class="blk"/>
+<text x="205" y="176" class="nt">PEŁNY SUMATOR</text>
+<text x="205" y="194" class="ns">1-bitowy (Zad. 3)</text>
+<rect x="155" y="292" width="100" height="72" rx="6" class="dff"/>
+<text x="205" y="325" class="nt">Przerzutnik D</text>
+<text x="205" y="343" class="ns">D = Cout, Q = Cin</text>
+<path d="M 45,154 L 113,154" class="wire"/>
+<text x="50" y="146" class="albl">A(t)</text>
+<path d="M 45,204 L 113,204" class="wire"/>
+<text x="50" y="196" class="albl">B(t)</text>
+<path d="M 295,160 L 405,160" class="wire"/>
+<text x="350" y="150" text-anchor="middle" class="albl">S(t)</text>
+<path d="M 295,210 L 340,210 L 340,320 L 257,320" class="wire"/>
+<text x="348" y="270" class="albl">Cout</text>
+<path d="M 155,320 L 82,320 L 82,226 L 113,226" class="wire"/>
+<text x="90" y="280" class="albl">Cin=Q</text>
+<path d="M 95,352 L 153,352" class="wire"/>
+<text x="55" y="356" class="albl">CLK</text>
+<rect x="470" y="74" width="670" height="344" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="805" y="98" class="sec" text-anchor="middle">2. Przebiegi czasowe: 1011 (11) + 0110 (6) = 10001 (17)</text>
+<line x1="560" y1="120" x2="560" y2="347" class="grid"/>
+<line x1="665" y1="120" x2="665" y2="347" class="grid"/>
+<line x1="770" y1="120" x2="770" y2="347" class="grid"/>
+<line x1="875" y1="120" x2="875" y2="347" class="grid"/>
+<line x1="980" y1="120" x2="980" y2="347" class="grid"/>
+<line x1="1085" y1="120" x2="1085" y2="347" class="grid"/>
+<text x="612.5" y="115" class="wtxt">T0 (LSB: 1+0)</text>
+<text x="717.5" y="115" class="wtxt">T1 (1+1)</text>
+<text x="822.5" y="115" class="wtxt">T2 (0+1)</text>
+<text x="927.5" y="115" class="wtxt">T3 (MSB: 1+0)</text>
+<text x="1032.5" y="115" class="wtxt">T4 (C4)</text>
+<text x="550" y="144" class="wlbl">CLK (^)</text>
+<line x1="560" y1="150" x2="1085" y2="150" stroke="#e2e8f0" stroke-width="0.9"/>
+<path d="M 560,150 L 560,150 L 612.5,150 L 612.5,130 L 665,130 L 665,150 L 717.5,150 L 717.5,130 L 770,130 L 770,150 L 822.5,150 L 822.5,130 L 875,130 L 875,150 L 927.5,150 L 927.5,130 L 980,130 L 980,150 L 1032.5,150 L 1032.5,130 L 1085,130" class="clk"/>
+<text x="550" y="186" class="wlbl">A (1011)</text>
+<line x1="560" y1="192" x2="1085" y2="192" stroke="#e2e8f0" stroke-width="0.9"/>
+<path d="M 560,172 L 665,172 L 770,172 L 770,192 L 875,192 L 875,172 L 980,172 L 980,192 L 1085,192" class="win"/>
+<text x="612.5" y="168" class="wtxt" style="fill:#0f172a;">1</text>
+<text x="717.5" y="168" class="wtxt" style="fill:#0f172a;">1</text>
+<text x="822.5" y="168" class="wtxt" style="fill:#0f172a;">0</text>
+<text x="927.5" y="168" class="wtxt" style="fill:#0f172a;">1</text>
+<text x="1032.5" y="168" class="wtxt" style="fill:#0f172a;">0</text>
+<text x="550" y="228" class="wlbl">B (0110)</text>
+<line x1="560" y1="234" x2="1085" y2="234" stroke="#e2e8f0" stroke-width="0.9"/>
+<path d="M 560,234 L 665,234 L 665,214 L 770,214 L 875,214 L 875,234 L 980,234 L 1085,234" class="win"/>
+<text x="612.5" y="210" class="wtxt" style="fill:#0f172a;">0</text>
+<text x="717.5" y="210" class="wtxt" style="fill:#0f172a;">1</text>
+<text x="822.5" y="210" class="wtxt" style="fill:#0f172a;">1</text>
+<text x="927.5" y="210" class="wtxt" style="fill:#0f172a;">0</text>
+<text x="1032.5" y="210" class="wtxt" style="fill:#0f172a;">0</text>
+<text x="550" y="270" class="wlbl">C = Q</text>
+<line x1="560" y1="276" x2="1085" y2="276" stroke="#e2e8f0" stroke-width="0.9"/>
+<path d="M 560,276 L 665,276 L 770,276 L 770,256 L 875,256 L 980,256 L 1085,256" class="wst"/>
+<text x="612.5" y="252" class="wtxt" style="fill:#0f172a;">0</text>
+<text x="717.5" y="252" class="wtxt" style="fill:#0f172a;">0</text>
+<text x="822.5" y="252" class="wtxt" style="fill:#0f172a;">1</text>
+<text x="927.5" y="252" class="wtxt" style="fill:#0f172a;">1</text>
+<text x="1032.5" y="252" class="wtxt" style="fill:#0f172a;">1</text>
+<text x="550" y="312" class="wlbl">Suma S</text>
+<line x1="560" y1="318" x2="1085" y2="318" stroke="#e2e8f0" stroke-width="0.9"/>
+<path d="M 560,298 L 665,298 L 665,318 L 770,318 L 875,318 L 980,318 L 980,298 L 1085,298" class="wout"/>
+<text x="612.5" y="294" class="wtxt" style="fill:#0f172a;">1</text>
+<text x="717.5" y="294" class="wtxt" style="fill:#0f172a;">0</text>
+<text x="822.5" y="294" class="wtxt" style="fill:#0f172a;">0</text>
+<text x="927.5" y="294" class="wtxt" style="fill:#0f172a;">0</text>
+<text x="1032.5" y="294" class="wtxt" style="fill:#0f172a;">1</text>
+<text x="805" y="375" text-anchor="middle" class="t-sub">Przed rozpoczęciem dodawania wejście RST_bar=0 zeruje przerzutnik przeniesienia (C=0).</text>
+</svg>

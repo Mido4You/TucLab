@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 340" width="100%" style="background:#ffffff; font-family: 'Segoe UI', Arial, sans-serif;">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+  </marker>
+  <style>
+    .t-main { font-size: 15px; font-weight: 800; fill: #1d3557; }
+    .t-sub { font-size: 11.5px; fill: #475569; }
+    .sec { font-size: 12.5px; font-weight: 800; fill: #1d3557; }
+    .box { fill: #f8fafc; stroke: #334155; stroke-width: 1.8; }
+    .blk { fill: #fef3c7; stroke: #b45309; stroke-width: 1.8; }
+    .gate { fill: #e0f2fe; stroke: #0369a1; stroke-width: 1.8; }
+    .dff { fill: #ede9fe; stroke: #6d28d9; stroke-width: 1.8; }
+    .nt { font-size: 11.5px; font-weight: 800; fill: #0f172a; text-anchor: middle; }
+    .ns { font-size: 10px; fill: #0369a1; font-weight: 700; text-anchor: middle; }
+    .wire { fill: none; stroke: #334155; stroke-width: 1.7; marker-end: url(#arr); }
+    .wire-plain { fill: none; stroke: #334155; stroke-width: 1.7; }
+    .albl { font-size: 10.5px; font-weight: 700; fill: #0f172a; }
+    .albl-hit { font-size: 10.5px; font-weight: 800; fill: #b91c1c; }
+    .grid { stroke: #cbd5e1; stroke-width: 1; stroke-dasharray: 3,3; }
+    .wlbl { font-size: 11.5px; font-weight: 700; fill: #1e293b; text-anchor: end; }
+    .clk { fill: none; stroke: #2563eb; stroke-width: 2; }
+    .win { fill: none; stroke: #0d9488; stroke-width: 2.1; }
+    .wst { fill: none; stroke: #7c3aed; stroke-width: 1.9; }
+    .wout { fill: none; stroke: #dc2626; stroke-width: 2.4; }
+    .wtxt { font-size: 10px; fill: #334155; font-weight: 700; text-anchor: middle; }
+    .node { fill: #f8fafc; stroke: #1d3557; stroke-width: 2; }
+    .arc { fill: none; stroke: #334155; stroke-width: 1.7; marker-end: url(#arr); }
+  </style>
+</defs>
+<rect x="0" y="0" width="1160" height="340" fill="#ffffff"/>
+<text x="20" y="28" class="t-main">Zadanie 3: Pełny 1-bitowy sumator (Full Adder)</text>
+<text x="20" y="46" class="t-sub">S = A xor B xor Cin  |  Cout = A*B + (A xor B)*Cin</text>
+<line x1="20" y1="56" x2="1140" y2="56" stroke="#e2e8f0" stroke-width="1.2"/>
+
+<rect x="20" y="72" width="1120" height="245" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="70" y="128" class="nt">A</text>
+<text x="70" y="172" class="nt">B</text>
+<text x="70" y="252" class="nt">Cin</text>
+<rect x="234" y="125" width="52" height="40" rx="6" class="gate"/><text x="260" y="149" class="nt">XOR2</text><text x="260" y="178" class="ns">XOR1 (P)</text>
+<rect x="454" y="145" width="52" height="40" rx="6" class="gate"/><text x="480" y="169" class="nt">XOR2</text><text x="480" y="198" class="ns">XOR2 (S)</text>
+<rect x="234" y="215" width="52" height="40" rx="6" class="gate"/><text x="260" y="239" class="nt">AND2</text><text x="260" y="268" class="ns">AND1 (A*B)</text>
+<rect x="454" y="240" width="52" height="40" rx="6" class="gate"/><text x="480" y="264" class="nt">AND2</text><text x="480" y="293" class="ns">AND2 (P*Cin)</text>
+<rect x="684" y="228" width="52" height="40" rx="6" class="gate"/><text x="710" y="252" class="nt">OR2</text><text x="710" y="281" class="ns">OR1 (Cout)</text>
+<path d="M 90,124 L 232,135" class="wire"/>
+<path d="M 150,129 L 150,225 L 232,225" class="wire"/>
+<path d="M 90,168 L 232,155" class="wire"/>
+<path d="M 130,162 L 130,245 L 232,245" class="wire"/>
+<path d="M 286,145 L 452,155" class="wire"/>
+<path d="M 350,149 L 350,250 L 452,250" class="wire"/>
+<path d="M 90,248 L 390,248 L 390,175 L 452,175" class="wire"/>
+<path d="M 390,248 L 390,270 L 452,270" class="wire"/>
+<path d="M 286,235 L 682,238" class="wire"/>
+<path d="M 506,260 L 682,258" class="wire"/>
+<path d="M 506,165 L 860,165" class="wire"/>
+<text x="880" y="169" class="albl">Wyjście S</text>
+<path d="M 736,248 L 860,248" class="wire"/>
+<text x="880" y="252" class="albl">Wyjście Cout</text>
+<text x="990" y="140" class="sec">Realizacja:</text>
+<text x="990" y="165" class="albl">2x XOR2 + 2x AND2 + 1x OR2</text>
+<text x="990" y="190" class="t-sub">Panele: 35 + 36W#1 + 36W#2</text>
+</svg>

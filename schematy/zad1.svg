@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 400" width="100%" style="background:#ffffff; font-family: 'Segoe UI', Arial, sans-serif;">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+  </marker>
+  <style>
+    .t-main { font-size: 15px; font-weight: 800; fill: #1d3557; }
+    .t-sub { font-size: 11.5px; fill: #475569; }
+    .sec { font-size: 12.5px; font-weight: 800; fill: #1d3557; }
+    .box { fill: #f8fafc; stroke: #334155; stroke-width: 1.8; }
+    .blk { fill: #fef3c7; stroke: #b45309; stroke-width: 1.8; }
+    .gate { fill: #e0f2fe; stroke: #0369a1; stroke-width: 1.8; }
+    .dff { fill: #ede9fe; stroke: #6d28d9; stroke-width: 1.8; }
+    .nt { font-size: 11.5px; font-weight: 800; fill: #0f172a; text-anchor: middle; }
+    .ns { font-size: 10px; fill: #0369a1; font-weight: 700; text-anchor: middle; }
+    .wire { fill: none; stroke: #334155; stroke-width: 1.7; marker-end: url(#arr); }
+    .wire-plain { fill: none; stroke: #334155; stroke-width: 1.7; }
+    .albl { font-size: 10.5px; font-weight: 700; fill: #0f172a; }
+    .albl-hit { font-size: 10.5px; font-weight: 800; fill: #b91c1c; }
+    .grid { stroke: #cbd5e1; stroke-width: 1; stroke-dasharray: 3,3; }
+    .wlbl { font-size: 11.5px; font-weight: 700; fill: #1e293b; text-anchor: end; }
+    .clk { fill: none; stroke: #2563eb; stroke-width: 2; }
+    .win { fill: none; stroke: #0d9488; stroke-width: 2.1; }
+    .wst { fill: none; stroke: #7c3aed; stroke-width: 1.9; }
+    .wout { fill: none; stroke: #dc2626; stroke-width: 2.4; }
+    .wtxt { font-size: 10px; fill: #334155; font-weight: 700; text-anchor: middle; }
+    .node { fill: #f8fafc; stroke: #1d3557; stroke-width: 2; }
+    .arc { fill: none; stroke: #334155; stroke-width: 1.7; marker-end: url(#arr); }
+  </style>
+</defs>
+<rect x="0" y="0" width="1160" height="400" fill="#ffffff"/>
+<text x="20" y="28" class="t-main">Zadanie 1: Badanie zasady działania 4-bitowego sumatora (Moduł 47A)</text>
+<text x="20" y="46" class="t-sub">Test diagnostyczny weryfikuje, czy sumator pracuje w kodzie SM, U1, U2 czy NKB (bez znaku)</text>
+<line x1="20" y1="56" x2="1140" y2="56" stroke="#e2e8f0" stroke-width="1.2"/>
+
+<rect x="20" y="76" width="460" height="300" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="250" y="100" class="sec" text-anchor="middle">1. Konfiguracja pomiarowa (Moduł 35 -> Moduł 47A)</text>
+<rect x="44" y="128" width="110" height="80" rx="6" class="box"/>
+<text x="99" y="162" class="nt">Zadajniki Z1..Z4</text>
+<text x="99" y="180" class="ns">A3 A2 A1 A0</text>
+<rect x="44" y="232" width="110" height="80" rx="6" class="box"/>
+<text x="99" y="266" class="nt">Zadajniki Z5..Z8</text>
+<text x="99" y="284" class="ns">B3 B2 B1 B0</text>
+
+<rect x="220" y="120" width="130" height="200" rx="6" class="blk"/>
+<text x="285" y="210" class="nt">SUMATOR</text>
+<text x="285" y="228" class="nt">4-BITOWY (47A)</text>
+<text x="285" y="305" class="ns">C0 = 0 (GND)</text>
+
+<path d="M 154,168 L 218,168" class="wire"/>
+<path d="M 154,272 L 218,272" class="wire"/>
+<path d="M 285,120 L 285,84" class="wire"/>
+<text x="300" y="96" class="albl">C4 (przeniesienie)</text>
+<path d="M 350,220 L 442,220" class="wire"/>
+<text x="396" y="208" text-anchor="middle" class="albl">S3 S2 S1 S0</text>
+
+<rect x="500" y="76" width="640" height="300" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="820" y="100" class="sec" text-anchor="middle">2. Rozstrzygające pary testowe: tylko NKB daje 100% poprawny wynik</text>
+<text x="525" y="138" class="albl">Test 1:  0011 + 0010 -> 0 | 0101   (wszystkie kody 3 + 2 = 5)</text>
+<text x="525" y="176" class="albl-hit">Test 2:  0101 + 0100 -> 0 | 1001   (NKB: 5+4=9 OK | SM/U1/U2: nadmiar poza [+7], C4=0!)</text>
+<text x="525" y="214" class="albl-hit">Test 3:  0101 + 1011 -> 1 | 0000   (NKB: 5+11=16 OK | SM: +5+(-3)!=16 | U1: +5+(-4)!=16)</text>
+<text x="525" y="252" class="albl-hit">Test 4:  1011 + 1010 -> 1 | 0101   (NKB: 11+10=21 OK | SM: -3+(-2)=-5!=1_0101 | U2: -5+(-6)=-11 OK)</text>
+<text x="525" y="290" class="albl">Test 5:  1111 + 1111 -> 1 | 1110   (NKB: 15+15=30 OK | U1: -0+(-0)!=1110)</text>
+<rect x="525" y="314" width="590" height="44" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+<text x="820" y="341" text-anchor="middle" class="nt" style="fill:#166534;">WNIOSEK: Sumator 47A realizuje dodawanie liczb binarnych BEZ ZNAKU (NKB)</text>
+</svg>
